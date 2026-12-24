@@ -1,0 +1,26 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero text-center rounded-4 p-5 mb-5">
+    <h1 class="display-5 fw-bold">Welcome to Cartificial</h1>
+    <p class="lead mb-0">
+        We currently have <strong id="product-count">@Model.ProductCount</strong> products in our shop.
+    </p>
+</section>
+
+<h2 class="h4 mb-3">Categories</h2>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+    @foreach (var category in Model.Categories)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title h5">@category.Name</h3>
+                    <p class="card-text text-muted">@category.ProductCount products</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

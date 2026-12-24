@@ -1,0 +1,13 @@
+namespace Cartificial.Web.ViewModels;
+
+public class HomeViewModel
+{
+    public int ProductCount { get; set; }
+    public List<CategoryCountViewModel> Categories { get; set; } = new();
+}
+
+public class CategoryCountViewModel
+{
+    public string Name { get; set; } = string.Empty;
+    public int ProductCount { get; set; }
+}
