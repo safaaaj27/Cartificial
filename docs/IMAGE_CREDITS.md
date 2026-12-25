@@ -4,6 +4,8 @@ All current pictures are neutral category drawings made for this project. They a
 
 To use a real photo: find one with a free license (for example on Wikimedia Commons), save it in `Cartificial.Web/wwwroot/images/products` under the **same file name**, and fill in its row.
 
+The website shows pictures in black and white. After adding real photos, remove the two `filter: grayscale(1);` lines in `wwwroot/css/site.css` to show colors.
+
 | Product | File to replace | Photo source | Author | License |
 |---|---|---|---|---|
 | Apple MacBook Air 13 (M3) | `macbook-air-13-m3.jpg` | drawing | - | - |

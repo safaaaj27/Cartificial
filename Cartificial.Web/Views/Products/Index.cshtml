@@ -6,6 +6,14 @@
 
 <h1 class="h3 mb-3">Products</h1>
 
+<div class="category-links mb-3">
+    <a asp-action="Index" class="@(Model.Filter.CategoryId == null ? "current" : "")">All</a>
+    @foreach (var category in Model.Categories)
+    {
+        <a asp-action="Index" asp-route-CategoryId="@category.Id" class="@(Model.Filter.CategoryId == category.Id ? "current" : "")">@category.Name</a>
+    }
+</div>
+
 <partial name="_Filters" model="Model.Filter" />
 
 @if (Model.Products == null)
@@ -19,7 +27,7 @@ else if (Model.Products.Count == 0)
 else
 {
     <p class="text-muted" id="result-count">@Model.Products.Count @(Model.Products.Count == 1 ? "product" : "products") found</p>
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 gx-2 gy-5">
         @foreach (var product in Model.Products)
         {
             <div class="col">

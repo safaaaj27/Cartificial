@@ -5,11 +5,11 @@
 
 <p><a asp-action="Index" asp-route-CategoryId="@Model.CategoryId">&larr; More in @Model.CategoryName</a></p>
 
-<div class="row g-4">
-    <div class="col-md-6">
-        <img src="@Model.ImagePath" alt="@Model.Name" class="img-fluid rounded border" />
+<div class="row g-4 g-lg-5">
+    <div class="col-md-7">
+        <img src="@Model.ImagePath" alt="@Model.Name" class="product-image w-100" />
     </div>
-    <div class="col-md-6">
+    <div class="col-md-5">
         <p class="text-muted mb-1">@Model.CategoryName</p>
         <h1 class="h3">@Model.Name</h1>
         <div class="fs-4"><partial name="_Price" model="Model" /></div>
@@ -24,7 +24,7 @@
 </div>
 
 <h2 class="h5 mt-4">Specifications</h2>
-<table class="table table-striped">
+<table class="table">
     <tbody>
         @foreach (var row in Model.SpecificationRows())
         {

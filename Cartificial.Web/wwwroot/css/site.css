@@ -1,5 +1,204 @@
+/* Fashion shop look: black on white, square corners, small uppercase text, big pictures.
+   Bootstrap reads its colors from the --bs-... variables, so most of the look is set here. */
+:root {
+    --bs-body-color: #111;
+    --bs-body-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --bs-body-font-size: 0.9rem;
+    --bs-border-radius: 0;
+    --bs-border-radius-sm: 0;
+    --bs-border-radius-lg: 0;
+    --bs-link-color: #111;
+    --bs-link-hover-color: #6e6e6e;
+    --bs-link-color-rgb: 17, 17, 17;
+    --bs-link-hover-color-rgb: 110, 110, 110;
+    --bs-secondary-color: #6b6b6b;
+    --bs-success-rgb: 17, 17, 17;
+    --bs-danger-rgb: 200, 16, 46;
+    --bs-code-color: #111;
+}
+
+h1, h2, h3, .btn, .form-label, .badge, thead, .nav-link {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+h1, h2, h3 {
+    font-weight: 400;
+}
+
+/* Header and footer */
+.site-header {
+    margin-bottom: 2rem;
+    padding: 1.25rem 0;
+}
+
+.site-logo {
+    color: #111;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.site-links {
+    gap: 0.5rem 1.5rem;
+}
+
+.site-link {
+    background: none;
+    border: 0;
+    color: #111;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    padding: 0.25rem 0;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.site-link:hover, .category-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+}
+
+.site-user {
+    color: #6b6b6b;
+    font-size: 0.75rem;
+}
+
+.site-footer {
+    border-top: 1px solid #111;
+    font-size: 0.75rem;
+    padding: 1.5rem 0;
+}
+
+/* Buttons, boxes and form fields */
+.btn {
+    --bs-btn-font-size: 0.75rem;
+    --bs-btn-padding-x: 1.5rem;
+    --bs-btn-padding-y: 0.75rem;
+}
+
+.btn-sm {
+    --bs-btn-font-size: 0.7rem;
+    --bs-btn-padding-x: 0.75rem;
+    --bs-btn-padding-y: 0.45rem;
+}
+
+.btn-primary, .btn-outline-primary, .btn-outline-secondary, .btn-outline-danger {
+    --bs-btn-border-color: #111;
+    --bs-btn-hover-border-color: #111;
+    --bs-btn-active-border-color: #111;
+    --bs-btn-disabled-border-color: #111;
+    --bs-btn-focus-shadow-rgb: 17, 17, 17;
+}
+
+.btn-primary {
+    --bs-btn-bg: #111;
+    --bs-btn-hover-bg: #444;
+    --bs-btn-active-bg: #444;
+    --bs-btn-disabled-bg: #111;
+}
+
+.btn-outline-primary, .btn-outline-secondary, .btn-outline-danger {
+    --bs-btn-color: #111;
+    --bs-btn-hover-bg: #111;
+    --bs-btn-active-bg: #111;
+    --bs-btn-disabled-color: #111;
+}
+
+.form-control, .form-select {
+    border: 0;
+    border-bottom: 1px solid #111;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #111;
+    box-shadow: 0 0 0 2px #111;
+}
+
+.form-check-input:checked {
+    background-color: #111;
+    border-color: #111;
+}
+
+.form-label {
+    font-size: 0.7rem;
+    margin-bottom: 0.25rem;
+}
+
+.alert {
+    --bs-alert-bg: #fff;
+    --bs-alert-border-color: #111;
+    --bs-alert-color: #111;
+}
+
+.alert-danger {
+    --bs-alert-border-color: #c8102e;
+    --bs-alert-color: #c8102e;
+}
+
+.nav-pills {
+    --bs-nav-link-color: #111;
+    --bs-nav-link-hover-color: #6b6b6b;
+    --bs-nav-pills-link-active-bg: #111;
+}
+
+/* Home and catalog */
 .hero {
-    background: linear-gradient(135deg, #e7f0ff, #f4ecff);
+    padding: 3rem 0 6rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 9vw, 8rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+.category-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+}
+
+.category-links a {
+    color: #6b6b6b;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.category-links a.current {
+    color: #111;
+    font-weight: 700;
+}
+
+.filters {
+    border-bottom: 1px solid #d9d9d9;
+    border-top: 1px solid #d9d9d9;
+}
+
+.filters summary {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    padding: 0.75rem 0;
+    text-transform: uppercase;
+}
+
+.product-card {
+    border: 0;
+}
+
+.product-card .card-body {
+    padding: 0.75rem 0 0;
+}
+
+.product-card .card-title {
+    font-size: 0.8rem;
 }
 
 .account-form {
@@ -17,9 +216,11 @@
     padding: 0;
 }
 
-/* All catalog pictures get the same shape. */
+/* All catalog pictures get the same shape.
+   The grey filter suits the drawings. Remove "filter" here and in .admin-thumbnail after adding real photos. */
 .product-image {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
+    filter: grayscale(1);
     object-fit: cover;
 }
 
@@ -28,6 +229,7 @@
 }
 
 .admin-thumbnail {
+    filter: grayscale(1);
     width: 64px;
     height: 48px;
     object-fit: cover;
@@ -48,8 +250,7 @@
 
 .chat-message {
     background: white;
-    border: 1px solid #dee2e6;
-    border-radius: 0.75rem;
+    border: 1px solid #d9d9d9;
     margin-bottom: 0.75rem;
     max-width: 90%;
     overflow-wrap: anywhere;
@@ -58,6 +259,6 @@
 }
 
 .chat-question-text {
-    background: #e7f0ff;
+    background: #ededed;
     margin-left: auto;
 }

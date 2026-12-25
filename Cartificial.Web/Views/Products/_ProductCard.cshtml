@@ -1,6 +1,6 @@
 @model ProductCardViewModel
 
-<div class="card h-100 shadow-sm">
+<div class="card product-card h-100">
     <a asp-action="Details" asp-route-id="@Model.Id">
         <img src="@Model.ImagePath" alt="@Model.Name" class="card-img-top product-image" loading="lazy" />
     </a>

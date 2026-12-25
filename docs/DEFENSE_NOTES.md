@@ -276,3 +276,12 @@ The browser would need the API key, and anyone could read it in the Developer To
 ### Known limits
 
 The server checks IDs, visibility, stock and price. It cannot check every feature or every word of the AI's text, such as "good for gaming": there it relies on the AI, and the customer sees the real specifications next to the answer. A price limit is recognized only in English.
+
+## Design: fashion shop look
+
+The style is inspired by minimalist fashion shops: black on white, square corners, small uppercase text and big pictures. The logo is plain text and nothing was copied from another shop.
+
+- `wwwroot/css/site.css` contains almost the whole design. It changes Bootstrap's own variables (`--bs-...`), so the pages keep normal Bootstrap classes.
+- `Views/Shared/_Layout.cshtml` has the header and footer of every page.
+- Each category picture on the home page is the picture of its first visible product, from `CatalogService.GetHomePageAsync`.
+- The filters use the HTML element `<details>`, which opens and closes without JavaScript.

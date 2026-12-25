@@ -33,7 +33,9 @@ public class CatalogService
                 {
                     Id = c.Id,
                     Name = c.Name,
-                    ProductCount = c.Products.Count(p => !p.IsHidden && !p.IsDeleted)
+                    ProductCount = c.Products.Count(p => !p.IsHidden && !p.IsDeleted),
+                    ImagePath = c.Products.Where(p => !p.IsHidden && !p.IsDeleted)
+                        .OrderBy(p => p.Id).Select(p => p.ImagePath).FirstOrDefault()
                 })
                 .ToListAsync()
         };

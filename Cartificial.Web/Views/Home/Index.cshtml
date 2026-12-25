@@ -3,27 +3,27 @@
     ViewData["Title"] = "Home";
 }
 
-<section class="hero text-center rounded-4 p-5 mb-5">
-    <h1 class="display-5 fw-bold">Welcome to Cartificial</h1>
-    <p class="lead mb-0">
+<section class="hero">
+    <h1>Welcome to Cartificial</h1>
+    <p>
         We currently have <strong id="product-count">@Model.ProductCount</strong> products in our shop.
     </p>
-    <a class="btn btn-primary mt-3" asp-controller="Products" asp-action="Index">See all products</a>
+    <a class="btn btn-primary" asp-controller="Products" asp-action="Index">See all products</a>
 </section>
 
-<h2 class="h4 mb-3">Categories</h2>
-<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+<h2 class="h5 mb-3">Categories</h2>
+<div class="row row-cols-2 row-cols-lg-3 gx-2 gy-4">
     @foreach (var category in Model.Categories)
     {
-        <div class="col">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <h3 class="card-title h5">
-                        <a class="stretched-link text-decoration-none" asp-controller="Products" asp-action="Index" asp-route-CategoryId="@category.Id">@category.Name</a>
-                    </h3>
-                    <p class="card-text text-muted">@category.ProductCount products</p>
-                </div>
-            </div>
+        <div class="col position-relative">
+            @if (category.ImagePath != null)
+            {
+                <img src="@category.ImagePath" alt="" class="product-image w-100" />
+            }
+            <h3 class="h6 mt-2 mb-0">
+                <a class="stretched-link text-decoration-none" asp-controller="Products" asp-action="Index" asp-route-CategoryId="@category.Id">@category.Name</a>
+            </h3>
+            <p class="text-muted small">@category.ProductCount products</p>
         </div>
     }
 </div>
