@@ -110,5 +110,6 @@ fetch("/Assistant/Ask", { method: "POST", headers: { "Content-Type": "applicatio
 | The site does not start, database error | `docker start cartificial-sql`, wait 15 seconds, `dotnet run` |
 | Carti says there are too many questions | Wait one minute. Meanwhile show the checkout |
 | No internet | Do step 7. It works without internet |
+| A new account does not get its email code | Check spam. Or log in with a demo account: they need no code |
 | "Not secure" in the browser | `dotnet dev-certs https --trust`, then quit the browser and open it again |
 | The keyboard is already sold | Log in as administrator > Products > Stock > set the correct quantity to 1 |

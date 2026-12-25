@@ -34,6 +34,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
         options.User.RequireUniqueEmail = true;
         options.Password.RequiredLength = 8;
+        options.SignIn.RequireConfirmedEmail = true; // no login before the emailed code is entered
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddClaimsPrincipalFactory<UserClaimsFactory>(); // puts the full name in the login cookie
@@ -63,6 +64,7 @@ builder.Services.AddScoped<CheckoutService>();
 builder.Services.AddScoped<AiAssistantService>();
 builder.Services.AddHttpClient<IAiClient, GeminiClient>();
 builder.Services.AddScoped<AccountService>();
+builder.Services.AddScoped<EmailService>();
 builder.Services.AddScoped<ImageService>();
 builder.Services.AddScoped<ProductAdminService>();
 builder.Services.AddScoped<CategoryService>();
