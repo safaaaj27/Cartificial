@@ -1,16 +1,4 @@
-using Cartificial.Web.Models;
-
 namespace Cartificial.Web.ViewModels.Admin;
-
-public class OrderRowViewModel
-{
-    public int Id { get; set; }
-    public DateTime CreatedAtUtc { get; set; }
-    public string CustomerName { get; set; } = string.Empty;
-    public int ItemCount { get; set; }
-    public decimal Total { get; set; }
-    public OrderStatus Status { get; set; }
-}
 
 public class CustomerRowViewModel
 {

@@ -1,0 +1,34 @@
+@model List<OrderRowViewModel>
+@{
+    ViewData["Title"] = "My orders";
+}
+
+<h1 class="h3 mb-3">My orders</h1>
+
+@if (Model.Count == 0)
+{
+    <p>You have no orders yet.</p>
+    <a class="btn btn-primary" asp-controller="Products" asp-action="Index">See products</a>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td><a asp-action="Details" asp-route-id="@order.Id">#@order.Id</a></td>
+                        <td>@order.CreatedAtUtc.ToLocalTime().ToString("MMM d, yyyy, HH:mm")</td>
+                        <td>@order.ItemCount</td>
+                        <td>@order.Total.ToString("C")</td>
+                        <td>@order.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -37,11 +37,3 @@ public class CartViewModel
 
     public bool HasProblems => Lines.Any(l => l.Problem != null);
 }
-
-public class CheckoutViewModel
-{
-    public CartViewModel Cart { get; set; } = new();
-
-    // Filled only for Buy Now. Empty means the whole cart.
-    public int? BuyNowProductId { get; set; }
-}

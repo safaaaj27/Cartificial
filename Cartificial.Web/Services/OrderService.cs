@@ -1,11 +1,12 @@
 using Cartificial.Web.Data;
 using Cartificial.Web.Models;
+using Cartificial.Web.ViewModels;
 using Cartificial.Web.ViewModels.Admin;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cartificial.Web.Services;
 
-// Orders and customers, as the administrator sees them.
+// Reads orders for the customer and for the administrator.
 public class OrderService
 {
     private readonly ApplicationDbContext _db;
@@ -13,6 +14,19 @@ public class OrderService
     public OrderService(ApplicationDbContext db)
     {
         _db = db;
+    }
+
+    public Task<List<OrderRowViewModel>> GetForCustomerAsync(string userId)
+    {
+        return ToRows(_db.Orders.Where(o => o.UserId == userId)).ToListAsync();
+    }
+
+    // Always filtered by the user, so changing the number in the address shows nothing.
+    public Task<Order?> FindForCustomerAsync(int id, string userId)
+    {
+        return _db.Orders.AsNoTracking()
+            .Include(o => o.Items)
+            .FirstOrDefaultAsync(o => o.Id == id && o.UserId == userId);
     }
 
     // status = null means all orders.

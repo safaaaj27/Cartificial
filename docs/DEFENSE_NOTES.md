@@ -183,3 +183,45 @@ The price can change, and a discount can start or end while a product is in the 
 
 **3. Does a product in the cart reserve stock?**
 No, otherwise a forgotten cart would block other customers. The cart only checks the stock to give an early message. The final, safe check is made in the database at checkout.
+
+## Phase 6: Checkout, simulated payment and orders
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Services/CheckoutService.cs` | The most important file: checks everything again, saves the order and reduces the stock in one transaction |
+| `Services/PaymentService.cs` | The simulated payment with two demo cards |
+| `Controllers/CheckoutController.cs` | Shows the checkout page and turns each result into a page or a redirect |
+| `ViewModels/CheckoutViewModel.cs` | The payment form and its validation |
+| `Controllers/OrdersController.cs`, `Services/OrderService.cs` | The customer's own orders |
+| `Cartificial.Tests/CheckoutTests.cs` | Automated tests on a real SQL Server database |
+
+### How a request flows: Confirm Payment
+
+1. `GET /Checkout` shows the products and the total. The form contains a new `CheckoutId` (GUID) and the displayed total.
+2. `POST /Checkout/Confirm`: if this customer already has an order with this `CheckoutId`, that order is shown and nothing changes.
+3. The card number, expiry date and security code are validated.
+4. `CheckoutService` loads prices, discounts, visibility and stock from the database again. If the total is different from the displayed one, the customer must confirm the new total.
+5. `PaymentService` accepts or declines the card. If declined, nothing was changed yet, so the customer can try again.
+6. One transaction: insert the order, reduce the stock of each product, remove the products from the cart, commit. If one product is not available, everything is rolled back.
+7. The server redirects to `/Orders/Details/5`, so refreshing that page does not send the payment again.
+
+### Demo cards
+
+`4242 4242 4242 4242` succeeds and `4000 0000 0000 0002` is declined. Any future date and any 3 digits work.
+
+### Running the tests
+
+The database container must be running. Then, in the main project folder: `dotnet test`. The tests use their own database, `CartificialAutomatedTests`, and delete it at the end.
+
+### Questions a lecturer might ask
+
+**1. Two customers buy the last unit at the same moment. What happens?**
+Both run `UPDATE Products SET Stock = Stock - 1 WHERE Id = 5 AND Stock >= 1`. The database runs one first and locks the row. The second then finds `Stock = 0`, so 0 rows are changed, its transaction is rolled back, and the customer is told why. Reading the stock in C# and then saving would not be safe, because both could read 1.
+
+**2. The customer double-clicks Confirm Payment. Why is there only one order?**
+Both requests have the same `CheckoutId`, and it has a unique index. The database accepts only one insert. The second request rolls back, finds the existing order and shows it. Disabling the button in JavaScript is only for convenience.
+
+**3. What do you do with the card number?**
+It is only compared with the demo cards in memory. It is not saved in the database, not written to the log, and not sent back to the page after an error. All requests use HTTPS.

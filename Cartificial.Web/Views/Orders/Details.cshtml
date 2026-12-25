@@ -1,0 +1,14 @@
+@model Order
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+}
+
+<h1 class="h3">Order #@Model.Id</h1>
+<p>
+    @Model.CreatedAtUtc.ToLocalTime().ToString("MMMM d, yyyy, HH:mm")<br />
+    Status: <strong id="order-status">@Model.Status</strong>
+</p>
+
+<partial name="_OrderItems" model="Model" />
+
+<p><a asp-action="Index">All my orders</a></p>

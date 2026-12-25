@@ -18,6 +18,10 @@
                     {
                         <a class="btn btn-outline-light btn-sm" asp-area="" asp-controller="Cart" asp-action="Index">Cart</a>
                     }
+                    @if (User.IsInRole(Roles.Customer))
+                    {
+                        <a class="btn btn-outline-light btn-sm" asp-area="" asp-controller="Orders" asp-action="Index">My orders</a>
+                    }
                     @* This only hides links. The real protection is [Authorize] on the server. *@
                     @if (User.Identity?.IsAuthenticated == true)
                     {

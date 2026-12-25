@@ -1,0 +1,114 @@
+using System.Security.Claims;
+using Cartificial.Web.Data;
+using Cartificial.Web.Models;
+using Cartificial.Web.Services;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+
+namespace Cartificial.Tests;
+
+// A separate database on the real SQL Server. It is created before the tests and deleted after them,
+// so the shop's own database is never touched.
+public class TestDatabase : IAsyncLifetime
+{
+    private const string DatabaseName = "CartificialAutomatedTests";
+    private readonly DbContextOptions<ApplicationDbContext> _options;
+
+    public TestDatabase()
+    {
+        // The same user-secrets as the website, but with another database name.
+        var secrets = new ConfigurationBuilder().AddUserSecrets<ApplicationDbContext>().Build();
+        var connection = new SqlConnectionStringBuilder(secrets.GetConnectionString("DefaultConnection"))
+        {
+            InitialCatalog = DatabaseName
+        };
+        _options = new DbContextOptionsBuilder<ApplicationDbContext>().UseSqlServer(connection.ConnectionString).Options;
+    }
+
+    public async Task InitializeAsync()
+    {
+        await using var db = NewContext();
+        await db.Database.EnsureDeletedAsync();
+        await db.Database.MigrateAsync();
+    }
+
+    public async Task DisposeAsync()
+    {
+        await using var db = NewContext();
+        await db.Database.EnsureDeletedAsync();
+    }
+
+    // Every simulated browser request gets its own DbContext, like on the website.
+    public ApplicationDbContext NewContext()
+    {
+        return new ApplicationDbContext(_options);
+    }
+
+    public CheckoutService NewCheckout(ApplicationDbContext db, string userId)
+    {
+        var identity = new ClaimsIdentity(new[] { new Claim(ClaimTypes.NameIdentifier, userId) }, "Test");
+        var request = new FakeRequest { HttpContext = new DefaultHttpContext { User = new ClaimsPrincipal(identity) } };
+        var pricing = new PricingService();
+        var cart = new CartService(db, pricing, new CatalogService(db, pricing), request);
+        return new CheckoutService(db, cart, new PaymentService());
+    }
+
+    // Adds a customer whose cart contains one unit of each product.
+    public async Task<string> AddCustomerAsync(params Product[] cartProducts)
+    {
+        await using var db = NewContext();
+        var email = $"{Guid.NewGuid():N}@example.com";
+        var user = new ApplicationUser { FullName = "Tamar Katz", Email = email, UserName = email };
+        db.Users.Add(user);
+        db.Carts.Add(new Cart
+        {
+            User = user,
+            Items = cartProducts.Select(p => new CartItem { ProductId = p.Id, Quantity = 1 }).ToList()
+        });
+        await db.SaveChangesAsync();
+        return user.Id;
+    }
+
+    public async Task<Product> AddProductAsync(decimal price, int stock)
+    {
+        await using var db = NewContext();
+        var product = new Product
+        {
+            Name = $"Desk lamp {Guid.NewGuid():N}",
+            Description = "A lamp",
+            ImagePath = "/images/lamp.jpg",
+            Specifications = "Color: White",
+            Price = price,
+            Stock = stock,
+            Category = new Category { Name = Guid.NewGuid().ToString("N") }
+        };
+        db.Products.Add(product);
+        await db.SaveChangesAsync();
+        return product;
+    }
+
+    public async Task<int> StockOfAsync(Product product)
+    {
+        await using var db = NewContext();
+        return await db.Products.Where(p => p.Id == product.Id).Select(p => p.Stock).SingleAsync();
+    }
+
+    public async Task<int> OrderCountAsync(string userId)
+    {
+        await using var db = NewContext();
+        return await db.Orders.CountAsync(o => o.UserId == userId);
+    }
+
+    public async Task<int> CartItemCountAsync(string userId)
+    {
+        await using var db = NewContext();
+        return await db.CartItems.CountAsync(i => i.Cart.UserId == userId);
+    }
+
+    private class FakeRequest : IHttpContextAccessor
+    {
+        public HttpContext? HttpContext { get; set; }
+    }
+}

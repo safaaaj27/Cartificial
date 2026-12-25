@@ -46,6 +46,16 @@ dotnet run -- --reset-db
 
 Pictures uploaded in the admin area are saved in `Cartificial.Web/wwwroot/images/uploads`. They are not in git, and a reset does not delete them. After a reset you can delete that folder.
 
+## Run the automated tests
+
+With the database container running, in the main project folder:
+
+```bash
+dotnet test
+```
+
+The tests use a separate database and delete it afterwards. They do not touch the demo database.
+
 ## Demo accounts
 
 Log in at https://localhost:7240/Account/Login. The admin area is at https://localhost:7240/Admin. Emails: `admin@cartificial.example` (Administrator) and `noa.levi@example.com`, `daniel.cohen@example.com`, `maya.haddad@example.com`, `omar.khalil@example.com` (Customers).

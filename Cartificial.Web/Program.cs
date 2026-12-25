@@ -57,6 +57,8 @@ builder.Services.AddHttpContextAccessor(); // lets CartService read the guest co
 builder.Services.AddScoped<PricingService>();
 builder.Services.AddScoped<CatalogService>();
 builder.Services.AddScoped<CartService>();
+builder.Services.AddScoped<PaymentService>();
+builder.Services.AddScoped<CheckoutService>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<ImageService>();
 builder.Services.AddScoped<ProductAdminService>();

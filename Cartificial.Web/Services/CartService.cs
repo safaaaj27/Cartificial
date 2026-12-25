@@ -28,7 +28,7 @@ public class CartService
         _http = httpContextAccessor.HttpContext!; // this service is used only during a web request
     }
 
-    private string? UserId => _http.User.FindFirstValue(ClaimTypes.NameIdentifier);
+    public string? UserId => _http.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
     // The only place that decides whose cart it is. Nobody can ask for a cart by its number.
     private IQueryable<Cart> CurrentCart()
@@ -144,6 +144,19 @@ public class CartService
     public Task RemoveAsync(int productId)
     {
         return CurrentItems(productId).ExecuteDeleteAsync();
+    }
+
+    // Used by checkout inside its transaction: other changes to this cart must wait.
+    public Task LockCurrentCartAsync()
+    {
+        return _db.Database.ExecuteSqlAsync($"SELECT Id FROM Carts WITH (UPDLOCK) WHERE UserId = {UserId}");
+    }
+
+    public Task RemovePurchasedAsync(List<int> productIds)
+    {
+        return CurrentCart().SelectMany(c => c.Items)
+            .Where(i => productIds.Contains(i.ProductId))
+            .ExecuteDeleteAsync();
     }
 
     // Moves the guest cart into the customer's cart. Called right after login or registration.
