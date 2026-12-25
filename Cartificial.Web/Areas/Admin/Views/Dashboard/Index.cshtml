@@ -1,7 +1,40 @@
+@model DashboardViewModel
 @{
     ViewData["Title"] = "Admin";
 }
 
-<h1 class="h3">Admin area</h1>
-<p>You are logged in as an administrator: <strong>@User.Identity?.Name</strong></p>
-<p>Choose what to manage from the menu above.</p>
+<h1 class="h3 mb-4">Admin area</h1>
+
+<div class="row row-cols-2 row-cols-lg-4 g-2 mb-5">
+    <div class="col"><div class="stat"><span>Total sales</span><strong>@Model.TotalSales.ToString("C")</strong></div></div>
+    <div class="col"><div class="stat"><span>Orders</span><strong>@Model.OrderCount</strong></div></div>
+    <div class="col"><div class="stat"><span>Open orders</span><strong>@Model.OpenOrderCount</strong></div></div>
+    <div class="col"><div class="stat"><span>Customers</span><strong>@Model.CustomerCount</strong></div></div>
+</div>
+
+<div class="row g-5">
+    <div class="col-lg-8">
+        <h2 class="section-title">Latest orders</h2>
+        <partial name="_OrderTable" model="Model.LatestOrders" />
+        <a asp-controller="Orders" asp-action="Index">See all orders</a>
+    </div>
+    <div class="col-lg-4">
+        <h2 class="section-title">Low stock</h2>
+        @if (Model.LowStock.Count == 0)
+        {
+            <p>All products have enough stock.</p>
+        }
+        @foreach (var product in Model.LowStock)
+        {
+            <div class="d-flex align-items-center gap-3 border-bottom py-2">
+                <img src="@product.ImagePath" alt="" class="admin-thumbnail" />
+                <div class="flex-grow-1">
+                    <a asp-controller="Products" asp-action="Stock" asp-route-id="@product.Id">@product.Name</a>
+                    <div class="small @(product.Stock == 0 ? "text-danger" : "text-muted")">
+                        @(product.Stock == 0 ? "Out of stock" : product.Stock + " left")
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

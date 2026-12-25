@@ -7,9 +7,9 @@
 
 <div class="row g-4 g-lg-5">
     <div class="col-md-7">
-        <img src="@Model.ImagePath" alt="@Model.Name" class="product-image w-100" />
+        <span class="zoom"><img src="@Model.ImagePath" alt="@Model.Name" class="product-image w-100" /></span>
     </div>
-    <div class="col-md-5">
+    <div class="col-md-5 product-info">
         <p class="text-muted mb-1">@Model.CategoryName</p>
         <h1 class="h3">@Model.Name</h1>
         <div class="fs-4"><partial name="_Price" model="Model" /></div>
@@ -20,18 +20,18 @@
         <p>@Model.Description</p>
         <p>Stock: <strong id="stock">@Model.Stock</strong></p>
         <partial name="_BuyButtons" model="Model" />
+
+        <h2 class="h5 mt-5">Specifications</h2>
+        <table class="table">
+            <tbody>
+                @foreach (var row in Model.SpecificationRows())
+                {
+                    <tr>
+                        <th scope="row" class="w-50">@row.Key</th>
+                        <td>@row.Value</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
 </div>
-
-<h2 class="h5 mt-4">Specifications</h2>
-<table class="table">
-    <tbody>
-        @foreach (var row in Model.SpecificationRows())
-        {
-            <tr>
-                <th scope="row" class="w-25">@row.Key</th>
-                <td>@row.Value</td>
-            </tr>
-        }
-    </tbody>
-</table>

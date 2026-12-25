@@ -11,6 +11,9 @@ public static class SeedProducts
     private const string Audio = "Headphones & Audio";
     private const string Tablets = "Tablets & E-readers";
     private const string Accessories = "Accessories";
+    private const string Gaming = "Gaming";
+    private const string Cameras = "Cameras";
+    private const string Watches = "Smartwatches";
 
     public static List<Category> CreateCategories()
     {
@@ -20,7 +23,10 @@ public static class SeedProducts
             new() { Name = Phones },
             new() { Name = Audio },
             new() { Name = Tablets },
-            new() { Name = Accessories }
+            new() { Name = Accessories },
+            new() { Name = Gaming },
+            new() { Name = Cameras },
+            new() { Name = Watches }
         };
     }
 
@@ -189,7 +195,83 @@ public static class SeedProducts
                 "A comfortable game controller for Xbox, Windows computers and phones.",
                 "Connection: Xbox Wireless, Bluetooth or USB-C cable", "Batteries: 2 x AA",
                 "Battery life: Up to 40 hours", "Headphone jack: 3.5 mm",
-                "Compatibility: Xbox Series X|S, Xbox One, Windows, Android, iOS")
+                "Compatibility: Xbox Series X|S, Xbox One, Windows, Android, iOS"),
+
+            // ----- Added later, with three new categories -----
+            New(Accessories, "Apple Magic Mouse", 79m, 18, "magic-mouse.jpg",
+                "A slim wireless mouse with a touch surface for scrolling and swiping.",
+                "Connection: Bluetooth", "Surface: Multi-Touch", "Battery: Built-in, rechargeable",
+                "Charging: Lightning", "Weight: 99 g", "Compatibility: macOS and iPadOS"),
+            New(Accessories, "Apple Magic Keyboard", 99m, 14, "magic-keyboard.jpg",
+                "A thin wireless keyboard with quiet keys that matches any Apple desk.",
+                "Connection: Bluetooth", "Battery: Built-in, rechargeable", "Charging: Lightning",
+                "Number pad: No", "Compatibility: macOS, iPadOS and iOS"),
+            New(Phones, "Samsung Galaxy Z Flip5", 899m, 8, "galaxy-z-flip5.jpg",
+                "A phone that folds in half and shows messages on its large cover screen.",
+                "Processor: Qualcomm Snapdragon 8 Gen 2", "RAM: 8 GB", "Storage: 256 GB",
+                "Screen: 6.7-inch foldable AMOLED, 2640 x 1080, 120 Hz", "Cover screen: 3.4-inch",
+                "Battery: 3700 mAh", "Weight: 187 g"),
+            New(Audio, "Apple AirPods Max", 549m, 9, "airpods-max.jpg",
+                "Premium over-ear headphones with aluminum ear cups and a soft mesh headband.",
+                "Type: Over-ear, wireless", "Noise cancelling: Yes", "Battery life: Up to 20 hours",
+                "Chip: Apple H1", "Weight: 384.8 g"),
+            New(Watches, "Samsung Galaxy Watch6 (44 mm)", 299m, 16, "galaxy-watch-6.jpg",
+                "A round smartwatch for sport, sleep and messages, made for Android phones.",
+                "Processor: Exynos W930", "RAM: 2 GB", "Storage: 16 GB", "Screen: 1.5-inch AMOLED, 480 x 480",
+                "Battery: 425 mAh", "Water resistance: 5 ATM, IP68", "Weight: 33.3 g",
+                "Compatibility: Android"),
+            New(Watches, "Apple Watch Series 8 (45 mm)", 399m, 12, "apple-watch-8.jpg",
+                "A smartwatch with an always-on screen, health sensors and crash detection.",
+                "Chip: Apple S8", "Case: 45 mm", "Battery life: Up to 18 hours",
+                "Water resistance: 50 m", "Sensors: Heart rate, ECG, temperature", "Compatibility: iPhone"),
+            New(Watches, "Apple Watch Ultra 2", 799m, 5, "apple-watch-ultra.jpg",
+                "A strong titanium watch for hiking, diving and long training days.",
+                "Chip: Apple S9", "Case: 49 mm titanium", "Battery life: Up to 36 hours",
+                "Water resistance: 100 m", "Weight: 61.4 g", "Compatibility: iPhone"),
+            New(Cameras, "Canon EOS R50 (with 18-45 mm lens)", 679m, 11, "canon-eos-r50.jpg",
+                "A small, easy camera for a first step from phone photos to real photography.",
+                "Sensor: 24.2 MP APS-C", "Video: 4K at 30 fps", "Screen: 3-inch, turning touchscreen",
+                "Lens mount: Canon RF", "Lens: RF-S 18-45 mm included", "Weight: 375 g without lens"),
+            New(Cameras, "Canon EOS R8 (body only)", 1499m, 4, "canon-eos-r8.jpg",
+                "A light full-frame camera for portraits, travel and video.",
+                "Sensor: 24.2 MP full-frame", "Video: 4K at 60 fps", "Screen: 3-inch, turning touchscreen",
+                "Lens mount: Canon RF", "Lens: Not included", "Weight: 461 g"),
+            New(Cameras, "Nikon Z fc (body only)", 859m, 7, "nikon-z-fc.jpg",
+                "A modern camera with the metal dials and the look of a classic film camera.",
+                "Sensor: 20.9 MP APS-C", "Video: 4K at 30 fps", "Screen: 3-inch, turning touchscreen",
+                "Lens mount: Nikon Z", "Lens: Not included", "Weight: 445 g"),
+            New(Cameras, "Sony Alpha 7 IV (body only)", 2499m, 3, "sony-a7-iv.jpg",
+                "A full-frame camera for serious photo and video work.",
+                "Sensor: 33 MP full-frame", "Video: 4K at 60 fps", "Stabilization: 5-axis, in the body",
+                "Lens mount: Sony E", "Lens: Not included", "Weight: 658 g"),
+            New(Gaming, "Nintendo Switch Lite", 199m, 22, "nintendo-switch-lite.jpg",
+                "A small handheld console for playing on the bus, on the sofa or on holiday.",
+                "Screen: 5.5-inch LCD, 1280 x 720", "Storage: 32 GB, microSD card slot",
+                "Battery life: About 3 to 7 hours", "TV output: No", "Weight: 275 g", "Charging: USB-C"),
+            New(Gaming, "Nintendo Switch Pro Controller", 69m, 19, "switch-pro-controller.jpg",
+                "A full-size controller for long evenings with the Nintendo Switch.",
+                "Connection: Bluetooth or USB-C cable", "Battery life: Up to 40 hours", "Motion control: Yes",
+                "Weight: 246 g", "Compatibility: Nintendo Switch"),
+            New(Gaming, "Sony DualSense Wireless Controller", 69m, 26, "dualsense.jpg",
+                "The PlayStation 5 controller, with fine vibration and triggers that push back.",
+                "Connection: Bluetooth or USB-C cable", "Battery: 1560 mAh, built-in",
+                "Vibration: Haptic feedback, adaptive triggers", "Headphone jack: 3.5 mm", "Weight: 280 g"),
+            New(Gaming, "Xbox Series S 512 GB", 299m, 13, "xbox-series-s.jpg",
+                "A compact console for digital games, small enough for any shelf.",
+                "Processor: 8-core AMD Zen 2", "RAM: 10 GB", "Storage: 512 GB SSD",
+                "Video output: HDMI 2.1", "Disc drive: No", "Weight: 1.93 kg"),
+            New(Gaming, "Xbox Series X 1 TB", 499m, 6, "xbox-series-x.jpg",
+                "A powerful console for smooth 4K games, with a disc drive.",
+                "Processor: 8-core AMD Zen 2", "RAM: 16 GB", "Storage: 1 TB SSD",
+                "Video output: HDMI 2.1, up to 4K at 120 Hz", "Disc drive: Yes", "Weight: 4.45 kg"),
+            New(Gaming, "Sony PlayStation 5 Slim 1 TB", 499m, 10, "playstation-5.jpg",
+                "The slimmer PlayStation 5, with very short loading times and a disc drive.",
+                "Processor: 8-core AMD Zen 2", "RAM: 16 GB", "Storage: 1 TB SSD",
+                "Video output: HDMI 2.1, up to 4K at 120 Hz", "Disc drive: Yes", "Weight: 3.2 kg"),
+            New(Cameras, "Fujifilm X-T5 (body only)", 1699m, 6, "fujifilm-x-t5.jpg",
+                "A beautiful camera with real dials, very detailed pictures and lovely colors.",
+                "Sensor: 40.2 MP APS-C", "Video: 6.2K at 30 fps", "Stabilization: 5-axis, in the body",
+                "Lens mount: Fujifilm X", "Lens: Not included", "Weight: 557 g with battery")
         };
 
         // One hidden product, to demonstrate that shoppers cannot see it.

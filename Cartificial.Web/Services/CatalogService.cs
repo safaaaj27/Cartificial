@@ -24,8 +24,14 @@ public class CatalogService
 
     public async Task<HomeViewModel> GetHomePageAsync()
     {
+        // The slideshow shows the three newest products, then products on sale.
+        var newest = await SearchAsync(new CatalogFilterViewModel { Availability = AvailabilityFilter.InStock, Sort = CatalogSort.Newest });
+        var popular = await SearchAsync(new CatalogFilterViewModel { Availability = AvailabilityFilter.InStock, Sort = CatalogSort.Popularity });
+
         return new HomeViewModel
         {
+            Featured = newest.Take(3).Concat(newest.Skip(3).OrderByDescending(p => p.IsOnSale)).Take(6).ToList(),
+            Popular = popular.Take(12).ToList(),
             ProductCount = await VisibleProducts().CountAsync(),
             Categories = await _db.Categories
                 .OrderBy(c => c.Name)
@@ -95,6 +101,7 @@ public class CatalogService
             CatalogSort.Popularity => query
                 .OrderByDescending(p => _db.OrderItems.Where(i => i.ProductId == p.Product.Id).Sum(i => i.Quantity))
                 .ThenBy(p => p.Product.Name),
+            CatalogSort.Newest => query.OrderByDescending(p => p.Product.Id),
             _ => query.OrderBy(p => p.Product.Name)
         };
 

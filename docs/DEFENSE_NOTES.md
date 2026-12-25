@@ -292,3 +292,22 @@ The style is inspired by minimalist fashion shops: black on white, square corner
 - `Views/Shared/_Chat.cshtml` is the chat itself. The page `/Assistant` uses the same file.
 - `wwwroot/js/assistant.js` opens and closes the panel. It keeps the conversation in `sessionStorage`: only in this browser tab, and it is deleted at logout. An old answer keeps the price it had when it was given. The cart and checkout always use the current price.
 - The icon `wwwroot/images/carti.svg` was drawn for this project.
+
+### Moving pictures, real photos and the admin dashboard
+
+**Files that matter**
+
+- `Views/Home/Index.cshtml`: the slideshow (Bootstrap carousel), the moving row "Most wanted" and the category pictures.
+- `wwwroot/js/site.js`: starts the slideshow, handles "Pause motion" and lets sections fade in when they scroll into view.
+- `wwwroot/css/site.css`: the slow zoom, the moving row and the fade are CSS animations (`@keyframes`). The heading font is stored in `wwwroot/fonts`.
+- `Services/CatalogService.cs`: `GetHomePageAsync` chooses the products. Slideshow: the three newest, then products on sale. Moving row: the most popular. Both use `SearchAsync`, so hidden and removed products never appear and the price comes from `PricingService`.
+- `Services/DashboardService.cs`: reads the numbers for `/Admin`: sales, orders, open orders (Pending or Processing), customers, latest orders and products with 5 or fewer in stock.
+- `Data/photo-credits.json` and `/Home/Credits`: author and license of every photo.
+
+**How a request flows (`GET /`)**: `HomeController.Index` calls `CatalogService.GetHomePageAsync`, which returns a `HomeViewModel` from the database. The view writes the slides as HTML. After that the movement happens only in the browser and asks the server for nothing.
+
+**Questions a lecturer might ask**
+
+1. *How does the row move without a visible jump?* The view writes the same list twice. The animation moves the row by exactly the width of one list and then starts again, so the second list stands where the first one was. The copy is hidden from screen readers and the keyboard.
+2. *What about visitors who do not like movement?* "Pause motion" stops everything. If the computer is set to "reduce motion", nothing moves from the start.
+3. *May you use these photos?* Yes. They come from Wikimedia Commons with free licenses, and the site names the author, the license and our changes. For some products the photo shows a very similar model, and the credits page says so.

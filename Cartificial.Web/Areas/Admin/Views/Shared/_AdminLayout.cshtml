@@ -4,7 +4,7 @@
 }
 
 <ul class="nav nav-pills mb-4">
-    @foreach (var name in new[] { "Products", "Categories", "Discounts", "Orders", "Customers" })
+    @foreach (var name in new[] { "Dashboard", "Products", "Categories", "Discounts", "Orders", "Customers" })
     {
         var isCurrent = ViewContext.RouteData.Values["controller"]?.ToString() == name;
         <li class="nav-item">

@@ -1,0 +1,44 @@
+@model List<PhotoCreditViewModel>
+@{
+    ViewData["Title"] = "Photo credits";
+}
+
+<h1 class="h3">Photo credits</h1>
+<p>
+    The product photos come from Wikimedia Commons. We removed the backgrounds, erased small leftovers and added a soft shadow.
+    Edited photos keep the license of the original.
+</p>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr><th>Product</th><th>Original photo</th><th>Author</th><th>License</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var credit in Model)
+            {
+                <tr>
+                    <td>
+                        @credit.Product
+                        @if (credit.Shows != "")
+                        {
+                            <div class="text-muted small">The photo shows @credit.Shows.</div>
+                        }
+                    </td>
+                    <td><a href="@credit.Source" rel="noopener">@credit.Title</a></td>
+                    <td>@credit.Author</td>
+                    <td>
+                        @if (credit.LicenseUrl != "")
+                        {
+                            <a href="@credit.LicenseUrl" rel="noopener">@credit.License</a>
+                        }
+                        else
+                        {
+                            @credit.License
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

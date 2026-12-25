@@ -4,6 +4,8 @@ public class HomeViewModel
 {
     public int ProductCount { get; set; }
     public List<CategoryCountViewModel> Categories { get; set; } = new();
+    public List<ProductCardViewModel> Featured { get; set; } = new(); // the slideshow
+    public List<ProductCardViewModel> Popular { get; set; } = new(); // the moving row
 }
 
 public class CategoryCountViewModel

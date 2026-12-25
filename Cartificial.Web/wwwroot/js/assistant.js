@@ -186,3 +186,13 @@ function create(tag, text, className) {
     element.className = className;
     return element;
 }
+
+// Other links on the page, such as "Ask Carti" on the home page, open the same panel.
+if (panel) {
+    for (const link of document.querySelectorAll("[data-open-chat]")) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            showPanel(true);
+        });
+    }
+}

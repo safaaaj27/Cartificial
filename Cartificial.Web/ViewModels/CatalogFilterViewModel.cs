@@ -14,7 +14,8 @@ public enum CatalogSort
     [Display(Name = "Name")] Name,
     [Display(Name = "Price: low to high")] PriceLowToHigh,
     [Display(Name = "Price: high to low")] PriceHighToLow,
-    [Display(Name = "Most popular")] Popularity
+    [Display(Name = "Most popular")] Popularity,
+    [Display(Name = "Newest")] Newest
 }
 
 // Everything the shopper can choose. The values come from the address (query string).

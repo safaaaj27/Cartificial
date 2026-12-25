@@ -16,10 +16,13 @@
 <body class="d-flex flex-column min-vh-100">
     <header>
         <nav class="site-header">
-            <div class="container-fluid px-3 px-lg-5 d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <a class="site-logo" asp-area="" asp-controller="Home" asp-action="Index">Cartificial</a>
-                <div class="d-flex flex-wrap align-items-center site-links">
+            <div class="container-fluid px-3 px-lg-5 header-grid">
+                <div class="d-flex flex-wrap site-links">
                     <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index">Products</a>
+                    <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index" asp-route-OnSale="true">Sale</a>
+                </div>
+                <a class="site-logo" asp-area="" asp-controller="Home" asp-action="Index">Cartificial</a>
+                <div class="d-flex flex-wrap align-items-center site-links site-links-end">
                     @if (!User.IsInRole(Roles.Administrator))
                     {
                         <a class="site-link" asp-area="" asp-controller="Cart" asp-action="Index">Cart</a>
@@ -63,7 +66,16 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container-fluid px-3 px-lg-5">Cartificial - university project, no real purchases</div>
+        <div class="container-fluid px-3 px-lg-5">
+            <p class="footer-logo">Cartificial</p>
+            <div class="d-flex flex-wrap site-links mb-4">
+                <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index">All products</a>
+                <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index" asp-route-OnSale="true">Sale</a>
+                <a class="site-link" asp-area="" asp-controller="Assistant" asp-action="Index">Ask Carti</a>
+                <a class="site-link" asp-area="" asp-controller="Home" asp-action="Credits">Photo credits</a>
+            </div>
+            <p class="mb-0">Cartificial - university project, no real purchases</p>
+        </div>
     </footer>
 
     @if (showChat && !isChatPage)

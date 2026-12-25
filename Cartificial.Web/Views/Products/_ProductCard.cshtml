@@ -1,7 +1,7 @@
 @model ProductCardViewModel
 
 <div class="card product-card h-100">
-    <a asp-action="Details" asp-route-id="@Model.Id">
+    <a class="zoom" asp-action="Details" asp-route-id="@Model.Id">
         <img src="@Model.ImagePath" alt="@Model.Name" class="card-img-top product-image" loading="lazy" />
     </a>
     <div class="card-body d-flex flex-column">

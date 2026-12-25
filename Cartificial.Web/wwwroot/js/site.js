@@ -22,3 +22,48 @@ document.addEventListener("submit", function (event) {
         button.disabled = true;
     }
 });
+
+// ----- Movement on the home page and in the catalog -----
+const wantsLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// The slideshow starts by itself, and the button stops all movement.
+const hero = document.getElementById("hero");
+if (hero) {
+    const slideshow = new bootstrap.Carousel(hero, { ride: false });
+    const motionButton = hero.querySelector("[data-motion]");
+    let isMoving = !wantsLessMotion;
+    showMotion();
+
+    motionButton.addEventListener("click", function () {
+        isMoving = !isMoving;
+        showMotion();
+    });
+
+    function showMotion() {
+        document.body.classList.toggle("motion-off", !isMoving);
+        motionButton.textContent = isMoving ? "Pause motion" : "Start motion";
+        if (isMoving) {
+            slideshow.cycle();
+        } else {
+            slideshow.pause();
+        }
+    }
+}
+
+// Sections below the screen fade in when the visitor scrolls to them.
+if (!wantsLessMotion && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function (entries) {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove("reveal-wait");
+                observer.unobserve(entry.target);
+            }
+        }
+    });
+    for (const element of document.querySelectorAll(".reveal")) {
+        if (element.getBoundingClientRect().top > window.innerHeight) {
+            element.classList.add("reveal-wait");
+            observer.observe(element);
+        }
+    }
+}

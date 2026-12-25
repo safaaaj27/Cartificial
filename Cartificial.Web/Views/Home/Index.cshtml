@@ -3,27 +3,89 @@
     ViewData["Title"] = "Home";
 }
 
-<section class="hero">
+@* The slideshow. Bootstrap changes the slides, the CSS adds the slow zoom. All products come from the database. *@
+@if (Model.Featured.Count > 0)
+{
+    <section id="hero" class="hero full-bleed carousel slide carousel-fade" data-bs-interval="5500" data-bs-pause="false" aria-label="Featured products">
+        <div class="carousel-inner">
+            @for (var i = 0; i < Model.Featured.Count; i++)
+            {
+                var product = Model.Featured[i];
+                <div class="carousel-item @(i == 0 ? "active" : "")">
+                    <div class="hero-slide">
+                        <div class="hero-text">
+                            <p class="eyebrow">@(product.IsOnSale ? "On sale now" : "New in") &middot; @product.CategoryName</p>
+                            <h2 class="hero-title">@product.Name</h2>
+                            <partial name="_Price" model="product" />
+                            <a class="btn btn-primary mt-3" asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">Discover</a>
+                        </div>
+                        <img src="@product.ImagePath" alt="@product.Name" class="hero-image" />
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="carousel-indicators">
+            @for (var i = 0; i < Model.Featured.Count; i++)
+            {
+                <button type="button" data-bs-target="#hero" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-label="Slide @(i + 1)"></button>
+            }
+        </div>
+        <button type="button" class="motion-button" data-motion aria-pressed="false">Pause motion</button>
+    </section>
+}
+
+<section class="intro reveal">
     <h1>Welcome to Cartificial</h1>
     <p>
         We currently have <strong id="product-count">@Model.ProductCount</strong> products in our shop.
     </p>
-    <a class="btn btn-primary" asp-controller="Products" asp-action="Index">See all products</a>
+    <a class="btn btn-outline-primary" asp-controller="Products" asp-action="Index">See all products</a>
 </section>
 
-<h2 class="h5 mb-3">Categories</h2>
-<div class="row row-cols-2 row-cols-lg-3 gx-2 gy-4">
-    @foreach (var category in Model.Categories)
-    {
-        <div class="col position-relative">
-            @if (category.ImagePath != null)
+@* The moving row. The list is written twice, so the movement can repeat without a visible jump. *@
+<section class="reveal mb-section">
+    <h2 class="section-title">Most wanted</h2>
+    <div class="strip full-bleed">
+        <div class="strip-track">
+            @foreach (var isCopy in new[] { false, true })
             {
-                <img src="@category.ImagePath" alt="" class="product-image w-100" />
+                <div class="strip-list" aria-hidden="@(isCopy ? "true" : "false")">
+                    @foreach (var product in Model.Popular)
+                    {
+                        <a class="strip-item" tabindex="@(isCopy ? -1 : 0)" asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">
+                            <span class="zoom"><img src="@product.ImagePath" alt="" class="product-image w-100" /></span>
+                            <span class="strip-name">@product.Name</span>
+                            <span>@product.CurrentPrice.ToString("C")</span>
+                        </a>
+                    }
+                </div>
             }
-            <h3 class="h6 mt-2 mb-0">
-                <a class="stretched-link text-decoration-none" asp-controller="Products" asp-action="Index" asp-route-CategoryId="@category.Id">@category.Name</a>
-            </h3>
-            <p class="text-muted small">@category.ProductCount products</p>
         </div>
-    }
-</div>
+    </div>
+</section>
+
+<section class="mb-section">
+    <h2 class="section-title reveal">Categories</h2>
+    <div class="row row-cols-2 row-cols-lg-4 gx-2 gy-4">
+        @foreach (var category in Model.Categories)
+        {
+            <div class="col position-relative reveal">
+                @if (category.ImagePath != null)
+                {
+                    <span class="zoom"><img src="@category.ImagePath" alt="" class="product-image w-100" loading="lazy" /></span>
+                }
+                <h3 class="category-name">
+                    <a class="stretched-link text-decoration-none" asp-controller="Products" asp-action="Index" asp-route-CategoryId="@category.Id">@category.Name</a>
+                </h3>
+                <p class="text-muted small">@category.ProductCount products</p>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="carti-banner full-bleed reveal">
+    <img src="~/images/carti.svg" alt="" width="96" height="96" />
+    <h2>Not sure what to choose?</h2>
+    <p>Carti, our AI assistant, finds and compares products for you.</p>
+    <a class="btn btn-primary" data-open-chat asp-controller="Assistant" asp-action="Index">Ask Carti</a>
+</section>
