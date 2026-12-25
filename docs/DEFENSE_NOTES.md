@@ -354,3 +354,9 @@ The style is inspired by minimalist fashion shops: black on white, square corner
 1. *Can a friendly AI say something false?* Yes, its text can. That is why names, prices, stock and specifications on the screen come from our database, and the instructions forbid facts that are not in the specifications. The instructions lower the risk, they do not remove it.
 2. *Where is the API key, and how do you know it did not leak?* In `dotnet user-secrets`, in a folder outside the project. We searched all files and the whole git history for the key and found it 0 times.
 3. *How do you know the README works?* The project was cloned into an empty folder and started with its own secrets and a new, empty database.
+
+## 100 products
+
+The products are in `Data/SeedProducts.cs`. They are written to the database when it is created or reset; after that the website reads only the database. No view or service had to change for 100 products, because the count, categories and filters are database queries. Pictures lower on the page load only when you scroll to them (`loading="lazy"`).
+
+*Lecturer question: does Carti get all 100 products?* Only if the question does not name a category or a price limit. Otherwise the server first chooses the relevant ones.

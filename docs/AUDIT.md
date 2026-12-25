@@ -44,7 +44,7 @@ Date: December 25, 2026. Brief: "Introduction to Computer Communications - Proje
 | 17 | Sort by price and popularity | Same; a new order changed the popularity order |
 | 18 | Cart: add, change, remove, Buy Now | Cart suite |
 | 19 | Own order history and statuses | A customer saw the new status after the admin changed it |
-| 20 | At least 25 realistic products in four categories | 50 visible products in 8 categories |
+| 20 | At least 25 realistic products in four categories | 100 visible products in 8 categories |
 | 21 | Card and details show the required fields | Catalog suite; every image loads |
 | 22 | Home page count comes from the database | It changed after adding, hiding and removing a product |
 | 23 | In stock: both buttons. Out of stock: label, no purchase | Buttons checked on the pages; a direct request to buy was refused too |
@@ -98,3 +98,7 @@ Date: December 25, 2026. Brief: "Introduction to Computer Communications - Proje
 One browser check reported a JavaScript error once and passed in six repeats. The cause was not found. It may be Chrome cancelling the fade between two pages.
 
 **Specifications compared:** Galaxy Watch6, Galaxy Z Flip5 (samsung.com, gsmarena.com); Apple Watch Ultra 2, AirPods Max (apple.com); Canon EOS R50 and R8 (apotelyt.com, photographylife.com); Nikon Z fc and Sony Alpha 7 IV (imaging-resource.com, apotelyt.com: 659 g for the Sony, the shop says 658 g); Fujifilm X-T5 (fujifilm-dsc.com); PlayStation 5 Slim (blog.playstation.com); DualSense (psu.com); Xbox Series X and S (xbox.com, techradar.com); Switch Lite and Pro Controller (nintendo.com); ThinkPad X1 Carbon Gen 11 (lenovo.com); Keychron K2 (keychron.com). Fairphone 4 was compared too (gsmarena.com).
+
+# After phase 11: 100 products
+
+50 products were added, so the shop shows 100 (101 with the hidden one). All automated tests and website checks passed again. Key numbers of 8 new products were compared with other sources (Huawei MateBook 14 and X Pro, Garmin Instinct 2 Solar, JBL Live 650BTNC, Logitech G515, Beyerdynamic DT 990 Pro, Canon EOS R100, Instax Mini 40) and agreed. The other 42 were not compared. 25 of the 101 photos show a similar or maybe different version of the product; the page `/Home/Credits` says which.

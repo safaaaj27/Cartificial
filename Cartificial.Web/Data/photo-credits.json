@@ -20,6 +20,36 @@
     "shows": "an earlier Aspire 5"
   },
   {
+    "product": "Amazon Echo Dot (3rd generation) Speaker",
+    "file": "echo-dot-3.jpg",
+    "title": "Alexa Amazon Echo Dot 3rd Gen Smart Speaker - Sandstone Fabric (Creative Commons) (51048461088).jpg",
+    "author": "Smart Home Perfected",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alexa_Amazon_Echo_Dot_3rd_Gen_Smart_Speaker_-_Sandstone_Fabric_(Creative_Commons)_(51048461088).jpg",
+    "shows": ""
+  },
+  {
+    "product": "Amazon Fire TV Stick (3rd generation)",
+    "file": "fire-tv-stick.jpg",
+    "title": "Amazon Fire TV Stick HDMI.jpg",
+    "author": "ubahnverleih",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Amazon_Fire_TV_Stick_HDMI.jpg",
+    "shows": "an earlier Fire TV Stick"
+  },
+  {
+    "product": "Amazon Kindle Oasis (10th generation)",
+    "file": "kindle-oasis.jpg",
+    "title": "Kindle Oasis.jpg",
+    "author": "Brevity",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kindle_Oasis.jpg",
+    "shows": "a Kindle Oasis, maybe of another generation"
+  },
+  {
     "product": "Amazon Kindle Paperwhite (11th generation)",
     "file": "kindle-paperwhite.jpg",
     "title": "2023 Amazon Kindle Paperwhite (1).jpg",
@@ -27,6 +57,16 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:2023_Amazon_Kindle_Paperwhite_(1).jpg",
+    "shows": ""
+  },
+  {
+    "product": "Apple AirPods (3rd generation)",
+    "file": "airpods-3.jpg",
+    "title": "AirPods 3.jpg",
+    "author": "Yovt",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:AirPods_3.jpg",
     "shows": ""
   },
   {
@@ -47,6 +87,16 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:AirPods_Pro_(2nd_generation).jpg",
+    "shows": ""
+  },
+  {
+    "product": "Apple HomePod mini Speaker",
+    "file": "homepod-mini.jpg",
+    "title": "Apple HomePod mini.jpg",
+    "author": "Arne Müseler",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_HomePod_mini.jpg",
     "shows": ""
   },
   {
@@ -90,6 +140,26 @@
     "shows": ""
   },
   {
+    "product": "Apple Pencil (2nd generation)",
+    "file": "apple-pencil-2.jpg",
+    "title": "Apple Pencil 2 (51013514266).jpg",
+    "author": "ajay_suresh",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_Pencil_2_(51013514266).jpg",
+    "shows": ""
+  },
+  {
+    "product": "Apple TV 4K 128 GB (3rd generation)",
+    "file": "apple-tv-4k.jpg",
+    "title": "A2843.png",
+    "author": "Korhoden",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:A2843.png",
+    "shows": ""
+  },
+  {
     "product": "Apple Watch Series 8 (45 mm)",
     "file": "apple-watch-8.jpg",
     "title": "Apple Watch Series 8 Midnight Aluminium Case.jpg",
@@ -130,6 +200,36 @@
     "shows": "the iPad Air 4th generation, which looks the same"
   },
   {
+    "product": "Apple iPad Pro 12.9-inch (6th generation)",
+    "file": "ipad-pro-13.jpg",
+    "title": "IPad Pro 12.9-inch (6th generation) rear.jpg",
+    "author": "茅野ふたば",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IPad_Pro_12.9-inch_(6th_generation)_rear.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Apple iPhone 13 mini",
+    "file": "iphone-13-mini.jpg",
+    "title": "IPhone 13 Mini Grün Freigestellt.png",
+    "author": "DYVER",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IPhone_13_Mini_Gr%C3%BCn_Freigestellt.png",
+    "shows": ""
+  },
+  {
+    "product": "Apple iPhone 14 Pro",
+    "file": "iphone-14-pro.jpg",
+    "title": "IPhone 14 Pro - black (2).jpg",
+    "author": "Ssu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IPhone_14_Pro_-_black_(2).jpg",
+    "shows": ""
+  },
+  {
     "product": "Apple iPhone 15",
     "file": "iphone-15.jpg",
     "title": "Back of iPhone 15.jpg",
@@ -150,6 +250,16 @@
     "shows": ""
   },
   {
+    "product": "Apple iPhone SE (3rd generation)",
+    "file": "iphone-se-3.jpg",
+    "title": "IPhone SE 4.7\" product red back.jpg",
+    "author": "Phiarc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IPhone_SE_4.7%22_product_red_back.jpg",
+    "shows": ""
+  },
+  {
     "product": "Audio-Technica ATH-M50x",
     "file": "ath-m50x.jpg",
     "title": "Audio Technica ATH-M50 Headphones.jpg",
@@ -160,6 +270,16 @@
     "shows": "the earlier ATH-M50"
   },
   {
+    "product": "Beyerdynamic DT 990 Pro (250 ohm)",
+    "file": "dt-990-pro.jpg",
+    "title": "Beyerdynamic DT990 PRO headphones.jpg",
+    "author": "Jud McCranie",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beyerdynamic_DT990_PRO_headphones.jpg",
+    "shows": ""
+  },
+  {
     "product": "Bose QuietComfort 45",
     "file": "bose-qc45.jpg",
     "title": "Bose QuietComfort 35 II Wireless Headphones.jpg",
@@ -168,6 +288,36 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_35_II_Wireless_Headphones.jpg",
     "shows": "the QuietComfort 35 II"
+  },
+  {
+    "product": "Bose SoundLink Flex Bluetooth Speaker",
+    "file": "bose-soundlink-flex.jpg",
+    "title": "Bose SoundLink Flex Speaker.jpg",
+    "author": "TaurusEmerald",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bose_SoundLink_Flex_Speaker.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Canon EOS R100 (body only)",
+    "file": "canon-eos-r100.jpg",
+    "title": "Canon EOS R100, front, cap off.jpg",
+    "author": "FreeMediaKid!",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Canon_EOS_R100,_front,_cap_off.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Canon EOS R5 (body only)",
+    "file": "canon-eos-r5.jpg",
+    "title": "CanonR5 angled.jpg",
+    "author": "Yerpo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CanonR5_angled.jpg",
+    "shows": ""
   },
   {
     "product": "Canon EOS R50 (with 18-45 mm lens)",
@@ -190,6 +340,16 @@
     "shows": ""
   },
   {
+    "product": "DJI Mini 2 Camera Drone",
+    "file": "dji-mini-2.jpg",
+    "title": "DJI Mini 2.jpg",
+    "author": "Florian Fuchs",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DJI_Mini_2.jpg",
+    "shows": ""
+  },
+  {
     "product": "Dell XPS 13 (9340)",
     "file": "dell-xps-13.jpg",
     "title": "DELL XPS13&XPS15 31 (22146378899).jpg",
@@ -198,6 +358,16 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:DELL_XPS13%26XPS15_31_(22146378899).jpg",
     "shows": "an earlier XPS 13"
+  },
+  {
+    "product": "Dell XPS 15 (9530)",
+    "file": "dell-xps-15.jpg",
+    "title": "DELL XPS13&XPS15 34 (22145202610).jpg",
+    "author": "TAKA@P.P.R.S",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DELL_XPS13%26XPS15_34_(22145202610).jpg",
+    "shows": "an earlier XPS 15"
   },
   {
     "product": "Fairphone 4",
@@ -210,6 +380,36 @@
     "shows": ""
   },
   {
+    "product": "Fairphone 5",
+    "file": "fairphone-5.jpg",
+    "title": "Fairphone 5.png",
+    "author": "Fairphone",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fairphone_5.png",
+    "shows": ""
+  },
+  {
+    "product": "Fujifilm Instax Mini 11 Instant Camera",
+    "file": "instax-mini-11.jpg",
+    "title": "מצלמת אינסטקס מיני 11 FUJIFILM INSTAX MINI- בצבע כחול.jpg",
+    "author": "ORANIT DORON",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%A6%D7%9C%D7%9E%D7%AA_%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%A7%D7%A1_%D7%9E%D7%99%D7%A0%D7%99_11_FUJIFILM_INSTAX_MINI-_%D7%91%D7%A6%D7%91%D7%A2_%D7%9B%D7%97%D7%95%D7%9C.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Fujifilm Instax Mini 40 Instant Camera",
+    "file": "instax-mini-40.jpg",
+    "title": "Fuji Instax Mini 40.jpg",
+    "author": "Sgroey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuji_Instax_Mini_40.jpg",
+    "shows": ""
+  },
+  {
     "product": "Fujifilm X-T5 (body only)",
     "file": "fujifilm-x-t5.jpg",
     "title": "Fujifilm-X-T5.jpg",
@@ -217,6 +417,46 @@
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:Fujifilm-X-T5.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Garmin Forerunner 245",
+    "file": "garmin-forerunner-245.jpg",
+    "title": "Garmin fitness watch .jpg",
+    "author": "GautamSudhanshu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garmin_fitness_watch_.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Garmin Forerunner 945",
+    "file": "garmin-forerunner-945.jpg",
+    "title": "Forerunner 945 Music.jpg",
+    "author": "TheKleptomaniac",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Forerunner_945_Music.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Garmin Instinct 2 Solar",
+    "file": "garmin-instinct-2.jpg",
+    "title": "Garmin Instinct 2 Solar Smartwatch Fitness tracker activity.png",
+    "author": "Mantelmoewe",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garmin_Instinct_2_Solar_Smartwatch_Fitness_tracker_activity.png",
+    "shows": ""
+  },
+  {
+    "product": "Google Pixel 7 Pro",
+    "file": "pixel-7-pro.jpg",
+    "title": "Google Pixel 7 20230416 HOF00377 RAW-Export.png",
+    "author": "PantheraLeo1359531",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Google_Pixel_7_20230416_HOF00377_RAW-Export.png",
     "shows": ""
   },
   {
@@ -240,6 +480,36 @@
     "shows": "an earlier Pavilion 15"
   },
   {
+    "product": "HP Spectre x360 (13.5-inch)",
+    "file": "hp-spectre-x360.jpg",
+    "title": "HP Spectre x360 2016 (31538364704).jpg",
+    "author": "Amanz Network",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HP_Spectre_x360_2016_(31538364704).jpg",
+    "shows": "an earlier Spectre x360"
+  },
+  {
+    "product": "Huawei MateBook 14 (2023)",
+    "file": "matebook-14.jpg",
+    "title": "Huawei MateBook 14 (2023), February 4, 2024.jpg",
+    "author": "メイド理世",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Huawei_MateBook_14_(2023),_February_4,_2024.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Huawei MateBook X Pro (2023)",
+    "file": "matebook-x-pro.jpg",
+    "title": "Huawei MateBook X Pro (2023), February 4, 2024 (1).jpg",
+    "author": "メイド理世",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Huawei_MateBook_X_Pro_(2023),_February_4,_2024_(1).jpg",
+    "shows": ""
+  },
+  {
     "product": "JBL Flip 5 Bluetooth Speaker",
     "file": "jbl-flip-5.jpg",
     "title": "JBL speaker, 2021.jpg",
@@ -248,6 +518,16 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:JBL_speaker,_2021.jpg",
     "shows": "a JBL speaker, model not stated"
+  },
+  {
+    "product": "JBL Live 650BTNC",
+    "file": "jbl-live-650.jpg",
+    "title": "JBL LIVE 650 BTNC (Over-Ear Noise Cancelling Headphone). (51127342181).jpg",
+    "author": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:JBL_LIVE_650_BTNC_(Over-Ear_Noise_Cancelling_Headphone)._(51127342181).jpg",
+    "shows": ""
   },
   {
     "product": "Keychron K2 Mechanical Keyboard",
@@ -270,6 +550,16 @@
     "shows": "the IdeaPad 3"
   },
   {
+    "product": "Lenovo ThinkPad T14 Gen 2",
+    "file": "thinkpad-t14.jpg",
+    "title": "ThinkPad T14.jpg",
+    "author": "Edvard10",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:ThinkPad_T14.jpg",
+    "shows": "a ThinkPad T14, maybe of another generation"
+  },
+  {
     "product": "Lenovo ThinkPad X1 Carbon Gen 11",
     "file": "thinkpad-x1-carbon.jpg",
     "title": "Lenovo ThinkPad X1 Carbon Ultrabook.jpg",
@@ -290,6 +580,26 @@
     "shows": "the Logitech C922"
   },
   {
+    "product": "Logitech G502 Hero Gaming Mouse",
+    "file": "g502.jpg",
+    "title": "Ratón Logitech G502.jpg",
+    "author": "MarcT.11",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rat%C3%B3n_Logitech_G502.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Logitech G515 Lightspeed TKL Keyboard",
+    "file": "g515.jpg",
+    "title": "Logitech G515 Lightspeed TKL Wireless Keyboard.jpg",
+    "author": "TaurusEmerald",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Logitech_G515_Lightspeed_TKL_Wireless_Keyboard.jpg",
+    "shows": ""
+  },
+  {
     "product": "Logitech K380 Keyboard",
     "file": "logitech-k380.jpg",
     "title": "Logitech K380 CJK Keyboard.jpg",
@@ -297,6 +607,26 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Logitech_K380_CJK_Keyboard.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Logitech K400 Plus Keyboard with Touchpad",
+    "file": "k400-plus.jpg",
+    "title": "Logitech K400plus.jpg",
+    "author": "Morn",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Logitech_K400plus.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Logitech M570 Wireless Trackball",
+    "file": "m570.jpg",
+    "title": "Logitech M570 trackball (DSCF2656).jpg",
+    "author": "Trougnouf",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Logitech_M570_trackball_(DSCF2656).jpg",
     "shows": ""
   },
   {
@@ -308,6 +638,26 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Logitech_MX_Master_3S_HS07.jpg",
     "shows": "the MX Master 3S, which looks the same"
+  },
+  {
+    "product": "Logitech Marathon M705 Mouse",
+    "file": "logitech-m705.jpg",
+    "title": "2023 Mysz komputerowa Logitech M705.jpg",
+    "author": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Mysz_komputerowa_Logitech_M705.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Microsoft Surface Laptop Go",
+    "file": "surface-laptop-go.jpg",
+    "title": "A platinum Microsoft Surface Laptop Go.jpg",
+    "author": "Ckazemi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_platinum_Microsoft_Surface_Laptop_Go.jpg",
+    "shows": ""
   },
   {
     "product": "Microsoft Surface Pro 9",
@@ -330,6 +680,26 @@
     "shows": ""
   },
   {
+    "product": "Nikon Z30 (with 16-50 mm lens)",
+    "file": "nikon-z30.jpg",
+    "title": "Nikon Z30 oblique.jpg",
+    "author": "Phiarc",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nikon_Z30_oblique.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Nintendo Switch",
+    "file": "nintendo-switch.jpg",
+    "title": "Nintendo Switch (49852024811).jpg",
+    "author": "Brandon Sakai",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_(49852024811).jpg",
+    "shows": ""
+  },
+  {
     "product": "Nintendo Switch Lite",
     "file": "nintendo-switch-lite.jpg",
     "title": "Nintendo Switch Lite Grey - 01.jpg",
@@ -337,6 +707,16 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_Lite_Grey_-_01.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Nintendo Switch OLED Model",
+    "file": "switch-oled.jpg",
+    "title": "Nintendo Switch OLED Model - 7.jpg",
+    "author": "Kyu3a",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_OLED_Model_-_7.jpg",
     "shows": ""
   },
   {
@@ -370,6 +750,46 @@
     "shows": ""
   },
   {
+    "product": "Raspberry Pi 5 (8 GB)",
+    "file": "raspberry-pi-5.jpg",
+    "title": "23551-raspberry-pi-5.jpg",
+    "author": "SparkFun Electronics",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:23551-raspberry-pi-5.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Razer DeathAdder V2 Pro Mouse",
+    "file": "deathadder-v2-pro.jpg",
+    "title": "Razer DeathAdder V2 Pro Wireless on a mousepad.jpg",
+    "author": "FingerWiki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Razer_DeathAdder_V2_Pro_Wireless_on_a_mousepad.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Ricoh GR III",
+    "file": "ricoh-gr-iii.jpg",
+    "title": "Ricoh GR III (5).jpg",
+    "author": "Stephan van Helden",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ricoh_GR_III_(5).jpg",
+    "shows": ""
+  },
+  {
+    "product": "Samsung Galaxy A34 5G",
+    "file": "galaxy-a34.jpg",
+    "title": "Samsung Galaxy A34 5G 20231122 HOF01948-HDR RAW-Export cens.png",
+    "author": "PantheraLeo1359531",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A34_5G_20231122_HOF01948-HDR_RAW-Export_cens.png",
+    "shows": ""
+  },
+  {
     "product": "Samsung Galaxy A54 5G",
     "file": "galaxy-a54.jpg",
     "title": "Back of the Samsung Galaxy A54 5G (cropped).jpg",
@@ -380,6 +800,26 @@
     "shows": ""
   },
   {
+    "product": "Samsung Galaxy Buds2",
+    "file": "galaxy-buds-2.jpg",
+    "title": "Samsung Galaxy Buds2 (Docked).jpg",
+    "author": "Michael",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Buds2_(Docked).jpg",
+    "shows": ""
+  },
+  {
+    "product": "Samsung Galaxy S23 Ultra",
+    "file": "galaxy-s23-ultra.jpg",
+    "title": "Samsung Galaxy S23 Ultra, 512 GB, Lavender 20230416 HOF00318 RAW-Export cens.png",
+    "author": "PantheraLeo1359531",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S23_Ultra,_512_GB,_Lavender_20230416_HOF00318_RAW-Export_cens.png",
+    "shows": ""
+  },
+  {
     "product": "Samsung Galaxy S24",
     "file": "galaxy-s24.jpg",
     "title": "Samsung Galaxy S24 01.jpg",
@@ -387,6 +827,16 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S24_01.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Samsung Galaxy Tab A7 (10.4-inch)",
+    "file": "galaxy-tab-a7.jpg",
+    "title": "Galaxy tab a7 2020 bng.jpg",
+    "author": "Posotivoli",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Galaxy_tab_a7_2020_bng.jpg",
     "shows": ""
   },
   {
@@ -460,6 +910,16 @@
     "shows": ""
   },
   {
+    "product": "Sony DualShock 4 Controller",
+    "file": "dualshock-4.jpg",
+    "title": "DualShock 4.jpg",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:DualShock_4.jpg",
+    "shows": ""
+  },
+  {
     "product": "Sony PlayStation 5 Slim 1 TB",
     "file": "playstation-5.jpg",
     "title": "PS5 Stand.jpg",
@@ -467,6 +927,26 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:PS5_Stand.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Sony PlayStation VR2 Headset",
+    "file": "psvr2.jpg",
+    "title": "PlayStation VR2.jpg",
+    "author": "ArlindoPereira",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PlayStation_VR2.jpg",
+    "shows": ""
+  },
+  {
+    "product": "Sony WH-1000XM3",
+    "file": "sony-wh-1000xm3.jpg",
+    "title": "Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.4.jpg",
+    "author": "www.digitalpush.net",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.4.jpg",
     "shows": ""
   },
   {
@@ -478,6 +958,26 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.4.jpg",
     "shows": "the previous WH-1000XM3"
+  },
+  {
+    "product": "Valve Steam Deck LCD 256 GB",
+    "file": "steam-deck.jpg",
+    "title": "Steam Deck LCD.png",
+    "author": "ChrisRebb",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Steam_Deck_LCD.png",
+    "shows": ""
+  },
+  {
+    "product": "Xbox Adaptive Controller",
+    "file": "xbox-adaptive.jpg",
+    "title": "InclusiveGameLab Xbox-Adaptive-Controller 4 CC-BY-SA 01.jpg",
+    "author": "InclusiveGameLab",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:InclusiveGameLab_Xbox-Adaptive-Controller_4_CC-BY-SA_01.jpg",
+    "shows": ""
   },
   {
     "product": "Xbox Series S 512 GB",
