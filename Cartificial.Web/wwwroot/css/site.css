@@ -590,7 +590,7 @@ main > .hero:first-child {
     max-width: 760px;
 }
 
-#chat-messages {
+#chat-messages, #chat-list {
     border: 1px solid #d9d9d9;
     height: 55vh;
     margin-bottom: 0.75rem;
@@ -634,7 +634,7 @@ main > .hero:first-child {
     display: none;
 }
 
-.chat-panel #chat-messages {
+.chat-panel :is(#chat-messages, #chat-list) {
     flex: 1;
     min-height: 0;
 }
@@ -656,6 +656,28 @@ main > .hero:first-child {
     overflow-wrap: anywhere;
     padding: 0.5rem 0.75rem;
     width: fit-content;
+}
+
+/* One old conversation in the list "My chats" */
+.chat-list-item {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #d9d9d9;
+    display: block;
+    padding: 0.6rem 0.25rem;
+    text-align: start;
+    width: 100%;
+}
+
+.chat-list-item:hover, .chat-list-item[aria-current] {
+    background: #ededed;
+}
+
+.chat-list-title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .chat-question-text {

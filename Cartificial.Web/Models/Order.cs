@@ -30,6 +30,10 @@ public class Order
     [StringLength(10)]
     public string? ShippingPostalCode { get; set; }
 
+    // The language of the customer at checkout: en, he or ar. Later emails use it.
+    [StringLength(2)]
+    public string Language { get; set; } = "en";
+
     // Too late once the parcel is on its way.
     public bool CanBeCancelled => Status == OrderStatus.Pending || Status == OrderStatus.Processing;
 

@@ -24,18 +24,34 @@ public static class Texts
         return string.Format(T(english), values.Select(v => v is string text ? KeepTogether(text) : v).ToArray());
     }
 
-    // Carti answers in the language of the question, also when the page is in another language.
-    // English letters say nothing: "iPhone 15" can be part of any language, so then the page decides.
-    public static void UseLanguageOf(string text)
+    // Common words that show that a question is in English.
+    private static readonly HashSet<string> EnglishWords = new()
     {
-        if (text.Any(c => c is >= '\u05D0' and <= '\u05EA'))
+        "the", "is", "are", "it", "this", "that", "these", "and", "or", "for", "from", "with", "without", "under", "than",
+        "what", "which", "who", "how", "much", "do", "does", "can", "could", "have", "has", "need", "want", "looking",
+        "show", "find", "compare", "tell", "add", "buy", "give", "suggest", "recommend", "you", "my", "about", "between",
+        "cheap", "cheaper", "cheapest", "better", "best", "good", "something", "gift",
+        "hi", "hello", "hey", "thanks", "thank", "please", "yes"
+    };
+
+    // The language of a chat question: "he", "ar" or "en". Null if it is not clear:
+    // "iPhone 15" can be part of any language.
+    public static string? FindLanguage(string text)
+    {
+        var hebrew = text.Count(c => c is >= '\u05D0' and <= '\u05EA');
+        var arabic = text.Count(c => c is >= '\u0621' and <= '\u064A');
+        if (hebrew + arabic > 0)
         {
-            CultureInfo.CurrentUICulture = new CultureInfo("he");
+            return hebrew >= arabic ? "he" : "ar"; // also with an English product name in the sentence
         }
-        else if (text.Any(c => c is >= '\u0621' and <= '\u064A'))
-        {
-            CultureInfo.CurrentUICulture = new CultureInfo("ar");
-        }
+        var words = text.ToLowerInvariant().Split(' ', '.', ',', '!', '?', '\'', '\u2019');
+        return words.Any(EnglishWords.Contains) ? "en" : null;
+    }
+
+    // From here on, T uses this language. It ends with the current request.
+    public static void UseLanguage(string language)
+    {
+        CultureInfo.CurrentUICulture = new CultureInfo(language);
     }
 
     // Order dates are stored in UTC and shown in local time, with the month in the visitor's language.

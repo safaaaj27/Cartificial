@@ -476,8 +476,8 @@ It saves something (a cookie), and in this project GET never changes anything. T
 
 ### How a request flows: "ומה הכי קל מביניהם?" (and which is the lightest?)
 
-1. The browser sends `POST /Assistant/Ask` with only this question. It does not send the old messages, so nobody can invent them.
-2. The server loads the visitor's last 5 messages from the database: by user ID, or by the random ID in the guest cookie.
+1. The browser sends `POST /Assistant/Ask` with this question and the ID of the open conversation. It does not send the old messages, so nobody can invent them.
+2. The server loads the last 5 messages of this conversation from the database, only if they belong to the visitor: by user ID, or by the random ID in the guest cookie.
 3. The products shown in those messages are sent to the AI again, together with the messages and the new question. It is still one AI call.
 4. The AI answers in the language of the question. The server checks the reply as before: known IDs, stock, budget, no figures in the text.
 5. The question, the answer text and the product **IDs** are saved, and the JSON goes to the browser.
@@ -489,7 +489,7 @@ It saves something (a cookie), and in this project GET never changes anything. T
 No. Every call to the AI starts from zero, like every HTTP request. Our server sends the last messages again each time. We also ask Google not to store the conversation (`store = false`).
 
 **2. Can someone read another customer's conversation?**
-No. There is no ID in the address. The server uses the login cookie, or a random 32-character ID in an HttpOnly cookie. After login the guest's messages move to the account, and after logout the chat is empty.
+No. Knowing the ID of a conversation is not enough: every query also filters by the visitor. The server uses the login cookie, or a random 32-character ID in an HttpOnly cookie. After login the guest's messages move to the account, and after logout the chat is empty.
 
 **3. How does the server check a budget in shekels?**
 It converts the product price to shekels and compares it with the limit in the question. If the question names no currency, the currency the visitor chose is used.
@@ -626,3 +626,41 @@ The customer who made the order, and the administrator. Order queries filter by 
 
 **3. What happened to orders from before this feature?**
 The migration gave them an empty address, and the page says "No address was saved with this order."
+
+## Bonus: several chats with Carti, changing the language, and an email for a new order status
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Models/ChatMessage.cs` | `ConversationId`: messages with the same ID are one chat |
+| `Services/ChatHistoryService.cs` | The list of chats, the messages of one chat, and deleting one chat |
+| `Services/Texts.cs` | `FindLanguage`: Hebrew letters, Arabic letters or common English words |
+| `wwwroot/js/assistant.js` | The buttons "New chat" and "My chats". Remembers the open chat for the next page |
+| `Services/OrderEmailService.cs` | `SendStatusAsync`: the email after the administrator changes the status |
+| `Models/Order.cs` | `Language`: the customer's language at checkout, for later emails |
+
+### How a request flows: the language changes in the middle of a chat
+
+1. The page is in English, and the customer writes in Hebrew.
+2. `AssistantController` asks `FindLanguageAsync`. It uses the language of this question. If that is not clear ("iPhone 15"), it uses the last clear question in this chat, and after that the language of the page.
+3. The AI is told to answer in this language, also if the earlier messages are in another one.
+4. The JSON also contains words such as "Price" and "Add to Cart" in this language, so the product cards match the answer.
+
+### How a request flows: a new order status
+
+1. The administrator sends `POST /Admin/Orders/SetStatus/5`.
+2. One UPDATE changes the status, but not if it is the same or if the order is cancelled.
+3. Only if a row changed, `SendStatusAsync` sends the email in the customer's language.
+4. If the email fails, the new status stays, and the administrator sees a message about it.
+
+### Questions a lecturer might ask
+
+**1. When is a new chat saved?**
+With its first question. "New chat" alone only empties the screen, so the database has no empty chats.
+
+**2. Why is there no separate Conversations table?**
+A chat has no data of its own: its title is its first question and its date is its last message. One column is enough.
+
+**3. Why does the order store a language?**
+The administrator changes the status, and the admin area is in English. Without the saved language, a customer who shops in Hebrew would get an English email.

@@ -2,11 +2,12 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using Cartificial.Web.Data;
 using Cartificial.Web.Models;
+using Cartificial.Web.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cartificial.Web.Services;
 
-// The saved conversation of the current visitor. A logged-in user's messages are found by user ID,
+// The saved conversations of the current visitor. A logged-in user's messages are found by user ID,
 // a guest's messages by a random ID in a cookie.
 public class ChatHistoryService
 {
@@ -24,7 +25,8 @@ public class ChatHistoryService
     public string? UserId => _http.User.FindFirstValue(ClaimTypes.NameIdentifier);
     private string? GuestId => _http.Request.Cookies[GuestCookie];
 
-    // The only place that decides whose conversation it is.
+    // The only place that decides whose messages they are. Every method below starts here, so the ID
+    // of someone else's conversation finds nothing.
     private IQueryable<ChatMessage> CurrentMessages()
     {
         var (userId, guestId) = (UserId, GuestId);
@@ -33,10 +35,39 @@ public class ChatHistoryService
             : _db.ChatMessages.Where(m => m.GuestId != null && m.GuestId == guestId);
     }
 
-    // The newest messages, oldest first.
-    public async Task<List<ChatMessage>> GetLatestAsync(int count)
+    // The visitor's conversations, the last used one first. The title is the first question.
+    public async Task<List<ConversationRowViewModel>> GetConversationsAsync(int count)
     {
-        var newest = await CurrentMessages().AsNoTracking().OrderByDescending(m => m.Id).Take(count).ToListAsync();
+        var groups = await CurrentMessages()
+            .GroupBy(m => m.ConversationId)
+            .Select(g => new { Id = g.Key, FirstId = g.Min(m => m.Id), LastId = g.Max(m => m.Id), LastAt = g.Max(m => m.CreatedAtUtc) })
+            .OrderByDescending(g => g.LastId)
+            .Take(count)
+            .ToListAsync();
+
+        var firstIds = groups.Select(g => g.FirstId).ToList();
+        var titles = await CurrentMessages().Where(m => firstIds.Contains(m.Id))
+            .ToDictionaryAsync(m => m.Id, m => m.Question);
+
+        return groups.Select(g => new ConversationRowViewModel
+        {
+            Id = g.Id,
+            Title = titles[g.FirstId],
+            Date = Texts.ShowDate(g.LastAt)
+        }).ToList();
+    }
+
+    // The conversation the visitor used last, or null.
+    public Task<Guid?> FindLastConversationAsync()
+    {
+        return CurrentMessages().OrderByDescending(m => m.Id).Select(m => (Guid?)m.ConversationId).FirstOrDefaultAsync();
+    }
+
+    // The newest messages of one conversation, oldest first.
+    public async Task<List<ChatMessage>> GetLatestAsync(Guid conversationId, int count)
+    {
+        var newest = await CurrentMessages().AsNoTracking()
+            .Where(m => m.ConversationId == conversationId).OrderByDescending(m => m.Id).Take(count).ToListAsync();
         newest.Reverse();
         return newest;
     }
@@ -50,12 +81,12 @@ public class ChatHistoryService
         await _db.SaveChangesAsync();
     }
 
-    public Task ClearAsync()
+    public Task DeleteAsync(Guid conversationId)
     {
-        return CurrentMessages().ExecuteDeleteAsync();
+        return CurrentMessages().Where(m => m.ConversationId == conversationId).ExecuteDeleteAsync();
     }
 
-    // Called right after login or registration, so the conversation can continue.
+    // Called right after login or registration, so the conversations can continue.
     public async Task MoveGuestChatAsync(string userId)
     {
         var guestId = GuestId;

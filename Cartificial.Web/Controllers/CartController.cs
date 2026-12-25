@@ -32,10 +32,15 @@ public class CartController : Controller
     }
 
     // POST: /Cart/AddFromChat
-    // The customer's click on a product in the chat. The same rules as above, but the answer is JSON.
+    // The customer's click on a product in the chat. The same rules as above, but the answer is JSON,
+    // in the language of the chat, which can be another one than the page.
     [HttpPost]
-    public async Task<IActionResult> AddFromChat(int productId)
+    public async Task<IActionResult> AddFromChat(int productId, string? language)
     {
+        if (PreferencesController.Languages.Contains(language))
+        {
+            UseLanguage(language!);
+        }
         var error = await _cart.AddAsync(productId);
         return error == null
             ? Json(new { message = T("The product was added to your cart.") })

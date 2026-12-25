@@ -1,3 +1,4 @@
+using System.Globalization;
 using Cartificial.Web.Data;
 using Cartificial.Web.Models;
 using Cartificial.Web.ViewModels;
@@ -132,6 +133,7 @@ public class CheckoutService
             CreatedAtUtc = DateTime.UtcNow,
             Status = OrderStatus.Pending,
             Total = cart.Total,
+            Language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
             ShippingName = form.ShippingName.Trim(),
             ShippingPhone = form.ShippingPhone.Trim(),
             ShippingStreet = form.ShippingStreet.Trim(),

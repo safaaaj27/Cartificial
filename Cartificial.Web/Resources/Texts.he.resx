@@ -217,7 +217,6 @@
   <data name="The shop could not be reached. Check your connection and try again." xml:space="preserve"><value>אין חיבור לחנות. יש לבדוק את החיבור לאינטרנט ולנסות שוב.</value></data>
   <data name="The total has changed from {0} to {1}. You were not charged. Check the new total and confirm again." xml:space="preserve"><value>הסכום השתנה מ-{0} ל-{1}. לא חויבת. יש לבדוק את הסכום החדש ולאשר שוב.</value></data>
   <data name="The two passwords do not match." xml:space="preserve"><value>שתי הסיסמאות אינן זהות.</value></data>
-  <data name="The shop saves the conversation, so you can continue it later." xml:space="preserve"><value>החנות שומרת את השיחה כדי שאפשר יהיה להמשיך אותה אחר כך.</value></data>
   <data name="This card has expired." xml:space="preserve"><value>תוקף הכרטיס פג.</value></data>
   <data name="This code has expired. Request a new one." xml:space="preserve"><value>תוקף הקוד פג. יש לבקש קוד חדש.</value></data>
   <data name="This code is not correct. Check the email and try again." xml:space="preserve"><value>הקוד שגוי. יש לבדוק את האימייל ולנסות שוב.</value></data>
@@ -330,4 +329,10 @@
   <data name="Enter the city." xml:space="preserve"><value>יש להזין עיר.</value></data>
   <data name="The city can have at most 100 characters." xml:space="preserve"><value>שם העיר יכול להכיל עד 100 תווים.</value></data>
   <data name="The postal code must have 3 to 10 letters or digits." xml:space="preserve"><value>המיקוד חייב להכיל 3 עד 10 אותיות באנגלית או ספרות.</value></data>
+  <data name="New chat" xml:space="preserve"><value>שיחה חדשה</value></data>
+  <data name="My chats" xml:space="preserve"><value>השיחות שלי</value></data>
+  <data name="No saved chats yet." xml:space="preserve"><value>עדיין אין שיחות שמורות.</value></data>
+  <data name="The shop saves your chats, so you can continue them later." xml:space="preserve"><value>החנות שומרת את השיחות כדי שאפשר יהיה להמשיך אותן אחר כך.</value></data>
+  <data name="News about your Cartificial order {0}" xml:space="preserve"><value>עדכון על הזמנה {0} ב-Cartificial</value></data>
+  <data name="The status of your order has changed. These are the products in it:" xml:space="preserve"><value>סטטוס ההזמנה השתנה. אלה המוצרים שבה:</value></data>
 </root>

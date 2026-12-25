@@ -7,10 +7,12 @@ namespace Cartificial.Web.Areas.Admin.Controllers;
 public class OrdersController : AdminController
 {
     private readonly OrderService _orders;
+    private readonly OrderEmailService _emails;
 
-    public OrdersController(OrderService orders)
+    public OrdersController(OrderService orders, OrderEmailService emails)
     {
         _orders = orders;
+        _emails = emails;
     }
 
     // GET: /Admin/Orders?status=Pending
@@ -40,15 +42,21 @@ public class OrdersController : AdminController
         }
         else if (await _orders.SetStatusAsync(id, status.Value))
         {
-            TempData["Message"] = $"The order status is now {status}.";
-        }
-        else if (await _orders.GetForAdminAsync(id) == null)
-        {
-            return NotFound();
+            var emailSent = await _emails.SendStatusAsync(id);
+            TempData["Message"] = $"The order status is now {status}. "
+                + (emailSent ? "The customer got an email about it." : "The email to the customer could not be sent.");
         }
         else
         {
-            TempData["Error"] = "The customer cancelled this order, so its status cannot change.";
+            // Nothing changed. Find out why.
+            var order = await _orders.GetForAdminAsync(id);
+            if (order == null)
+            {
+                return NotFound();
+            }
+            TempData["Error"] = order.Status == OrderStatus.Cancelled
+                ? "The customer cancelled this order, so its status cannot change."
+                : $"The order status is already {status}. Nothing was changed.";
         }
         return RedirectToAction(nameof(Details), new { id });
     }

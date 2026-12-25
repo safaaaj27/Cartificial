@@ -4,35 +4,115 @@ const messages = document.getElementById("chat-messages");
 const form = document.getElementById("chat-form");
 const questionBox = document.getElementById("chat-question");
 const sendButton = form.querySelector("button");
-const texts = form.dataset; // translated by the server
+const canBuy = form.dataset.canBuy;
 
-// The conversation is saved on our server. It is loaded once, when the chat is opened.
+// Translated by the server. First in the language of the page, then in the language of the last answer.
+let texts = JSON.parse(form.dataset.texts);
+let language = document.documentElement.lang;
+
+// ----- Conversations: saved on our server, one is open at a time -----
 const clearButton = document.getElementById("chat-clear");
+const newButton = document.getElementById("chat-new");
+const historyButton = document.getElementById("chat-history");
+const list = document.getElementById("chat-list");
+
+// Remembered for the next page. null = the last used conversation, "new" = nothing asked yet.
+let conversationId = sessionStorage.getItem("chat-id");
 let historyLoading = null;
 
+// Called when the chat opens. It loads only once.
 function loadHistory() {
-    historyLoading ??= fetch("/Assistant/History")
-        .then(response => response.json())
-        .then(function (items) {
-            for (const item of items) {
-                addMessage(item.question, "chat-question-text");
-                showAnswer(item.answer);
-            }
-            clearButton.hidden = items.length === 0;
-            messages.scrollTop = messages.scrollHeight;
-        })
-        .catch(function () { }); // without the old messages the chat still works
+    historyLoading ??= conversationId === "new" ? Promise.resolve() : openConversation(conversationId);
     return historyLoading;
 }
 
-clearButton.addEventListener("click", async function () {
-    const response = await fetch("/Assistant/Clear", { method: "POST", headers: { "RequestVerificationToken": token() } });
-    if (response.ok) {
-        // The first message is the greeting.
-        while (messages.children.length > 1) {
-            messages.lastElementChild.remove();
+async function openConversation(id) {
+    try {
+        const response = await fetch("/Assistant/History" + (id ? "?conversationId=" + id : ""));
+        const conversation = await response.json();
+        startEmpty(conversation.id ?? "new");
+        for (const item of conversation.messages) {
+            addMessage(item.question, "chat-question-text");
+            showAnswer(item.answer);
         }
-        clearButton.hidden = true;
+        messages.scrollTop = messages.scrollHeight;
+    } catch {
+        // Without the old messages the chat still works.
+    }
+}
+
+// Only the greeting stays on the screen.
+function startEmpty(id) {
+    while (messages.children.length > 1) {
+        messages.lastElementChild.remove();
+    }
+    rememberConversation(id);
+    showList(false);
+}
+
+function rememberConversation(id) {
+    conversationId = id;
+    sessionStorage.setItem("chat-id", id);
+    clearButton.hidden = id === "new";
+}
+
+function showList(show) {
+    list.hidden = !show;
+    messages.hidden = show;
+    historyButton.setAttribute("aria-expanded", String(show));
+}
+
+// While Carti is thinking, the visitor cannot open another conversation.
+function setBusy(busy) {
+    for (const button of [sendButton, newButton, historyButton, clearButton]) {
+        button.disabled = busy;
+    }
+}
+
+newButton.addEventListener("click", function () {
+    startEmpty("new");
+    questionBox.focus();
+});
+
+historyButton.addEventListener("click", async function () {
+    if (!list.hidden) {
+        showList(false);
+        return;
+    }
+    try {
+        const response = await fetch("/Assistant/Conversations");
+        const conversations = await response.json();
+        list.replaceChildren(...conversations.map(createListItem));
+        if (conversations.length === 0) {
+            list.append(create("p", list.dataset.empty, "text-muted p-2"));
+        }
+        showList(true);
+    } catch {
+        addMessage(texts.offline, "text-danger");
+    }
+});
+
+function createListItem(conversation) {
+    const button = create("button", "", "chat-list-item");
+    button.type = "button";
+    const title = create("span", conversation.title, "chat-list-title");
+    title.dir = "auto";
+    button.append(title, create("span", conversation.date, "text-muted small"));
+    if (conversation.id === conversationId) {
+        button.setAttribute("aria-current", "true");
+    }
+    button.addEventListener("click", () => openConversation(conversation.id));
+    return button;
+}
+
+clearButton.addEventListener("click", async function () {
+    const response = await fetch("/Assistant/Clear", {
+        method: "POST",
+        headers: { "RequestVerificationToken": token() },
+        body: new URLSearchParams({ conversationId: conversationId })
+    });
+    if (response.ok) {
+        startEmpty("new");
     }
 });
 
@@ -43,6 +123,7 @@ function token() {
 // After logging out, the chat starts closed.
 document.querySelector("form[action$='/Account/Logout']")?.addEventListener("submit", function () {
     sessionStorage.removeItem("chat-open");
+    sessionStorage.removeItem("chat-id");
 });
 
 // The button at the side. It does not exist on the page /Assistant.
@@ -86,8 +167,9 @@ form.addEventListener("submit", async function (event) {
         return;
     }
 
-    sendButton.disabled = true;
+    setBusy(true);
     await loadHistory(); // the old messages come first
+    showList(false);
     addMessage(question, "chat-question-text");
     questionBox.value = "";
     const waiting = addMessage(texts.waiting, "text-muted");
@@ -99,13 +181,13 @@ form.addEventListener("submit", async function (event) {
                 "Content-Type": "application/json",
                 "RequestVerificationToken": token()
             },
-            body: JSON.stringify({ question: question })
+            body: JSON.stringify({ question: question, conversationId: conversationId === "new" ? null : conversationId })
         });
         const answer = await response.json();
         waiting.remove();
         if (response.ok) {
             showAnswer(answer);
-            clearButton.hidden = false;
+            rememberConversation(answer.conversationId);
         } else {
             addMessage(answer.message, "text-danger");
         }
@@ -114,7 +196,7 @@ form.addEventListener("submit", async function (event) {
         addMessage(texts.offline, "text-danger");
     }
 
-    sendButton.disabled = false;
+    setBusy(false);
     questionBox.focus();
 });
 
@@ -127,6 +209,8 @@ document.getElementById("chat-suggest")?.addEventListener("click", function (eve
 });
 
 function showAnswer(answer) {
+    texts = answer.texts;
+    language = answer.language;
     const box = addMessage(answer.message, "");
     if (answer.type === "compare") {
         box.append(createComparison(answer.products[0], answer.products[1]));
@@ -134,7 +218,7 @@ function showAnswer(answer) {
         for (const product of answer.products) {
             box.append(createProduct(product, answer.type === "cart" ? texts.yes : texts.add));
         }
-        if (answer.type === "cart" && texts.canBuy) {
+        if (answer.type === "cart" && canBuy) {
             box.append(createRefusal(box));
         }
     }
@@ -160,7 +244,7 @@ function createProduct(product, buttonText) {
     }
     card.append(list);
 
-    if (texts.canBuy && product.stock > 0) {
+    if (canBuy && product.stock > 0) {
         const button = create("button", buttonText, "btn btn-primary btn-sm mt-2 align-self-start");
         button.type = "button";
         button.addEventListener("click", () => addToCart(product, button));
@@ -176,7 +260,7 @@ async function addToCart(product, button) {
         const response = await fetch("/Cart/AddFromChat", {
             method: "POST",
             headers: { "RequestVerificationToken": token() },
-            body: new URLSearchParams({ productId: product.id })
+            body: new URLSearchParams({ productId: product.id, language: language })
         });
         const result = await response.json();
         const box = addMessage(product.name + ": " + result.message, response.ok ? "" : "text-danger");

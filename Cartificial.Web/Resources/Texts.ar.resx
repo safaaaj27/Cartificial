@@ -217,7 +217,6 @@
   <data name="The shop could not be reached. Check your connection and try again." xml:space="preserve"><value>تعذر الاتصال بالمتجر. يرجى التحقق من الاتصال والمحاولة مرة أخرى.</value></data>
   <data name="The total has changed from {0} to {1}. You were not charged. Check the new total and confirm again." xml:space="preserve"><value>تغير المجموع من {0} إلى {1}. لم يتم خصم أي مبلغ. يرجى مراجعة المجموع الجديد والتأكيد مرة أخرى.</value></data>
   <data name="The two passwords do not match." xml:space="preserve"><value>كلمتا المرور غير متطابقتين.</value></data>
-  <data name="The shop saves the conversation, so you can continue it later." xml:space="preserve"><value>يحفظ المتجر المحادثة لكي يمكن متابعتها لاحقًا.</value></data>
   <data name="This card has expired." xml:space="preserve"><value>انتهت صلاحية هذه البطاقة.</value></data>
   <data name="This code has expired. Request a new one." xml:space="preserve"><value>انتهت صلاحية الرمز. يرجى طلب رمز جديد.</value></data>
   <data name="This code is not correct. Check the email and try again." xml:space="preserve"><value>الرمز غير صحيح. يرجى مراجعة البريد الإلكتروني والمحاولة مرة أخرى.</value></data>
@@ -330,4 +329,10 @@
   <data name="Enter the city." xml:space="preserve"><value>يرجى إدخال المدينة.</value></data>
   <data name="The city can have at most 100 characters." xml:space="preserve"><value>يمكن أن يحتوي اسم المدينة على 100 حرف كحد أقصى.</value></data>
   <data name="The postal code must have 3 to 10 letters or digits." xml:space="preserve"><value>يجب أن يتكون الرمز البريدي من 3 إلى 10 أحرف إنجليزية أو أرقام.</value></data>
+  <data name="New chat" xml:space="preserve"><value>محادثة جديدة</value></data>
+  <data name="My chats" xml:space="preserve"><value>محادثاتي</value></data>
+  <data name="No saved chats yet." xml:space="preserve"><value>لا توجد محادثات محفوظة بعد.</value></data>
+  <data name="The shop saves your chats, so you can continue them later." xml:space="preserve"><value>يحفظ المتجر محادثاتكم لتتمكنوا من متابعتها لاحقًا.</value></data>
+  <data name="News about your Cartificial order {0}" xml:space="preserve"><value>تحديث بشأن طلبك {0} من Cartificial</value></data>
+  <data name="The status of your order has changed. These are the products in it:" xml:space="preserve"><value>تغيرت حالة طلبك. هذه هي المنتجات التي يتضمنها:</value></data>
 </root>

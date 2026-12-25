@@ -86,9 +86,10 @@ public class OrderService
     }
 
     // For the administrator. A cancelled order stays cancelled, because its products are back in stock.
+    // Returns true only if the status really changed, so a double click does not send two emails.
     public async Task<bool> SetStatusAsync(int id, OrderStatus status)
     {
-        return await _db.Orders.Where(o => o.Id == id && o.Status != OrderStatus.Cancelled)
+        return await _db.Orders.Where(o => o.Id == id && o.Status != OrderStatus.Cancelled && o.Status != status)
             .ExecuteUpdateAsync(set => set.SetProperty(o => o.Status, status)) == 1;
     }
 

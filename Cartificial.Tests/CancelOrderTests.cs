@@ -78,6 +78,16 @@ public class CancelOrderTests
     }
 
     [Fact]
+    public async Task ChangingTheStatusTwice_CountsOnce_SoOnlyOneEmailIsSent()
+    {
+        var (_, _, orderId) = await AddOrderAsync(OrderStatus.Pending);
+        await using var db = _database.NewContext();
+
+        Assert.True(await new OrderService(db).SetStatusAsync(orderId, OrderStatus.Shipped));
+        Assert.False(await new OrderService(db).SetStatusAsync(orderId, OrderStatus.Shipped));
+    }
+
+    [Fact]
     public async Task Administrator_CannotReopenACancelledOrder()
     {
         var (_, _, orderId) = await AddOrderAsync(OrderStatus.Cancelled);

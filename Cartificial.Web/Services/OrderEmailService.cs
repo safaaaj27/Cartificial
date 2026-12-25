@@ -29,6 +29,14 @@ public class OrderEmailService
         return SendAsync(orderId, "Cartificial order {0} is cancelled", "Your order is cancelled, as you asked. These products will not be sent:");
     }
 
+    // Sent when the administrator changes the status.
+    public async Task<bool> SendStatusAsync(int orderId)
+    {
+        // The admin area is in English, but the customer gets the email in their own language.
+        UseLanguage(await _db.Orders.Where(o => o.Id == orderId).Select(o => o.Language).FirstAsync());
+        return await SendAsync(orderId, "News about your Cartificial order {0}", "The status of your order has changed. These are the products in it:");
+    }
+
     // Returns false if the email could not be sent.
     private async Task<bool> SendAsync(int orderId, string subject, string introduction)
     {
@@ -40,6 +48,7 @@ public class OrderEmailService
         var text = new StringBuilder();
         text.AppendLine(T("Hello {0},", order.User.FullName)).AppendLine();
         text.AppendLine(T(introduction)).AppendLine();
+        text.AppendLine(T("Status") + ": " + T(order.Status.ToString())).AppendLine();
         foreach (var item in order.Items)
         {
             text.AppendLine($"{item.Quantity} x {item.ProductName}: {CurrencyService.ShowDollars(item.PaidUnitPrice * item.Quantity)}");

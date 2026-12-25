@@ -5,9 +5,17 @@
     {
         @T("The names of products you bought before are sent too, but not who you are.")
     }
-    @T("The shop saves the conversation, so you can continue it later.")
+    @T("The shop saves your chats, so you can continue them later.")
     <button type="button" id="chat-clear" class="btn btn-link btn-sm p-0" hidden>@T("Delete this conversation")</button>
 </p>
+
+<div class="d-flex gap-2 mb-2">
+    <button type="button" id="chat-new" class="btn btn-outline-primary btn-sm">@T("New chat")</button>
+    <button type="button" id="chat-history" class="btn btn-outline-primary btn-sm" aria-controls="chat-list" aria-expanded="false">@T("My chats")</button>
+</div>
+
+@* The old conversations. assistant.js shows it in place of the messages. *@
+<div id="chat-list" data-empty="@T("No saved chats yet.")" hidden></div>
 
 <div id="chat-messages" aria-live="polite">
     <div class="chat-message">@T("Hey, I'm Carti, your shopping buddy! 👋 Tell me what you need, like \"a laptop under $800 with 16 GB RAM\", and I'll go look for it.")</div>
@@ -19,15 +27,10 @@
             data-question="@T("What do you suggest for me, based on my past orders?")">@T("Suggestions for me")</button>
 }
 
-@* assistant.js sends this form as JSON. It reads its own texts from the data- attributes. *@
+@* assistant.js sends this form as JSON. Its own texts are in data-texts. *@
 <form id="chat-form" method="post" class="d-flex gap-2"
-      data-waiting="@T("Carti is looking around the shop...")"
-      data-offline="@T("The shop could not be reached. Check your connection and try again.")"
-      data-price="@T("Price")" data-stock="@T("Stock")" data-in-stock="@T("In stock")"
-      data-out-of-stock="@T("Out of Stock")" data-not-available="@T("Not available")"
-      data-can-buy="@(User.IsInRole(Roles.Administrator) ? "" : "yes")"
-      data-add="@T("Add to Cart")" data-yes="@T("Yes, add it")" data-no="@T("No, thanks")"
-      data-nothing-added="@T("Okay, nothing was added.")" data-open-cart="@T("Open the cart")">
+      data-texts="@System.Text.Json.JsonSerializer.Serialize(AiAssistantService.ScreenTexts())"
+      data-can-buy="@(User.IsInRole(Roles.Administrator) ? "" : "yes")">
     @Html.AntiForgeryToken()
     <input id="chat-question" class="form-control" maxlength="500" autocomplete="off" placeholder="@T("Write a question")" aria-label="@T("Your question")" />
     <button type="submit" class="btn btn-primary">@T("Send")</button>

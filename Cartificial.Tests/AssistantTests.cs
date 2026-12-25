@@ -1,3 +1,4 @@
+using System.Globalization;
 using Cartificial.Web.Data;
 using Cartificial.Web.Models;
 using Cartificial.Web.Services;
@@ -388,8 +389,8 @@ public class AssistantTests
         await using var db = _database.NewContext();
         var assistant = _database.NewAssistant(db, ai, user);
 
-        await assistant.AskAsync("Tell me about " + lamp.Name);
-        await assistant.AskAsync("A gift under $50"); // the lamp does not fit, but it was shown a moment ago
+        var id = (await assistant.AskAsync("Tell me about " + lamp.Name)).ConversationId;
+        await assistant.AskAsync("A gift under $50", id); // the lamp does not fit, but it was shown a moment ago
 
         using var input = System.Text.Json.JsonDocument.Parse(ai.LastInput);
         var previous = Assert.Single(input.RootElement.GetProperty("previousMessages").EnumerateArray());
@@ -397,12 +398,12 @@ public class AssistantTests
         Assert.Contains(lamp.Name, ai.LastInput);
 
         await ChangeAsync(lamp, p => p.Price = 4000);
-        var history = await assistant.GetHistoryAsync();
+        var history = (await assistant.GetConversationAsync(id)).Messages;
         Assert.Equal(new[] { "Tell me about " + lamp.Name, "A gift under $50" }, history.Select(m => m.Question));
         Assert.Contains("4,000.00", history[0].Answer.Products.Single().Price); // today's price
 
         await ChangeAsync(lamp, p => p.IsHidden = true);
-        Assert.Empty((await assistant.GetHistoryAsync())[0].Answer.Products);
+        Assert.Empty((await assistant.GetConversationAsync(id)).Messages[0].Answer.Products);
     }
 
     [Fact]
@@ -412,13 +413,89 @@ public class AssistantTests
         var second = TestDatabase.NewVisitor(await _database.AddCustomerAsync());
         await using var db = _database.NewContext();
         var ai = new FakeAi { Reply = Reply("none", "Hello.") };
-        await _database.NewAssistant(db, ai, first).AskAsync("My secret question");
+        var id = (await _database.NewAssistant(db, ai, first).AskAsync("My secret question")).ConversationId;
 
-        Assert.Empty(await _database.NewAssistant(db, ai, second).GetHistoryAsync());
-        await _database.NewAssistant(db, ai, second).ClearHistoryAsync();
-        Assert.Single(await _database.NewAssistant(db, ai, first).GetHistoryAsync());
-        await _database.NewAssistant(db, ai, first).ClearHistoryAsync();
-        Assert.Empty(await _database.NewAssistant(db, ai, first).GetHistoryAsync());
+        // The second visitor knows the ID, and still finds, continues and deletes nothing.
+        var stranger = _database.NewAssistant(db, ai, second);
+        Assert.Empty((await stranger.GetConversationAsync(id)).Messages);
+        Assert.Empty(await stranger.GetConversationsAsync());
+        await stranger.AskAsync("What did we talk about?", id);
+        Assert.DoesNotContain("My secret question", ai.LastInput);
+        await stranger.DeleteConversationAsync(id);
+
+        var owner = _database.NewAssistant(db, ai, first);
+        Assert.Equal("My secret question", Assert.Single((await owner.GetConversationAsync(id)).Messages).Question);
+        await owner.DeleteConversationAsync(id);
+        Assert.Empty((await owner.GetConversationAsync(id)).Messages);
+    }
+
+    [Fact]
+    public async Task NewChat_DoesNotMixWithTheOldOne_AndBothAreInTheList()
+    {
+        await using var db = _database.NewContext();
+        var ai = new FakeAi { Reply = Reply("none", "Hello.") };
+        var assistant = _database.NewAssistant(db, ai, TestDatabase.NewVisitor(await _database.AddCustomerAsync()));
+
+        var first = (await assistant.AskAsync("First topic")).ConversationId;
+        var second = (await assistant.AskAsync("Second topic")).ConversationId;
+        Assert.DoesNotContain("First topic", ai.LastInput);
+
+        await assistant.AskAsync("More about it", first);
+        Assert.Contains("First topic", ai.LastInput);
+        Assert.DoesNotContain("Second topic", ai.LastInput);
+
+        // The last used conversation comes first.
+        Assert.Equal(new[] { "First topic", "Second topic" }, (await assistant.GetConversationsAsync()).Select(c => c.Title));
+        Assert.Equal(first, (await assistant.GetConversationAsync()).Id);
+        Assert.Single((await assistant.GetConversationAsync(second)).Messages);
+
+        await assistant.DeleteConversationAsync(first);
+        Assert.Equal("Second topic", Assert.Single(await assistant.GetConversationsAsync()).Title);
+    }
+
+    [Theory]
+    [InlineData("Show me laptops", "en")]
+    [InlineData("מה המחיר של iPhone 15?", "he")]
+    [InlineData("كم سعر iPhone 15؟", "ar")]
+    [InlineData("iPhone 15", null)]
+    [InlineData("128", null)]
+    public void Language_IsFoundInTheQuestion(string question, string? expected)
+    {
+        Assert.Equal(expected, Texts.FindLanguage(question));
+    }
+
+    [Fact]
+    public async Task Language_CanChangeInTheMiddleOfAConversation()
+    {
+        var before = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = new CultureInfo("en"); // the page
+            await using var db = _database.NewContext();
+            var assistant = _database.NewAssistant(db, new FakeAi { Reply = Reply("answer", "OK") },
+                TestDatabase.NewVisitor(await _database.AddCustomerAsync()));
+            Guid? id = null;
+            foreach (var (question, expected) in new[]
+                { ("iPhone 15", "en"), ("שלום", "he"), ("iPhone 15", "he"), ("مرحبا", "ar"), ("And the cheapest?", "en") })
+            {
+                var language = await assistant.FindLanguageAsync(question, id);
+                Assert.Equal(expected, language);
+                Texts.UseLanguage(language);
+                var answer = await assistant.AskAsync(question, id);
+                Assert.Equal(expected, answer.Language);
+                id = answer.ConversationId;
+                CultureInfo.CurrentUICulture = new CultureInfo("en");
+            }
+
+            // Old answers keep their own language.
+            var saved = (await assistant.GetConversationAsync(id)).Messages.Select(m => m.Answer).ToList();
+            Assert.Equal(new[] { "en", "he", "he", "ar", "en" }, saved.Select(a => a.Language));
+            Assert.Equal("מחיר", saved[1].Texts["price"]);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = before;
+        }
     }
 
     [Fact]
@@ -436,7 +513,7 @@ public class AssistantTests
         Assert.Equal(lamp.Id, Assert.Single(answer.Products).Id);
         Assert.DoesNotContain("I added", answer.Message);
         Assert.Equal(0, await _database.CartItemCountAsync(userId));
-        Assert.Equal("answer", (await assistant.GetHistoryAsync()).Single().Answer.Type); // not asked again later
+        Assert.Equal("answer", (await assistant.GetConversationAsync()).Messages.Single().Answer.Type); // not asked again later
     }
 
     [Fact]

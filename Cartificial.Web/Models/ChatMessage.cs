@@ -13,6 +13,9 @@ public class ChatMessage
     [StringLength(64)]
     public string? GuestId { get; set; }
 
+    // Messages with the same ID are one conversation. "New chat" starts a new ID.
+    public Guid ConversationId { get; set; }
+
     [Required, StringLength(500)]
     public string Question { get; set; } = string.Empty;
 

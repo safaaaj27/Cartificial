@@ -22,20 +22,29 @@ public class AssistantController : Controller
         return View();
     }
 
-    // GET: /Assistant/History
-    // The saved conversation of this visitor, as JSON.
+    // GET: /Assistant/Conversations
+    // The list of this visitor's saved conversations, as JSON.
     [HttpGet]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-    public async Task<IActionResult> History()
+    public async Task<IActionResult> Conversations()
     {
-        return Json(await _assistant.GetHistoryAsync());
+        return Json(await _assistant.GetConversationsAsync());
+    }
+
+    // GET: /Assistant/History?conversationId=...
+    // One saved conversation of this visitor, as JSON. Without an ID: the last used one.
+    [HttpGet]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> History(Guid? conversationId)
+    {
+        return Json(await _assistant.GetConversationAsync(conversationId));
     }
 
     // POST: /Assistant/Clear
     [HttpPost]
-    public async Task<IActionResult> Clear()
+    public async Task<IActionResult> Clear(Guid conversationId)
     {
-        await _assistant.ClearHistoryAsync();
+        await _assistant.DeleteConversationAsync(conversationId);
         return NoContent();
     }
 
@@ -54,10 +63,10 @@ public class AssistantController : Controller
             return BadRequest(new { message = error });
         }
 
-        UseLanguageOf(model.Question);
+        UseLanguage(await _assistant.FindLanguageAsync(model.Question, model.ConversationId));
         try
         {
-            return Json(await _assistant.AskAsync(model.Question.Trim()));
+            return Json(await _assistant.AskAsync(model.Question.Trim(), model.ConversationId));
         }
         catch (AiException ex)
         {

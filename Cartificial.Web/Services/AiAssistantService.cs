@@ -15,7 +15,8 @@ public class AiAssistantService
 {
     private const int MaxProducts = 3;
     private const int MessagesForTheAi = 5;    // enough for "and a cheaper one?"
-    private const int MessagesOnTheScreen = 20;
+    private const int MessagesOnTheScreen = 50;
+    private const int ConversationsInTheList = 30;
     private const int PastProducts = 10;
     private const string NothingFound = "Oops, no suitable products were found this time!";
     private const string UnreadableAnswer = "Oops, I got my words mixed up. Please ask me again!";
@@ -32,8 +33,9 @@ public class AiAssistantService
         - Tell the customer why you would pick these products, as a friend would.
         - Being fun never means making things up. The rules below always win.
 
-        Language: write "message" in the language of the question: English, Hebrew or Arabic.
-        If the question has only names or numbers, use "answerLanguage". In Hebrew and Arabic, write natural
+        Language: write "message" in "answerLanguage", also if "previousMessages" are in another language:
+        the customer may change the language at any time. Only if the question itself is clearly in
+        a language other than English, Hebrew and Arabic, answer in the language of the question. In Hebrew and Arabic, write natural
         everyday language, keep product names in English, and talk to the customer in the plural form,
         because you do not know their gender.
 
@@ -132,14 +134,26 @@ public class AiAssistantService
         _orders = orders;
     }
 
-    // Throws AiException if the AI fails.
-    public async Task<AssistantAnswerViewModel> AskAsync(string question)
+    // The language for the answer: of this question, or else of the last clear question
+    // in this conversation, or else of the page.
+    public async Task<string> FindLanguageAsync(string question, Guid? conversationId)
     {
-        var previous = await _history.GetLatestAsync(MessagesForTheAi);
+        var previous = await LoadPreviousAsync(conversationId);
+        return FindLanguage(question)
+            ?? previous.Select(m => FindLanguage(m.Question)).LastOrDefault(language => language != null)
+            ?? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    }
+
+    // conversationId = null starts a new conversation. Throws AiException if the AI fails.
+    public async Task<AssistantAnswerViewModel> AskAsync(string question, Guid? conversationId = null)
+    {
+        var previous = await LoadPreviousAsync(conversationId);
         var answer = await FindAnswerAsync(question, previous);
+        answer.ConversationId = conversationId ?? Guid.NewGuid();
 
         await _history.AddAsync(new ChatMessage
         {
+            ConversationId = answer.ConversationId,
             Question = question,
             AnswerType = answer.Type,
             AnswerText = answer.Message.Length > 2000 ? answer.Message[..2000] : answer.Message,
@@ -148,30 +162,77 @@ public class AiAssistantService
         return answer;
     }
 
-    // The saved conversation, with today's prices and stock. Hidden and removed products are left out.
-    public async Task<List<ChatMessageViewModel>> GetHistoryAsync()
+    private async Task<List<ChatMessage>> LoadPreviousAsync(Guid? conversationId)
     {
-        var messages = await _history.GetLatestAsync(MessagesOnTheScreen);
-        var products = messages.Count == 0 ? new() : await LoadVisibleProductsAsync();
+        return conversationId == null
+            ? new List<ChatMessage>()
+            : await _history.GetLatestAsync(conversationId.Value, MessagesForTheAi);
+    }
 
-        return messages.Select(m =>
+    public Task<List<ConversationRowViewModel>> GetConversationsAsync()
+    {
+        return _history.GetConversationsAsync(ConversationsInTheList);
+    }
+
+    // One saved conversation, with today's prices and stock. Hidden and removed products are left out.
+    // Without an ID, or if that conversation does not exist (any more), it is the last used one.
+    public async Task<ConversationViewModel> GetConversationAsync(Guid? conversationId = null)
+    {
+        var messages = conversationId == null ? new() : await _history.GetLatestAsync(conversationId.Value, MessagesOnTheScreen);
+        if (messages.Count == 0)
         {
-            var shown = m.GetProductIds().Select(id => products.FirstOrDefault(p => p.Id == id))
+            conversationId = await _history.FindLastConversationAsync();
+            if (conversationId == null)
+            {
+                return new ConversationViewModel();
+            }
+            messages = await _history.GetLatestAsync(conversationId.Value, MessagesOnTheScreen);
+        }
+
+        var products = await LoadVisibleProductsAsync();
+        var conversation = new ConversationViewModel { Id = conversationId };
+        foreach (var message in messages)
+        {
+            // Every answer keeps its own language. An unclear question keeps the one before it.
+            UseLanguage(FindLanguage(message.Question) ?? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
+
+            var shown = message.GetProductIds().Select(id => products.FirstOrDefault(p => p.Id == id))
                 .OfType<ProductDetailsViewModel>().ToList();
             // A comparison needs two products. If one is gone, show the other one as a normal answer.
             // An old "Shall I add this?" is not asked again.
-            var isNormal = m.AnswerType == "cart" || (m.AnswerType == "compare" && shown.Count != 2);
-            return new ChatMessageViewModel
+            var isNormal = message.AnswerType == "cart" || (message.AnswerType == "compare" && shown.Count != 2);
+            conversation.Messages.Add(new ChatMessageViewModel
             {
-                Question = m.Question,
-                Answer = Answer(isNormal ? "answer" : m.AnswerType, m.AnswerText, shown)
-            };
-        }).ToList();
+                Question = message.Question,
+                Answer = Answer(isNormal ? "answer" : message.AnswerType, message.AnswerText, shown)
+            });
+        }
+        return conversation;
     }
 
-    public Task ClearHistoryAsync()
+    public Task DeleteConversationAsync(Guid conversationId)
     {
-        return _history.ClearAsync();
+        return _history.DeleteAsync(conversationId);
+    }
+
+    // The texts that assistant.js shows, in the current language.
+    public static Dictionary<string, string> ScreenTexts()
+    {
+        return new Dictionary<string, string>
+        {
+            ["waiting"] = T("Carti is looking around the shop..."),
+            ["offline"] = T("The shop could not be reached. Check your connection and try again."),
+            ["price"] = T("Price"),
+            ["stock"] = T("Stock"),
+            ["inStock"] = T("In stock"),
+            ["outOfStock"] = T("Out of Stock"),
+            ["notAvailable"] = T("Not available"),
+            ["add"] = T("Add to Cart"),
+            ["yes"] = T("Yes, add it"),
+            ["no"] = T("No, thanks"),
+            ["nothingAdded"] = T("Okay, nothing was added."),
+            ["openCart"] = T("Open the cart")
+        };
     }
 
     private async Task<AssistantAnswerViewModel> FindAnswerAsync(string question, List<ChatMessage> previous)
@@ -356,6 +417,8 @@ public class AiAssistantService
         return new AssistantAnswerViewModel
         {
             Type = type,
+            Language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
+            Texts = ScreenTexts(),
             Message = message != string.Empty ? message : T("Here's what I found for you:"),
             Products = (products ?? new List<ProductDetailsViewModel>()).Select(p => new AssistantProductViewModel
             {
