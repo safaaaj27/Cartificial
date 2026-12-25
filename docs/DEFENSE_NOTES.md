@@ -40,3 +40,46 @@ It is a snapshot of the purchase. If the admin later changes the price or name, 
 
 **3. Where is the database password?**
 In `dotnet user-secrets`, a file outside the project folder, so it is not in git. User-secrets is not encrypted; it is meant for development only. User passwords are different: Identity stores only a hash of them in the database.
+
+## Phase 2: Accounts, roles and error pages
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Controllers/AccountController.cs` | Register, login and logout: receives the form, returns a page or a redirect |
+| `Services/AccountService.cs` | Creates a customer, checks a login, logs out, using ASP.NET Core Identity |
+| `ViewModels/RegisterViewModel.cs`, `LoginViewModel.cs` | The form fields and their validation messages |
+| `Areas/Admin/Controllers/AdminController.cs` | Base class with `[Authorize(Roles = Administrator)]`. Every admin controller inherits from it |
+| `Controllers/ErrorController.cs`, `Views/Error/Index.cshtml` | One friendly page for all error codes |
+| `Program.cs` | Login path, 403 behavior, cookie settings, antiforgery for every POST, error handling |
+
+### How a request flows: logging in
+
+1. A guest opens `GET /Admin`. `[Authorize]` stops the request, and the server answers 302 to `/Account/Login?ReturnUrl=%2FAdmin`.
+2. The login form is sent with `POST /Account/Login`. It contains a hidden antiforgery token.
+3. The server checks the token, then the ViewModel rules. If a field is invalid, the form returns with a message next to it.
+4. `AccountService` calls Identity, which hashes the typed password and compares it with the stored hash.
+5. If it matches, the response sets an encrypted login cookie and redirects to `/Admin`.
+6. The browser sends the cookie with every request. `UseAuthentication` reads who the user is, and `UseAuthorization` checks the role.
+
+### Status codes to show
+
+| Action | Result |
+|---|---|
+| Guest opens `/Admin` | 302 to login |
+| Customer opens `/Admin` | 403, access denied page |
+| Unknown address | 404 page |
+| POST without an antiforgery token | 400 page |
+| Crash, for example no database | 500 page without technical details |
+
+### Questions a lecturer might ask
+
+**1. Can someone register as an administrator by adding a Role field to the request?**
+No. `RegisterViewModel` has no role property, so an extra field is ignored, and `AccountService` always assigns Customer. The administrator comes only from the seed data.
+
+**2. What is the difference between authentication and authorization?**
+Authentication is "who are you?" (the login cookie). Authorization is "are you allowed?" (the role). A guest fails the first and is sent to login. A customer passes the first but fails the second and gets 403. Hiding the Admin button is only for convenience; the server check is the protection.
+
+**3. How are the cookies protected, and why is there also an antiforgery token?**
+`HttpOnly` stops JavaScript from reading them, `Secure` sends them only over HTTPS, and `SameSite` limits sending them from other sites. The token proves that the form came from our own page, so another site cannot submit it for a logged-in user (CSRF).

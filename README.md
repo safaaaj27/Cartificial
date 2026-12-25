@@ -46,6 +46,6 @@ dotnet run -- --reset-db
 
 ## Demo accounts
 
-The login page is added in phase 2. Emails: `admin@cartificial.example` (Administrator) and `noa.levi@example.com`, `daniel.cohen@example.com`, `maya.haddad@example.com`, `omar.khalil@example.com` (Customers).
+Log in at https://localhost:7240/Account/Login. The admin area is at https://localhost:7240/Admin. Emails: `admin@cartificial.example` (Administrator) and `noa.levi@example.com`, `daniel.cohen@example.com`, `maya.haddad@example.com`, `omar.khalil@example.com` (Customers).
 
 Their passwords are in `appsettings.Development.json`. They are for this localhost demo only. Never use them anywhere else.

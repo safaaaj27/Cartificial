@@ -1,13 +1,19 @@
 using Cartificial.Web.Data;
 using Cartificial.Web.Models;
 using Cartificial.Web.Services;
+using Microsoft.AspNetCore.CookiePolicy;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // ----- Services (dependency injection) -----
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    // Every POST must contain a valid antiforgery token, even if we forget the attribute.
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+});
 
 // The connection string contains a password, so it lives in user-secrets.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
@@ -24,12 +30,18 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    options.Cookie.HttpOnly = true;                          // JavaScript cannot read it
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // sent over HTTPS only
-    options.Cookie.SameSite = SameSiteMode.Lax;
+    // A guest is redirected to this page.
+    options.LoginPath = "/Account/Login";
+    // A logged-in user without permission gets status 403 instead of a redirect.
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return Task.CompletedTask;
+    };
 });
 
 builder.Services.AddScoped<CatalogService>();
+builder.Services.AddScoped<AccountService>();
 
 var app = builder.Build();
 
@@ -47,18 +59,34 @@ if (app.Environment.IsDevelopment())
 }
 
 // ----- Request pipeline (the order matters) -----
+// Friendly error pages, also in development. Details are written only to the server log.
+app.UseExceptionHandler("/Error/500");                // our code crashed
+app.UseStatusCodePagesWithReExecute("/Error/{0}");    // empty 400, 403, 404... responses
+
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
+
+// The same safe settings for every cookie the site creates.
+app.UseCookiePolicy(new CookiePolicyOptions
+{
+    HttpOnly = HttpOnlyPolicy.Always,          // JavaScript cannot read it
+    Secure = CookieSecurePolicy.Always,        // sent over HTTPS only
+    MinimumSameSitePolicy = SameSiteMode.Lax   // not sent with POST requests from other sites
+});
+
 app.UseRouting();
 app.UseAuthentication(); // Who are you?
 app.UseAuthorization();  // Are you allowed?
 
 app.MapStaticAssets();
+app.MapControllerRoute(
+    name: "admin",
+    pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}")
+    .WithStaticAssets();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")

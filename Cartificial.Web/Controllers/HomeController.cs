@@ -1,5 +1,3 @@
-using System.Diagnostics;
-using Cartificial.Web.Models;
 using Cartificial.Web.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,11 +17,5 @@ public class HomeController : Controller
     public async Task<IActionResult> Index()
     {
         return View(await _catalog.GetHomePageAsync());
-    }
-
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }
