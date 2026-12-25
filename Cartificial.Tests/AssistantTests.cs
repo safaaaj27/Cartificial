@@ -420,4 +420,79 @@ public class AssistantTests
         await _database.NewAssistant(db, ai, first).ClearHistoryAsync();
         Assert.Empty(await _database.NewAssistant(db, ai, first).GetHistoryAsync());
     }
+
+    [Fact]
+    public async Task CartProposal_UsesOurOwnText_AndAddsNothing()
+    {
+        var lamp = await _database.AddProductAsync(price: 40, stock: 5);
+        var userId = await _database.AddCustomerAsync();
+        await using var db = _database.NewContext();
+        var assistant = _database.NewAssistant(db, new FakeAi { Reply = Reply("cart", "I added it for you!", lamp.Id) },
+            TestDatabase.NewVisitor(userId));
+
+        var answer = await assistant.AskAsync("Add the lamp to my cart");
+
+        Assert.Equal("cart", answer.Type);
+        Assert.Equal(lamp.Id, Assert.Single(answer.Products).Id);
+        Assert.DoesNotContain("I added", answer.Message);
+        Assert.Equal(0, await _database.CartItemCountAsync(userId));
+        Assert.Equal("answer", (await assistant.GetHistoryAsync()).Single().Answer.Type); // not asked again later
+    }
+
+    [Fact]
+    public async Task CartProposal_ForAnUnavailableProduct_IsNotOffered()
+    {
+        var soldOut = await _database.AddProductAsync(price: 40, stock: 0);
+        var hidden = await _database.AddProductAsync(price: 40, stock: 5);
+        await ChangeAsync(hidden, p => p.IsHidden = true);
+
+        var first = await AskAsync("Add the lamp", Reply("cart", "Sure!", soldOut.Id));
+        var second = await AskAsync("Add the lamp", Reply("cart", "Sure!", hidden.Id));
+
+        Assert.Equal("answer", first.Type);
+        Assert.Contains("out of stock", first.Message);
+        Assert.Equal("none", second.Type);
+        Assert.Empty(second.Products);
+    }
+
+    [Fact]
+    public async Task PastOrders_AreSentWithoutTheCustomersIdentity()
+    {
+        var bought = await _database.AddProductAsync(price: 40, stock: 5);
+        var cancelled = await _database.AddProductAsync(price: 40, stock: 5);
+        var hidden = await _database.AddProductAsync(price: 40, stock: 5);
+        var userId = await _database.AddCustomerAsync();
+        await using var db = _database.NewContext();
+        foreach (var (product, status) in new[]
+        {
+            (bought, OrderStatus.Delivered), (cancelled, OrderStatus.Cancelled), (hidden, OrderStatus.Delivered)
+        })
+        {
+            db.Orders.Add(new Order
+            {
+                UserId = userId, CheckoutId = Guid.NewGuid(), CreatedAtUtc = DateTime.UtcNow, Status = status, Total = 40,
+                Items = { new OrderItem { ProductId = product.Id, Quantity = 1, ProductName = product.Name, OriginalUnitPrice = 40, PaidUnitPrice = 40 } }
+            });
+        }
+        await db.SaveChangesAsync();
+        await ChangeAsync(hidden, p => p.IsHidden = true);
+        var email = (await db.Users.SingleAsync(u => u.Id == userId)).Email!;
+
+        var ai = new FakeAi { Reply = Reply("none", "") };
+        await _database.NewAssistant(db, ai, TestDatabase.NewVisitor(userId)).AskAsync("What do you suggest for me?");
+
+        Assert.Equal(new[] { bought.Id }, PastOrderIds(ai));
+        Assert.DoesNotContain(email, ai.LastInput);
+        Assert.DoesNotContain("Tamar", ai.LastInput);
+        Assert.DoesNotContain(userId, ai.LastInput);
+
+        await AskAsync("What do you suggest for me?", ai); // a guest
+        Assert.Empty(PastOrderIds(ai));
+    }
+
+    private static List<int> PastOrderIds(FakeAi ai)
+    {
+        using var input = System.Text.Json.JsonDocument.Parse(ai.LastInput);
+        return input.RootElement.GetProperty("pastOrders").EnumerateArray().Select(p => p.GetProperty("id").GetInt32()).ToList();
+    }
 }

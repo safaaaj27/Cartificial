@@ -31,6 +31,17 @@ public class CartController : Controller
         return BackToCart(await _cart.AddAsync(productId), T("The product was added to your cart."));
     }
 
+    // POST: /Cart/AddFromChat
+    // The customer's click on a product in the chat. The same rules as above, but the answer is JSON.
+    [HttpPost]
+    public async Task<IActionResult> AddFromChat(int productId)
+    {
+        var error = await _cart.AddAsync(productId);
+        return error == null
+            ? Json(new { message = T("The product was added to your cart.") })
+            : BadRequest(new { message = error });
+    }
+
     // POST: /Cart/Update
     [HttpPost]
     public async Task<IActionResult> Update(int productId, int quantity)

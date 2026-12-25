@@ -274,4 +274,12 @@
   <data name="{0} is out of stock." xml:space="preserve"><value>המוצר {0} אזל מהמלאי.</value></data>
   <data name="{0} products" xml:space="preserve"><value>מוצרים: {0}</value></data>
   <data name="{0} products found" xml:space="preserve"><value>מוצרים שנמצאו: {0}</value></data>
+  <data name="Shall I add this to your cart? Nothing is added until you confirm." xml:space="preserve"><value>להוסיף את זה לסל? שום דבר לא נוסף עד שתאשרו.</value></data>
+  <data name="The names of products you bought before are sent too, but not who you are." xml:space="preserve"><value>נשלחים גם שמות המוצרים שקניתם בעבר, אבל לא מי אתם.</value></data>
+  <data name="Yes, add it" xml:space="preserve"><value>כן, להוסיף</value></data>
+  <data name="No, thanks" xml:space="preserve"><value>לא, תודה</value></data>
+  <data name="Okay, nothing was added." xml:space="preserve"><value>בסדר, שום דבר לא נוסף.</value></data>
+  <data name="Open the cart" xml:space="preserve"><value>פתיחת הסל</value></data>
+  <data name="What do you suggest for me, based on my past orders?" xml:space="preserve"><value>מה אתם מציעים לי לפי ההזמנות הקודמות שלי?</value></data>
+  <data name="Suggestions for me" xml:space="preserve"><value>הצעות בשבילי</value></data>
 </root>

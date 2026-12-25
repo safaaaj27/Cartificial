@@ -495,3 +495,34 @@ No. There is no ID in the address. The server uses the login cookie, or a random
 It converts the product price to shekels and compares it with the limit in the question. If the question names no currency, the currency the visitor chose is used.
 
 **A bug we fixed:** choosing English or $ a second time gave status 400. Our script disabled the first button of a form while it was being sent, and a disabled button does not send its value. Now the clicked button is disabled a moment later.
+
+## Bonus: suggestions from past orders, and add to cart from the chat
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Services/OrderService.cs` | `GetBoughtProductIdsAsync`: the last 10 products this customer bought, without cancelled orders |
+| `Services/AiAssistantService.cs` | Sends those products as `pastOrders`, and handles the new answer type `cart` |
+| `Controllers/CartController.cs` | `AddFromChat`: the same `CartService.AddAsync` as the normal button, but it answers with JSON |
+| `Views/Shared/_Chat.cshtml` | The "Suggestions for me" button, only for logged-in customers |
+| `wwwroot/js/assistant.js` | Shows the buttons and sends the click to the server |
+
+### How a request flows: "add the first one to my cart"
+
+1. The question goes to `POST /Assistant/Ask`. The AI answers `{ "type": "cart", "productIds": [16] }`.
+2. The server checks the ID in the database: visible and in stock.
+3. The server throws away the AI's text and sends our own: "Shall I add this to your cart? Nothing is added until you confirm."
+4. The customer sees **Yes, add it** and **No, thanks**. Until now nothing has changed.
+5. Only a click on Yes sends `POST /Cart/AddFromChat` with the antiforgery token. `CartService` checks visibility and stock again and adds one piece.
+
+### Questions a lecturer might ask
+
+**1. Can the AI put something in the cart by itself?**
+No. `AiAssistantService` does not use `CartService` at all. The AI only returns text. The cart changes only in `CartController`, after the customer's click.
+
+**2. What does the AI company learn about the customer?**
+The question, the last messages, and the ID, name and category of products bought before. Never the name, email, user ID, address, dates or prices of orders. The chat tells the customer this.
+
+**3. Why do you not show the AI's own text for a cart proposal?**
+Because it could write "I added it for you", and that would be false. A sentence about an action must come from the code that knows what happened.

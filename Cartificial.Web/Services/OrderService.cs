@@ -43,6 +43,18 @@ public class OrderService
             .FirstOrDefaultAsync(o => o.Id == id);
     }
 
+    // What this customer bought, newest first. Cancelled orders do not count.
+    public Task<List<int>> GetBoughtProductIdsAsync(string userId, int count)
+    {
+        return _db.OrderItems
+            .Where(i => i.Order.UserId == userId && i.Order.Status != OrderStatus.Cancelled)
+            .GroupBy(i => i.ProductId)
+            .OrderByDescending(g => g.Max(i => i.OrderId)).ThenBy(g => g.Key)
+            .Select(g => g.Key)
+            .Take(count)
+            .ToListAsync();
+    }
+
     // Cancels the customer's own order and puts the products back in stock, completely or not at all.
     // Returns false if it is not their order, or if it is too late.
     public async Task<bool> CancelAsync(int id, string userId)

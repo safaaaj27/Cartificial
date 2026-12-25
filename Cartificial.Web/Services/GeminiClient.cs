@@ -85,7 +85,7 @@ public class GeminiClient : IAiClient
                     type = "object",
                     properties = new
                     {
-                        type = new { type = "string", @enum = new[] { "recommend", "compare", "answer", "none" } },
+                        type = new { type = "string", @enum = new[] { "recommend", "compare", "answer", "cart", "none" } },
                         productIds = new { type = "array", items = new { type = "integer" } },
                         message = new { type = "string" }
                     },

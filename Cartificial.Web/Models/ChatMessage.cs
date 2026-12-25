@@ -17,7 +17,7 @@ public class ChatMessage
     public string Question { get; set; } = string.Empty;
 
     [Required, StringLength(20)]
-    public string AnswerType { get; set; } = string.Empty; // recommend, compare, answer or none
+    public string AnswerType { get; set; } = string.Empty; // recommend, compare, answer, cart or none
 
     [Required, StringLength(2000)]
     public string AnswerText { get; set; } = string.Empty;

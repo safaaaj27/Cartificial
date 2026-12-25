@@ -65,7 +65,8 @@ public class TestDatabase : IAsyncLifetime
         IHttpContextAccessor? visitor = null, string currency = CurrencyService.Dollar)
     {
         var pricing = new PricingService();
-        return new AiAssistantService(new CatalogService(db, pricing), pricing, ai, NewCurrency(currency), new ChatHistoryService(db, visitor ?? new FakeRequest { HttpContext = new DefaultHttpContext() }));
+        return new AiAssistantService(new CatalogService(db, pricing), pricing, ai, NewCurrency(currency), new ChatHistoryService(db, visitor ?? new FakeRequest { HttpContext = new DefaultHttpContext() }),
+            new OrderService(db));
     }
 
     // Prices for a visitor who chose this currency, at 3.31 shekels per dollar.

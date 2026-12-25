@@ -13,7 +13,7 @@ public class AskViewModel
 // The JSON sent back to the browser.
 public class AssistantAnswerViewModel
 {
-    public string Type { get; set; } = string.Empty; // recommend, compare, answer or none
+    public string Type { get; set; } = string.Empty; // recommend, compare, answer, cart or none
     public string Message { get; set; } = string.Empty;
     public List<AssistantProductViewModel> Products { get; set; } = new();
 }

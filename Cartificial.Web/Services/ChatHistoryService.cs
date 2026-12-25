@@ -21,7 +21,7 @@ public class ChatHistoryService
         _http = httpContextAccessor.HttpContext!; // this service is used only during a web request
     }
 
-    private string? UserId => _http.User.FindFirstValue(ClaimTypes.NameIdentifier);
+    public string? UserId => _http.User.FindFirstValue(ClaimTypes.NameIdentifier);
     private string? GuestId => _http.Request.Cookies[GuestCookie];
 
     // The only place that decides whose conversation it is.

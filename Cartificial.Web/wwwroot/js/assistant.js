@@ -118,13 +118,24 @@ form.addEventListener("submit", async function (event) {
     questionBox.focus();
 });
 
+// "Suggestions for me" asks a ready question. Only a logged-in customer has this button.
+document.getElementById("chat-suggest")?.addEventListener("click", function (event) {
+    if (!sendButton.disabled) {
+        questionBox.value = event.target.dataset.question;
+        form.requestSubmit();
+    }
+});
+
 function showAnswer(answer) {
     const box = addMessage(answer.message, "");
     if (answer.type === "compare") {
         box.append(createComparison(answer.products[0], answer.products[1]));
     } else {
         for (const product of answer.products) {
-            box.append(createProduct(product));
+            box.append(createProduct(product, answer.type === "cart" ? texts.yes : texts.add));
+        }
+        if (answer.type === "cart" && texts.canBuy) {
+            box.append(createRefusal(box));
         }
     }
     messages.scrollTop = box.offsetTop - messages.offsetTop;
@@ -138,7 +149,7 @@ function addMessage(text, className) {
     return box;
 }
 
-function createProduct(product) {
+function createProduct(product, buttonText) {
     const card = create("div", "", "card card-body mt-2");
     card.append(createLink(product), createPrice(product), create("div", stockText(product), stockClass(product)));
 
@@ -148,7 +159,47 @@ function createProduct(product) {
         list.append(create("li", row.key + ": " + row.value, ""));
     }
     card.append(list);
+
+    if (texts.canBuy && product.stock > 0) {
+        const button = create("button", buttonText, "btn btn-primary btn-sm mt-2 align-self-start");
+        button.type = "button";
+        button.addEventListener("click", () => addToCart(product, button));
+        card.append(button);
+    }
     return card;
+}
+
+// Carti only proposes. A product goes into the cart only here, after the customer's click.
+async function addToCart(product, button) {
+    button.disabled = true;
+    try {
+        const response = await fetch("/Cart/AddFromChat", {
+            method: "POST",
+            headers: { "RequestVerificationToken": token() },
+            body: new URLSearchParams({ productId: product.id })
+        });
+        const result = await response.json();
+        const box = addMessage(product.name + ": " + result.message, response.ok ? "" : "text-danger");
+        if (response.ok) {
+            const link = create("a", texts.openCart, "d-block mt-1");
+            link.href = "/Cart";
+            box.append(link);
+        }
+    } catch {
+        addMessage(texts.offline, "text-danger");
+    }
+    messages.scrollTop = messages.scrollHeight;
+    button.disabled = false;
+}
+
+function createRefusal(box) {
+    const button = create("button", texts.no, "btn btn-outline-primary btn-sm mt-2");
+    button.type = "button";
+    button.addEventListener("click", function () {
+        box.querySelectorAll("button").forEach(b => b.remove());
+        addMessage(texts.nothingAdded, "");
+    });
+    return button;
 }
 
 function createComparison(first, second) {
