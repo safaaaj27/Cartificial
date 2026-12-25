@@ -23,15 +23,18 @@ public class EmailService
         var username = _configuration["Email:Username"];
         var password = _configuration["Email:Password"];
 
-        if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+        // The demo customers have invented addresses at example.com. Nobody can read those emails.
+        var isDemoAddress = to.EndsWith("@example.com", StringComparison.OrdinalIgnoreCase);
+
+        if (isDemoAddress || string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
         {
             if (_environment.IsDevelopment())
             {
-                // No email account configured: show the email in the terminal instead.
-                _logger.LogWarning("Email is not configured. Message for {To}:\n{Body}", to, body);
+                // Show the email in the terminal instead.
+                _logger.LogWarning("Not sent as a real email. Message for {To}:\n{Body}", to, body);
                 return true;
             }
-            _logger.LogError("Email:Username or Email:Password is missing.");
+            _logger.LogError("Not sent: a demo address, or Email:Username or Email:Password is missing.");
             return false;
         }
 

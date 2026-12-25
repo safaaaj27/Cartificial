@@ -395,3 +395,34 @@ The migration `EmailConfirmationCode` adds the three columns and marks all exist
 
 **5. Where is the email password?**
 In `dotnet user-secrets`, like the AI key. It is a Gmail app password, not the normal password, so it can be deleted at any time without changing the Google account.
+
+## Bonus: order emails and cancelling an order
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Services/OrderEmailService.cs` | Writes the "order is confirmed" and "order is cancelled" emails |
+| `Services/EmailService.cs` | Sends them. Demo customers have invented `@example.com` addresses, so their emails are only printed in the terminal |
+| `Services/OrderService.cs` | `CancelAsync`: changes the status and puts the products back in stock |
+| `Controllers/OrdersController.cs` | `POST /Orders/Cancel/5` |
+| `Controllers/CheckoutController.cs` | Sends the confirmation after a new order |
+
+### How a request flows: cancelling
+
+1. The customer clicks "Cancel order" and confirms. The browser sends `POST /Orders/Cancel/5` with the antiforgery token.
+2. The controller looks for the order with this number **and** this user. Someone else's order gives 404.
+3. `CancelAsync` opens a transaction. One conditional UPDATE sets the status to Cancelled, only if it is still Pending or Processing.
+4. If that changed 1 row, the quantity of every product is added back to the stock, and the transaction is committed.
+5. Then the email is sent, and the browser is redirected to the order page (Post/Redirect/Get).
+
+### Questions a lecturer might ask
+
+**1. What if the customer clicks Cancel twice, or the administrator ships the order at the same moment?**
+The check and the change are one UPDATE. The second click finds no Pending or Processing order, changes 0 rows, and the stock is not touched. If the shipping came first, the cancel is refused.
+
+**2. What happens to an order if the email cannot be sent?**
+Nothing. The email is sent after the order is saved. The page then says honestly that the email was not sent. The customer may wait up to 15 seconds if the mail server does not answer.
+
+**3. Does a cancelled order count as a sale?**
+No. It stays in the order history, but it does not count in total sales, in what the customer spent, or in popularity. It is also final: the administrator cannot reopen it, because its products are already back in stock.

@@ -5,5 +5,6 @@ public enum OrderStatus
     Pending,
     Processing,
     Shipped,
-    Delivered
+    Delivered,
+    Cancelled // only the customer can do this, and it is final
 }

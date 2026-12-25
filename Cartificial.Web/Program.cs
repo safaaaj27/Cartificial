@@ -65,6 +65,7 @@ builder.Services.AddScoped<AiAssistantService>();
 builder.Services.AddHttpClient<IAiClient, GeminiClient>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<EmailService>();
+builder.Services.AddScoped<OrderEmailService>();
 builder.Services.AddScoped<ImageService>();
 builder.Services.AddScoped<ProductAdminService>();
 builder.Services.AddScoped<CategoryService>();

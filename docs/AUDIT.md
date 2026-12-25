@@ -30,7 +30,7 @@ Date: December 25, 2026. Brief: "Introduction to Computer Communications - Proje
 | 8 | Removal keeps old orders; hidden and removed products are not in the catalog or AI results | An old order still showed a removed product; direct links gave 404; the hidden phone was never sent to the AI |
 | 9 | At least four categories, stock replenishment, prices | 8 categories; 8 restocks at the same moment were all counted |
 | 10 | Discounts: dates, at most 7 days, old price crossed out | Longer, reversed and overlapping discounts refused; also a database constraint |
-| 11 | View customers and their orders; update the four statuses | Admin suite; an unknown status is refused |
+| 11 | View customers and their orders; update the four statuses | Admin suite; an unknown status is refused. "Cancelled" can only be set by the customer |
 | 12 | Invalid prices and negative stock are rejected | Refused with a message; database constraints `Price > 0` and `Stock >= 0` |
 
 ## Pass: customers and gallery

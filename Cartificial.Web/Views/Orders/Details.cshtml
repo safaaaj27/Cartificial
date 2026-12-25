@@ -11,4 +11,11 @@
 
 <partial name="_OrderItems" model="Model" />
 
+@if (Model.CanBeCancelled)
+{
+    <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="mb-3" data-confirm="Cancel this order? You cannot undo this.">
+        <button type="submit" class="btn btn-outline-primary">Cancel order</button>
+    </form>
+}
+
 <p><a asp-action="Index">All my orders</a></p>

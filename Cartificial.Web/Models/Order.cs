@@ -18,5 +18,8 @@ public class Order
     public OrderStatus Status { get; set; } = OrderStatus.Pending;
     public decimal Total { get; set; }
 
+    // Too late once the parcel is on its way.
+    public bool CanBeCancelled => Status == OrderStatus.Pending || Status == OrderStatus.Processing;
+
     public List<OrderItem> Items { get; set; } = new();
 }

@@ -10,10 +10,12 @@ namespace Cartificial.Web.Controllers;
 public class OrdersController : Controller
 {
     private readonly OrderService _orders;
+    private readonly OrderEmailService _emails;
 
-    public OrdersController(OrderService orders)
+    public OrdersController(OrderService orders, OrderEmailService emails)
     {
         _orders = orders;
+        _emails = emails;
     }
 
     // From the login cookie, never from the address or a form.
@@ -33,5 +35,27 @@ public class OrdersController : Controller
     {
         var order = await _orders.FindForCustomerAsync(id, CurrentUserId);
         return order == null ? NotFound() : View(order);
+    }
+
+    // POST: /Orders/Cancel/5
+    [HttpPost]
+    public async Task<IActionResult> Cancel(int id)
+    {
+        if (await _orders.FindForCustomerAsync(id, CurrentUserId) == null)
+        {
+            return NotFound();
+        }
+
+        if (await _orders.CancelAsync(id, CurrentUserId))
+        {
+            var emailSent = await _emails.SendCancellationAsync(id);
+            TempData["Message"] = "Your order is cancelled."
+                + (emailSent ? " We sent you an email about it." : " We could not send you an email about it.");
+        }
+        else
+        {
+            TempData["Error"] = "This order cannot be cancelled. It was already sent or cancelled.";
+        }
+        return RedirectToAction(nameof(Details), new { id });
     }
 }

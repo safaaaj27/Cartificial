@@ -97,9 +97,11 @@ public class CatalogService
         {
             CatalogSort.PriceLowToHigh => query.OrderBy(p => p.CurrentPrice).ThenBy(p => p.Product.Name),
             CatalogSort.PriceHighToLow => query.OrderByDescending(p => p.CurrentPrice).ThenBy(p => p.Product.Name),
-            // Popularity = total quantity sold in all orders.
+            // Popularity = total quantity sold in all orders. A cancelled order is not a sale.
             CatalogSort.Popularity => query
-                .OrderByDescending(p => _db.OrderItems.Where(i => i.ProductId == p.Product.Id).Sum(i => i.Quantity))
+                .OrderByDescending(p => _db.OrderItems
+                    .Where(i => i.ProductId == p.Product.Id && i.Order.Status != OrderStatus.Cancelled)
+                    .Sum(i => i.Quantity))
                 .ThenBy(p => p.Product.Name),
             CatalogSort.Newest => query.OrderByDescending(p => p.Product.Id),
             _ => query.OrderBy(p => p.Product.Name)

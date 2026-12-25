@@ -43,9 +43,40 @@ public class OrderService
             .FirstOrDefaultAsync(o => o.Id == id);
     }
 
+    // Cancels the customer's own order and puts the products back in stock, completely or not at all.
+    // Returns false if it is not their order, or if it is too late.
+    public async Task<bool> CancelAsync(int id, string userId)
+    {
+        await using var transaction = await _db.Database.BeginTransactionAsync();
+
+        // One UPDATE checks and changes the status together. After a double click
+        // the second one changes 0 rows, so the stock is given back only once.
+        var rows = await _db.Orders
+            .Where(o => o.Id == id && o.UserId == userId
+                && (o.Status == OrderStatus.Pending || o.Status == OrderStatus.Processing))
+            .ExecuteUpdateAsync(set => set.SetProperty(o => o.Status, OrderStatus.Cancelled));
+        if (rows == 0)
+        {
+            return false;
+        }
+
+        // The same product order as in checkout, so the two cannot wait for each other forever.
+        var items = await _db.OrderItems.AsNoTracking()
+            .Where(i => i.OrderId == id).OrderBy(i => i.ProductId).ToListAsync();
+        foreach (var item in items)
+        {
+            await _db.Products.Where(p => p.Id == item.ProductId)
+                .ExecuteUpdateAsync(set => set.SetProperty(p => p.Stock, p => p.Stock + item.Quantity));
+        }
+
+        await transaction.CommitAsync();
+        return true;
+    }
+
+    // For the administrator. A cancelled order stays cancelled, because its products are back in stock.
     public async Task<bool> SetStatusAsync(int id, OrderStatus status)
     {
-        return await _db.Orders.Where(o => o.Id == id)
+        return await _db.Orders.Where(o => o.Id == id && o.Status != OrderStatus.Cancelled)
             .ExecuteUpdateAsync(set => set.SetProperty(o => o.Status, status)) == 1;
     }
 
@@ -58,7 +89,7 @@ public class OrderService
                 FullName = u.FullName,
                 Email = u.Email!,
                 OrderCount = u.Orders.Count,
-                TotalSpent = u.Orders.Sum(o => o.Total)
+                TotalSpent = u.Orders.Where(o => o.Status != OrderStatus.Cancelled).Sum(o => o.Total)
             })
             .ToListAsync();
     }

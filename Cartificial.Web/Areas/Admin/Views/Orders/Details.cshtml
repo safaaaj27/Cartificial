@@ -9,16 +9,23 @@
     Customer: <a asp-controller="Customers" asp-action="Details" asp-route-id="@Model.UserId">@Model.User.FullName</a> (@Model.User.Email)
 </p>
 
-<form asp-action="SetStatus" asp-route-id="@Model.Id" method="post" class="d-flex flex-wrap align-items-center gap-2 mb-4">
-    <label for="status">Status:</label>
-    <select id="status" name="status" class="form-select w-auto">
-        @foreach (var status in Enum.GetValues<OrderStatus>())
-        {
-            <option value="@status" selected="@(status == Model.Status)">@status</option>
-        }
-    </select>
-    <button type="submit" class="btn btn-primary">Update status</button>
-</form>
+@if (Model.Status == OrderStatus.Cancelled)
+{
+    <p>Status: <strong>Cancelled</strong> by the customer. The products are back in stock.</p>
+}
+else
+{
+    <form asp-action="SetStatus" asp-route-id="@Model.Id" method="post" class="d-flex flex-wrap align-items-center gap-2 mb-4">
+        <label for="status">Status:</label>
+        <select id="status" name="status" class="form-select w-auto">
+            @foreach (var status in Enum.GetValues<OrderStatus>().Where(s => s != OrderStatus.Cancelled))
+            {
+                <option value="@status" selected="@(status == Model.Status)">@status</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-primary">Update status</button>
+    </form>
+}
 
 <partial name="_OrderItems" model="Model" />
 

@@ -11,10 +11,12 @@ namespace Cartificial.Web.Controllers;
 public class CheckoutController : Controller
 {
     private readonly CheckoutService _checkout;
+    private readonly OrderEmailService _emails;
 
-    public CheckoutController(CheckoutService checkout)
+    public CheckoutController(CheckoutService checkout, OrderEmailService emails)
     {
         _checkout = checkout;
+        _emails = emails;
     }
 
     // GET: /Checkout                          the whole cart
@@ -84,7 +86,10 @@ public class CheckoutController : Controller
         switch (result.Outcome)
         {
             case CheckoutOutcome.OrderCreated:
-                return ShowOrder(result.OrderId, "Payment successful. Thank you for your order!");
+                // Only here, so a double click does not send a second email.
+                var emailSent = await _emails.SendConfirmationAsync(result.OrderId);
+                return ShowOrder(result.OrderId, "Payment successful. Thank you for your order!"
+                    + (emailSent ? " We sent you a confirmation email." : " We could not send the confirmation email, but your order is saved."));
 
             case CheckoutOutcome.AlreadyOrdered:
                 return ShowOrder(result.OrderId, "This order was already placed. You were not charged again.");

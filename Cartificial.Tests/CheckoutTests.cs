@@ -177,7 +177,7 @@ public class CheckoutTests
     {
         await using var db = _database.NewContext();
         var identity = new ClaimsIdentity(new[] { new Claim(ClaimTypes.NameIdentifier, userId) }, "Test");
-        var controller = new OrdersController(new OrderService(db))
+        var controller = new OrdersController(new OrderService(db), emails: null!) // Details sends no email
         {
             ControllerContext = new ControllerContext
             {

@@ -23,7 +23,7 @@ public class DashboardService
     {
         return new DashboardViewModel
         {
-            TotalSales = await _db.Orders.SumAsync(o => o.Total),
+            TotalSales = await _db.Orders.Where(o => o.Status != OrderStatus.Cancelled).SumAsync(o => o.Total),
             OrderCount = await _db.Orders.CountAsync(),
             OpenOrderCount = await _db.Orders
                 .CountAsync(o => o.Status == OrderStatus.Pending || o.Status == OrderStatus.Processing),

@@ -34,7 +34,7 @@ public class OrdersController : AdminController
     public async Task<IActionResult> SetStatus(int id, OrderStatus? status)
     {
         // An unknown status cannot be converted to the enum, so ModelState is invalid.
-        if (!ModelState.IsValid || status == null)
+        if (!ModelState.IsValid || status == null || status == OrderStatus.Cancelled)
         {
             TempData["Error"] = "Choose one of the four statuses.";
         }
@@ -42,9 +42,13 @@ public class OrdersController : AdminController
         {
             TempData["Message"] = $"The order status is now {status}.";
         }
-        else
+        else if (await _orders.GetForAdminAsync(id) == null)
         {
             return NotFound();
+        }
+        else
+        {
+            TempData["Error"] = "The customer cancelled this order, so its status cannot change.";
         }
         return RedirectToAction(nameof(Details), new { id });
     }
