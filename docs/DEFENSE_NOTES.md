@@ -318,3 +318,7 @@ The style is inspired by minimalist fashion shops: black on white, square corner
 - The admin area has a black header and a side menu (`Areas/Admin/Views/Shared/_AdminLayout.cshtml`) and no chat.
 - In the shop, an administrator sees "Edit product" and "Change stock" instead of "Add to Cart" and "Buy Now" (`_BuyButtons.cshtml`), and a black bar that leads back.
 - This is only the look. The protection is `[Authorize(Roles = ...)]` on the controllers: a customer who types `/Admin` gets 403, and an administrator who opens the cart gets 403.
+
+### The name in the header
+
+`Services/UserClaimsFactory.cs` adds the full name to the login cookie as a claim. The cookie is encrypted by the server, so nobody can change the name in the browser. The header reads the claim, so no database query is needed on every page. Someone who logged in before this change sees the email until the next login.

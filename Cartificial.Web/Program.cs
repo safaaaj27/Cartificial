@@ -35,7 +35,8 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
         options.User.RequireUniqueEmail = true;
         options.Password.RequiredLength = 8;
     })
-    .AddEntityFrameworkStores<ApplicationDbContext>();
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddClaimsPrincipalFactory<UserClaimsFactory>(); // puts the full name in the login cookie
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
