@@ -14,7 +14,13 @@ Stop the website with Ctrl+C.
 
 ## First setup on a new computer
 
-You need the .NET 10 SDK and Docker. Commands are for macOS or Linux; on Windows use Git Bash.
+You need:
+
+- the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (`dotnet --version` must start with 10)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/), open and running
+- internet, the first time (it downloads SQL Server, about 1.5 GB, and the NuGet packages)
+
+Get the project (git clone, or unzip it), open a terminal in its main folder and run these commands. They are for macOS or Linux; on Windows use Git Bash.
 
 ```bash
 cd Cartificial.Web
@@ -31,10 +37,12 @@ docker run -d --platform linux/amd64 --name cartificial-sql -e ACCEPT_EULA=Y -e 
 # Let the browser trust the local HTTPS certificate (asks for your computer password)
 dotnet dev-certs https --trust
 
+# Give SQL Server time for its first start, then start the website
+sleep 30
 dotnet run
 ```
 
-The first start creates the tables and the demo data.
+The first start creates the tables and the demo data. Open https://localhost:7240.
 
 ## Set the AI key
 
@@ -68,6 +76,20 @@ dotnet test
 ```
 
 The tests use a separate database and delete it afterwards. They do not touch the demo database.
+
+## If it does not start
+
+- **Database error:** SQL Server is still starting, or it is stopped. Run `docker start cartificial-sql`, wait 15 seconds and try again.
+- **The name `cartificial-sql` is already in use:** the database was already set up on this computer. Follow "Run it every day" instead.
+- **The address is already in use:** the website is already running in another terminal.
+- **The browser says "Not secure":** run `dotnet dev-certs https --trust`, then quit the browser and open it again.
+
+## Documents
+
+- `docs/DEMO_SCRIPT.md`: the demo, step by step
+- `docs/DEFENSE_NOTES.md`: how the code works, with questions and answers
+- `docs/AUDIT.md`: every requirement and how it was checked
+- `docs/IMAGE_CREDITS.md`: where the photos come from
 
 ## Demo accounts
 

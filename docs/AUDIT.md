@@ -90,7 +90,7 @@ Date: December 25, 2026. Brief: "Introduction to Computer Communications - Proje
 | 2 | Checkout compared only the total | **Fixed.** The page also sends the products and quantities it showed (`DisplayedItems`). If the cart is different, nothing is charged. | New automated test; the same steps on the running site |
 | 3 | HTTPS certificate not trusted on this Mac | **Fixed** with `dotnet dev-certs https --trust`. Another computer needs the same command (see README). | Chrome opened the site without a certificate error |
 | 4 | Specifications not compared with other sources | **Mostly fixed.** Key numbers (weight, battery, screen or sensor) of 18 products were compared with makers' pages or known review sites. No wrong value was found. The other products, and some values, were not compared. 20 photos still show a similar model, because no free photo of the exact one was found. | Web search; list below |
-| 5 | Demo script; discounts end on December 31, 2026 | **Open: phase 11**, and reset the database on the day of the defense | - |
+| 5 | Demo script; discounts end on December 31, 2026 | **Fixed:** `docs/DEMO_SCRIPT.md`. Still to do by the owner: reset the database on the day of the defense | The steps were rehearsed on test databases |
 | 6 | .NET 10 instead of 6/7/8 | **Open: a question for the lecturer** | - |
 
 **Design:** on phones, table rows are now small cards, so no table is cut off. The order filter buttons and the error pages now use the same style as the rest. 21 pages were checked at a width of 390 pixels in Chrome.

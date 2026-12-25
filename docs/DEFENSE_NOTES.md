@@ -339,3 +339,18 @@ The style is inspired by minimalist fashion shops: black on white, square corner
 1. *Can a customer cheat by changing `DisplayedItems` or `DisplayedTotal`?* No. They are only compared. What is bought and charged always comes from the database.
 2. *Why did the AI say something false, and how did you fix it?* It saw only headphones, because our code had not recognized the word "smartwatch". It could not know about the watches. Now the server sends every category in the question.
 3. *Why not send all products every time?* The request stays smaller and the AI has fewer products to mix up. If the server recognizes nothing in the question, it does send all of them.
+
+## Phase 11: demo script, README and Carti's voice
+
+**Files that matter**
+
+- `docs/DEMO_SCRIPT.md`: what to do, see and say in the demo. `README.md`: how to run the project on a new computer.
+- `Services/AiAssistantService.cs`: the instructions sent to the AI. The part "How you talk" gives Carti a friendly voice. The rules after it stay stronger.
+
+**How a request flows (a question to Carti)**: `assistant.js` sends JSON to `POST /Assistant/Ask`. `AssistantController` calls `AiAssistantService`, which chooses products from the database. `GeminiClient` adds the key in a header and calls Google. The service checks the reply and the controller returns JSON. Only the wording of the instructions changed, so these checks are the same as before.
+
+**Questions a lecturer might ask**
+
+1. *Can a friendly AI say something false?* Yes, its text can. That is why names, prices, stock and specifications on the screen come from our database, and the instructions forbid facts that are not in the specifications. The instructions lower the risk, they do not remove it.
+2. *Where is the API key, and how do you know it did not leak?* In `dotnet user-secrets`, in a folder outside the project. We searched all files and the whole git history for the key and found it 0 times.
+3. *How do you know the README works?* The project was cloned into an empty folder and started with its own secrets and a new, empty database.
