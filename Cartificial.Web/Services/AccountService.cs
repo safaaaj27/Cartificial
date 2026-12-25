@@ -11,13 +11,15 @@ public class AccountService
     private readonly ApplicationDbContext _db;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
+    private readonly CartService _cart;
 
     public AccountService(ApplicationDbContext db, UserManager<ApplicationUser> userManager,
-        SignInManager<ApplicationUser> signInManager)
+        SignInManager<ApplicationUser> signInManager, CartService cart)
     {
         _db = db;
         _userManager = userManager;
         _signInManager = signInManager;
+        _cart = cart;
     }
 
     // Creates the account and logs in. The role is always Customer.
@@ -54,16 +56,29 @@ public class AccountService
 
         await transaction.CommitAsync();
         await _signInManager.SignInAsync(user, isPersistent: false);
+        await _cart.MergeGuestCartAsync(user.Id);
         return result;
     }
 
     // Checks the password and, if it is correct, sends the login cookie.
-    public Task<SignInResult> LoginAsync(LoginViewModel model)
+    public async Task<SignInResult> LoginAsync(LoginViewModel model)
     {
         // isPersistent: false = the cookie disappears when the browser closes.
         // lockoutOnFailure: true = 5 wrong passwords lock the account for 5 minutes.
-        return _signInManager.PasswordSignInAsync(model.Email.Trim(), model.Password,
+        var email = model.Email.Trim();
+        var result = await _signInManager.PasswordSignInAsync(email, model.Password,
             isPersistent: false, lockoutOnFailure: true);
+
+        if (result.Succeeded)
+        {
+            // What the visitor chose before login must not get lost.
+            var user = await _userManager.FindByNameAsync(email);
+            if (user != null && await _userManager.IsInRoleAsync(user, Roles.Customer))
+            {
+                await _cart.MergeGuestCartAsync(user.Id);
+            }
+        }
+        return result;
     }
 
     public Task LogoutAsync()

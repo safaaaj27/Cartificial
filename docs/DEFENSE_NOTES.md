@@ -150,3 +150,36 @@ The server checks the size (2 MB) and the first bytes of the file, because a fil
 
 **3. What happens to old orders when a product is removed?**
 Nothing. Removing only sets `IsDeleted`, and the order has its own copy of the name and price. For the same reason a category with products, even removed ones, cannot be deleted. The foreign key in the database also prevents it.
+
+## Phase 5: Cart and Buy Now
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Services/CartService.cs` | Finds the visitor's cart; add, change quantity, remove; merges the guest cart at login |
+| `Controllers/CartController.cs` | The cart page and its three POST actions |
+| `Controllers/CheckoutController.cs` | Shows what will be bought: the whole cart, or one product with Buy Now |
+| `ViewModels/CartViewModel.cs` | Line totals, discount, total, and the reason a line cannot be bought |
+| `Services/AccountService.cs` | Calls the merge after login and registration |
+| `Models/Roles.cs`, `Program.cs` | The "Shopper" rule: everyone except the administrator |
+
+### How a request flows: a guest adds a product and logs in
+
+1. The button sends `POST /Cart/Add` with only the product ID. The price is never sent by the browser.
+2. `CartService` checks that the product is visible and in stock.
+3. The guest has no cart yet, so the server creates one with a random ID and sends that ID in a cookie. The products are in the database, not in the cookie.
+4. The server redirects to `GET /Cart`, which reads the current prices from `PricingService`.
+5. The guest clicks "Go to checkout". `[Authorize]` sends them to login, and remembers the address in `ReturnUrl`.
+6. After login, the guest cart is moved into the customer's cart, the guest cookie is deleted, and the customer continues to checkout.
+
+### Questions a lecturer might ask
+
+**1. Can a visitor see or change someone else's cart?**
+No. A cart number is never sent by the browser. The server finds a customer's cart by the user ID in the encrypted login cookie, and a guest's cart by a random 32-character ID that cannot be guessed.
+
+**2. Why does the cart not store the price?**
+The price can change, and a discount can start or end while a product is in the cart. The cart always calculates the current price, with the same `PricingService` as the catalog. The price is stored only in the order, after payment.
+
+**3. Does a product in the cart reserve stock?**
+No, otherwise a forgotten cart would block other customers. The cart only checks the stock to give an early message. The final, safe check is made in the database at checkout.

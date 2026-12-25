@@ -49,8 +49,14 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
+// Guests and customers may use a cart, an administrator may not.
+builder.Services.AddAuthorization(options => options.AddPolicy(Roles.ShopperPolicy,
+    policy => policy.RequireAssertion(context => !context.User.IsInRole(Roles.Administrator))));
+
+builder.Services.AddHttpContextAccessor(); // lets CartService read the guest cookie
 builder.Services.AddScoped<PricingService>();
 builder.Services.AddScoped<CatalogService>();
+builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<ImageService>();
 builder.Services.AddScoped<ProductAdminService>();
