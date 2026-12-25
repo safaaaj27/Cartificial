@@ -3,6 +3,7 @@ using Cartificial.Web.Services;
 using Cartificial.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.Controllers;
 
@@ -36,16 +37,16 @@ public class CheckoutController : Controller
             if (!ModelState.IsValid || quantity < 1 || quantity > line.Stock)
             {
                 TempData["Error"] = line.IsInStock
-                    ? $"Choose a quantity between 1 and {line.Stock}."
-                    : $"{line.Name} is out of stock.";
+                    ? T("Choose a quantity between 1 and {0}.", line.Stock)
+                    : T("{0} is out of stock.", line.Name);
                 return RedirectToAction("Details", "Products", new { id = productId });
             }
         }
         else if (cart.Lines.Count == 0 || cart.HasProblems)
         {
             TempData["Error"] = cart.HasProblems
-                ? "Some products cannot be bought right now. See the notes below."
-                : "Your cart is empty. Add a product before checkout.";
+                ? T("Some products cannot be bought right now. See the notes below.")
+                : T("Your cart is empty. Add a product before checkout.");
             return RedirectToAction("Index", "Cart");
         }
 
@@ -66,7 +67,7 @@ public class CheckoutController : Controller
     {
         if (form.CheckoutId == Guid.Empty)
         {
-            TempData["Error"] = "The checkout page was not complete. Please start checkout again.";
+            TempData["Error"] = T("The checkout page was not complete. Please start checkout again.");
             return RedirectToAction("Index", "Cart");
         }
 
@@ -74,7 +75,7 @@ public class CheckoutController : Controller
         var existingOrderId = await _checkout.FindOrderIdAsync(form.CheckoutId);
         if (existingOrderId != null)
         {
-            return ShowOrder(existingOrderId.Value, "This order was already placed. You were not charged again.");
+            return ShowOrder(existingOrderId.Value, T("This order was already placed. You were not charged again."));
         }
 
         if (!ModelState.IsValid)
@@ -88,11 +89,11 @@ public class CheckoutController : Controller
             case CheckoutOutcome.OrderCreated:
                 // Only here, so a double click does not send a second email.
                 var emailSent = await _emails.SendConfirmationAsync(result.OrderId);
-                return ShowOrder(result.OrderId, "Payment successful. Thank you for your order!"
-                    + (emailSent ? " We sent you a confirmation email." : " We could not send the confirmation email, but your order is saved."));
+                return ShowOrder(result.OrderId, T("Payment successful. Thank you for your order!") + " "
+                    + (emailSent ? T("We sent you a confirmation email.") : T("We could not send the confirmation email, but your order is saved.")));
 
             case CheckoutOutcome.AlreadyOrdered:
-                return ShowOrder(result.OrderId, "This order was already placed. You were not charged again.");
+                return ShowOrder(result.OrderId, T("This order was already placed. You were not charged again."));
 
             case CheckoutOutcome.CannotBuy:
                 return CannotBuy(form, result.Message);
@@ -121,7 +122,7 @@ public class CheckoutController : Controller
         var cart = await _checkout.LoadAsync(form.BuyNowProductId, form.BuyNowQuantity);
         if (cart == null || cart.Lines.Count == 0 || cart.HasProblems || cart.Lines.Any(l => l.Quantity < 1))
         {
-            return CannotBuy(form, "Some products cannot be bought right now. You were not charged.");
+            return CannotBuy(form, T("Some products cannot be bought right now. You were not charged."));
         }
         form.Cart = cart;
 

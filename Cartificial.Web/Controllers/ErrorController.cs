@@ -1,5 +1,6 @@
 using Cartificial.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.Controllers;
 
@@ -21,6 +22,9 @@ public class ErrorController : Controller
             >= 500 => ("Something went wrong", "The problem is on our side. Please try again in a moment."),
             _ => ("The request could not be completed", "Go back to the home page and try again.")
         };
+
+        title = T(title);
+        message = T(message);
 
         Response.StatusCode = code; // a friendly page, but still the correct status code
         if (Request.HasJsonContentType())

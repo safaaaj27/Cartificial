@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.ViewModels;
 
@@ -47,7 +48,7 @@ public class CheckoutViewModel : IValidatableObject
         var firstInvalidDay = new DateTime(year, month, 1).AddMonths(1); // a card is valid until the end of its month
         if (DateTime.Today >= firstInvalidDay)
         {
-            yield return new ValidationResult("This card has expired.", new[] { nameof(ExpiryDate) });
+            yield return new ValidationResult(T("This card has expired."), new[] { nameof(ExpiryDate) });
         }
     }
 }

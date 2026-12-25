@@ -13,11 +13,13 @@ public class RegisterViewModel
     [Required(ErrorMessage = "Enter your email address.")]
     [EmailAddress(ErrorMessage = "Enter a valid email address, for example name@example.com.")]
     [StringLength(256, ErrorMessage = "The email can have at most 256 characters.")]
+    [Display(Name = "Email")]
     public string Email { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Choose a password.")]
     [StringLength(100, MinimumLength = 8, ErrorMessage = "The password must have 8 to 100 characters.")]
     [DataType(DataType.Password)]
+    [Display(Name = "Password")]
     public string Password { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Enter the password again.")]

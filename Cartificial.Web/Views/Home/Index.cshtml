@@ -1,12 +1,12 @@
 @model HomeViewModel
 @{
-    ViewData["Title"] = "Home";
+    ViewData["Title"] = T("Home");
 }
 
 @* The slideshow. Bootstrap changes the slides, the CSS adds the slow zoom. All products come from the database. *@
 @if (Model.Featured.Count > 0)
 {
-    <section id="hero" class="hero full-bleed carousel slide carousel-fade" data-bs-interval="5500" data-bs-pause="false" aria-label="Featured products">
+    <section id="hero" class="hero full-bleed carousel slide carousel-fade" data-bs-interval="5500" data-bs-pause="false" aria-label="@T("Featured products")">
         <div class="carousel-inner">
             @for (var i = 0; i < Model.Featured.Count; i++)
             {
@@ -14,10 +14,10 @@
                 <div class="carousel-item @(i == 0 ? "active" : "")">
                     <div class="hero-slide">
                         <div class="hero-text">
-                            <p class="eyebrow">@(product.IsOnSale ? "On sale now" : "New in") &middot; @product.CategoryName</p>
-                            <h2 class="hero-title">@product.Name</h2>
+                            <p class="eyebrow">@(product.IsOnSale ? T("On sale now") : T("New in")) &middot; @T(product.CategoryName)</p>
+                            <h2 class="hero-title"><bdi>@product.Name</bdi></h2>
                             <partial name="_Price" model="product" />
-                            <a class="btn btn-primary mt-3" asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">Discover</a>
+                            <a class="btn btn-primary mt-3" asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">@T("Discover")</a>
                         </div>
                         <img src="@product.ImagePath" alt="@product.Name" class="hero-image" />
                     </div>
@@ -27,24 +27,24 @@
         <div class="carousel-indicators">
             @for (var i = 0; i < Model.Featured.Count; i++)
             {
-                <button type="button" data-bs-target="#hero" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-label="Slide @(i + 1)"></button>
+                <button type="button" data-bs-target="#hero" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-label="@T("Slide {0}", i + 1)"></button>
             }
         </div>
-        <button type="button" class="motion-button" data-motion aria-pressed="false">Pause motion</button>
+        <button type="button" class="motion-button" data-motion data-pause="@T("Pause motion")" data-start="@T("Start motion")">@T("Pause motion")</button>
     </section>
 }
 
 <section class="intro reveal">
-    <h1>Welcome to Cartificial</h1>
+    <h1>@T("Welcome to Cartificial")</h1>
     <p>
-        We currently have <strong id="product-count">@Model.ProductCount</strong> products in our shop.
+        @T("We currently have") <strong id="product-count">@Model.ProductCount</strong> @T("products in our shop.")
     </p>
-    <a class="btn btn-outline-primary" asp-controller="Products" asp-action="Index">See all products</a>
+    <a class="btn btn-outline-primary" asp-controller="Products" asp-action="Index">@T("See all products")</a>
 </section>
 
 @* The moving row. The list is written twice, so the movement can repeat without a visible jump. *@
 <section class="reveal mb-section">
-    <h2 class="section-title">Most wanted</h2>
+    <h2 class="section-title">@T("Most wanted")</h2>
     <div class="strip full-bleed">
         <div class="strip-track">
             @foreach (var isCopy in new[] { false, true })
@@ -54,8 +54,8 @@
                     {
                         <a class="strip-item" tabindex="@(isCopy ? -1 : 0)" asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">
                             <span class="zoom"><img src="@product.ImagePath" alt="" class="product-image w-100" /></span>
-                            <span class="strip-name">@product.Name</span>
-                            <span>@product.CurrentPrice.ToString("C")</span>
+                            <span class="strip-name"><bdi>@product.Name</bdi></span>
+                            <span>@Currency.Show(product.CurrentPrice)</span>
                         </a>
                     }
                 </div>
@@ -65,7 +65,7 @@
 </section>
 
 <section class="mb-section">
-    <h2 class="section-title reveal">Categories</h2>
+    <h2 class="section-title reveal">@T("Categories")</h2>
     <div class="row row-cols-2 row-cols-lg-4 gx-2 gy-4">
         @foreach (var category in Model.Categories)
         {
@@ -75,9 +75,9 @@
                     <span class="zoom"><img src="@category.ImagePath" alt="" class="product-image w-100" loading="lazy" /></span>
                 }
                 <h3 class="category-name">
-                    <a class="stretched-link text-decoration-none" asp-controller="Products" asp-action="Index" asp-route-CategoryId="@category.Id">@category.Name</a>
+                    <a class="stretched-link text-decoration-none" asp-controller="Products" asp-action="Index" asp-route-CategoryId="@category.Id">@T(category.Name)</a>
                 </h3>
-                <p class="text-muted small">@category.ProductCount products</p>
+                <p class="text-muted small">@T("{0} products", category.ProductCount)</p>
             </div>
         }
     </div>
@@ -85,7 +85,7 @@
 
 <section class="carti-banner full-bleed reveal">
     <img src="~/images/carti.svg" alt="" width="96" height="96" />
-    <h2>Not sure what to choose?</h2>
-    <p>Carti, our AI assistant, finds and compares products for you.</p>
-    <a class="btn btn-primary" data-open-chat asp-controller="Assistant" asp-action="Index">Ask Carti</a>
+    <h2>@T("Not sure what to choose?")</h2>
+    <p>@T("Carti, our AI assistant, finds and compares products for you.")</p>
+    <a class="btn btn-primary" data-open-chat asp-controller="Assistant" asp-action="Index">@T("Ask Carti")</a>
 </section>

@@ -1,3 +1,5 @@
+using static Cartificial.Web.Services.Texts;
+
 namespace Cartificial.Web.ViewModels;
 
 // One product in the cart, with its price right now.
@@ -16,13 +18,13 @@ public class CartLineViewModel : ProductCardViewModel
         {
             if (!IsAvailable)
             {
-                return "This product is no longer available. Remove it to continue.";
+                return T("This product is no longer available. Remove it to continue.");
             }
             if (Stock == 0)
             {
-                return "This product is out of stock. Remove it to continue.";
+                return T("This product is out of stock. Remove it to continue.");
             }
-            return Quantity > Stock ? $"Only {Stock} left in stock. Lower the quantity to continue." : null;
+            return Quantity > Stock ? T("Only {0} left in stock. Lower the quantity to continue.", Stock) : null;
         }
     }
 }

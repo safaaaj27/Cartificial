@@ -4,6 +4,7 @@ using Cartificial.Web.Models;
 using Cartificial.Web.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.Services;
 
@@ -96,7 +97,7 @@ public class AccountService
     // Checks the code. Returns an error message, or null if the email is now confirmed.
     public async Task<string?> VerifyEmailAsync(string email, string code)
     {
-        const string wrongCode = "This code is not correct. Check the email and try again.";
+        var wrongCode = T("This code is not correct. Check the email and try again.");
 
         var user = await _userManager.FindByEmailAsync(email.Trim());
         if (user == null || user.EmailConfirmed || user.EmailCodeHash == null)
@@ -105,7 +106,7 @@ public class AccountService
         }
         if (user.EmailCodeSentAtUtc + CodeLifetime < DateTime.UtcNow)
         {
-            return "This code has expired. Request a new one.";
+            return T("This code has expired. Request a new one.");
         }
 
         // Count the attempt before checking the code. One conditional UPDATE,
@@ -115,7 +116,7 @@ public class AccountService
             .ExecuteUpdateAsync(set => set.SetProperty(u => u.EmailCodeAttempts, u => u.EmailCodeAttempts + 1));
         if (counted == 0)
         {
-            return "Too many wrong attempts. Request a new code.";
+            return T("Too many wrong attempts. Request a new code.");
         }
 
         var check = _userManager.PasswordHasher.VerifyHashedPassword(user, user.EmailCodeHash, code);
@@ -131,7 +132,7 @@ public class AccountService
         var result = await _userManager.UpdateAsync(user);
         if (!result.Succeeded)
         {
-            return "The email could not be confirmed. Please try again.";
+            return T("The email could not be confirmed. Please try again.");
         }
 
         await _signInManager.SignInAsync(user, isPersistent: false);
@@ -181,9 +182,10 @@ public class AccountService
 
     private Task<bool> SendCodeAsync(ApplicationUser user, string code)
     {
-        return _email.SendAsync(user.Email!, "Your Cartificial code",
-            $"Hello {user.FullName},\n\nYour confirmation code is: {code}\n\n"
-            + "It is valid for 10 minutes. If you did not register at Cartificial, ignore this email.");
+        return _email.SendAsync(user.Email!, T("Your Cartificial code"),
+            T("Hello {0},", user.FullName) + "\n\n"
+            + T("Your confirmation code is: {0}", code) + "\n\n"
+            + T("It is valid for 10 minutes. If you did not register at Cartificial, ignore this email."));
     }
 
     // Used right after login, to choose the first page.

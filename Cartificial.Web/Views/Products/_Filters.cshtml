@@ -2,19 +2,19 @@
 
 @* GET, because searching changes nothing. The filters stay in the address, so it can be shared or refreshed. *@
 <details class="filters mb-4" open="@Context.Request.Query.Keys.Any(k => k != "CategoryId")">
-<summary>Search and filter</summary>
+<summary>@T("Search and filter")</summary>
 <form asp-controller="Products" asp-action="Index" method="get" class="py-3">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
     <div class="row g-3">
         <div class="col-12 col-lg-6">
             <label asp-for="Search" class="form-label"></label>
-            <input asp-for="Search" type="search" class="form-control" placeholder="Name, category or keyword" />
+            <input asp-for="Search" type="search" class="form-control" placeholder="@T("Name, category or keyword")" />
             <span asp-validation-for="Search" class="text-danger"></span>
         </div>
         <div class="col-6 col-lg-3">
             <label asp-for="CategoryId" class="form-label"></label>
-            <select asp-for="CategoryId" asp-items='(SelectList)ViewData["Categories"]!' class="form-select">
-                <option value="">All categories</option>
+            <select asp-for="CategoryId" asp-items='(IEnumerable<SelectListItem>)ViewData["Categories"]!' class="form-select">
+                <option value="">@T("All categories")</option>
             </select>
             <span asp-validation-for="CategoryId" class="text-danger"></span>
         </div>
@@ -25,12 +25,12 @@
         </div>
         <div class="col-6 col-lg-3">
             <label asp-for="MinPrice" class="form-label"></label>
-            <input asp-for="MinPrice" type="text" inputmode="decimal" class="form-control" placeholder="$" />
+            <input asp-for="MinPrice" type="text" inputmode="decimal" class="form-control" placeholder="@Currency.Symbol" />
             <span asp-validation-for="MinPrice" class="text-danger"></span>
         </div>
         <div class="col-6 col-lg-3">
             <label asp-for="MaxPrice" class="form-label"></label>
-            <input asp-for="MaxPrice" type="text" inputmode="decimal" class="form-control" placeholder="$" />
+            <input asp-for="MaxPrice" type="text" inputmode="decimal" class="form-control" placeholder="@Currency.Symbol" />
             <span asp-validation-for="MaxPrice" class="text-danger"></span>
         </div>
         <div class="col-6 col-lg-3">
@@ -47,8 +47,8 @@
         </div>
     </div>
     <div class="mt-3">
-        <button type="submit" class="btn btn-primary">Show products</button>
-        <a asp-controller="Products" asp-action="Index" class="btn btn-link">Clear filters</a>
+        <button type="submit" class="btn btn-primary">@T("Show products")</button>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-link">@T("Clear filters")</a>
     </div>
 </form>
 </details>

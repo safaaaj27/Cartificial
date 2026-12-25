@@ -1,16 +1,16 @@
 @model CatalogViewModel
 @{
-    ViewData["Title"] = "Products";
-    ViewData["Categories"] = new SelectList(Model.Categories, "Id", "Name");
+    ViewData["Title"] = T("Products");
+    ViewData["Categories"] = Model.Categories.Select(c => new SelectListItem(T(c.Name), c.Id.ToString()));
 }
 
-<h1 class="h3 mb-3">Products</h1>
+<h1 class="h3 mb-3">@T("Products")</h1>
 
 <div class="category-links mb-3">
-    <a asp-action="Index" class="@(Model.Filter.CategoryId == null ? "current" : "")">All</a>
+    <a asp-action="Index" class="@(Model.Filter.CategoryId == null ? "current" : "")">@T("All")</a>
     @foreach (var category in Model.Categories)
     {
-        <a asp-action="Index" asp-route-CategoryId="@category.Id" class="@(Model.Filter.CategoryId == category.Id ? "current" : "")">@category.Name</a>
+        <a asp-action="Index" asp-route-CategoryId="@category.Id" class="@(Model.Filter.CategoryId == category.Id ? "current" : "")">@T(category.Name)</a>
     }
 </div>
 
@@ -18,15 +18,15 @@
 
 @if (Model.Products == null)
 {
-    <p class="text-muted">Correct the filters above to see products.</p>
+    <p class="text-muted">@T("Correct the filters above to see products.")</p>
 }
 else if (Model.Products.Count == 0)
 {
-    <div class="alert alert-info">No products match your search. Try fewer words or filters.</div>
+    <div class="alert alert-info">@T("No products match your search. Try fewer words or filters.")</div>
 }
 else
 {
-    <p class="text-muted" id="result-count">@Model.Products.Count @(Model.Products.Count == 1 ? "product" : "products") found</p>
+    <p class="text-muted" id="result-count">@(Model.Products.Count == 1 ? T("1 product found") : T("{0} products found", Model.Products.Count))</p>
     <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 gx-2 gy-5">
         @foreach (var product in Model.Products)
         {

@@ -4,22 +4,22 @@
 <div class="table-responsive">
     <table class="table stack-table">
         <thead>
-            <tr><th>Product</th><th>Quantity</th><th>Original price</th><th>Paid price</th><th>Total</th></tr>
+            <tr><th>@T("Product")</th><th>@T("Quantity")</th><th>@T("Original price")</th><th>@T("Paid price")</th><th>@T("Total")</th></tr>
         </thead>
         <tbody>
             @foreach (var item in Model.Items)
             {
                 <tr>
-                    <td>@item.ProductName</td>
-                    <td data-label="Quantity">@item.Quantity</td>
-                    <td data-label="Original price">@item.OriginalUnitPrice.ToString("C")</td>
-                    <td data-label="Paid price">@item.PaidUnitPrice.ToString("C")</td>
-                    <td data-label="Total">@((item.PaidUnitPrice * item.Quantity).ToString("C"))</td>
+                    <td><bdi>@item.ProductName</bdi></td>
+                    <td data-label="@T("Quantity")">@item.Quantity</td>
+                    <td data-label="@T("Original price")">@Currency.Show(item.OriginalUnitPrice)</td>
+                    <td data-label="@T("Paid price")">@Currency.Show(item.PaidUnitPrice)</td>
+                    <td data-label="@T("Total")">@Currency.Show(item.PaidUnitPrice * item.Quantity)</td>
                 </tr>
             }
         </tbody>
         <tfoot>
-            <tr><th colspan="4">Total</th><th>@Model.Total.ToString("C")</th></tr>
+            <tr><th colspan="4">@T("Total")</th><th>@Currency.Show(Model.Total)</th></tr>
         </tfoot>
     </table>
 </div>

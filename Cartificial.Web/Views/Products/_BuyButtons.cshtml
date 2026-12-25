@@ -3,26 +3,26 @@
 @* An administrator manages the shop and does not buy. *@
 @if (User.IsInRole(Roles.Administrator))
 {
-    <p class="small mb-2">@(Model.IsInStock ? "In stock" : "Out of Stock")</p>
+    <p class="small mb-2">@(Model.IsInStock ? T("In stock") : T("Out of Stock"))</p>
     <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-primary btn-sm" asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@Model.Id">Edit product</a>
-        <a class="btn btn-outline-primary btn-sm" asp-area="Admin" asp-controller="Products" asp-action="Stock" asp-route-id="@Model.Id">Change stock</a>
+        <a class="btn btn-primary btn-sm" asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@Model.Id">@T("Edit product")</a>
+        <a class="btn btn-outline-primary btn-sm" asp-area="Admin" asp-controller="Products" asp-action="Stock" asp-route-id="@Model.Id">@T("Change stock")</a>
     </div>
 }
 else if (Model.IsInStock)
 {
-    <p class="text-success small mb-2">In stock</p>
+    <p class="text-success small mb-2">@T("In stock")</p>
     <div class="d-flex flex-wrap gap-2">
         @* Add to Cart changes data, so it is POST. *@
         <form asp-controller="Cart" asp-action="Add" method="post">
             <input type="hidden" name="productId" value="@Model.Id" />
-            <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
+            <button type="submit" class="btn btn-primary btn-sm">@T("Add to Cart")</button>
         </form>
         @* Buy Now only opens the checkout page, so it is a link. *@
-        <a class="btn btn-outline-primary btn-sm" asp-controller="Checkout" asp-action="Index" asp-route-productId="@Model.Id">Buy Now</a>
+        <a class="btn btn-outline-primary btn-sm" asp-controller="Checkout" asp-action="Index" asp-route-productId="@Model.Id">@T("Buy Now")</a>
     </div>
 }
 else
 {
-    <span class="badge text-bg-secondary">Out of Stock</span>
+    <span class="badge text-bg-secondary">@T("Out of Stock")</span>
 }

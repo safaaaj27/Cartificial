@@ -1,15 +1,19 @@
 @* The chat with Carti. Used at the side of every page and on the page /Assistant, never twice on one page. *@
 <p class="text-muted small">
-    Your question is sent to an external AI service, so do not write personal details.
+    @T("Your question is sent to an external AI service, so do not write personal details.")
 </p>
 
 <div id="chat-messages" aria-live="polite">
-    <div class="chat-message">Hey, I'm Carti, your shopping buddy! 👋 Tell me what you need, like "a laptop under $800 with 16 GB RAM", and I'll go look for it.</div>
+    <div class="chat-message">@T("Hey, I'm Carti, your shopping buddy! 👋 Tell me what you need, like \"a laptop under $800 with 16 GB RAM\", and I'll go look for it.")</div>
 </div>
 
-@* assistant.js sends this form as JSON. *@
-<form id="chat-form" method="post" class="d-flex gap-2">
+@* assistant.js sends this form as JSON. It reads its own texts from the data- attributes. *@
+<form id="chat-form" method="post" class="d-flex gap-2"
+      data-waiting="@T("Carti is looking around the shop...")"
+      data-offline="@T("The shop could not be reached. Check your connection and try again.")"
+      data-price="@T("Price")" data-stock="@T("Stock")" data-in-stock="@T("In stock")"
+      data-out-of-stock="@T("Out of Stock")" data-not-available="@T("Not available")">
     @Html.AntiForgeryToken()
-    <input id="chat-question" class="form-control" maxlength="500" autocomplete="off" placeholder="Write a question" aria-label="Your question" />
-    <button type="submit" class="btn btn-primary">Send</button>
+    <input id="chat-question" class="form-control" maxlength="500" autocomplete="off" placeholder="@T("Write a question")" aria-label="@T("Your question")" />
+    <button type="submit" class="btn btn-primary">@T("Send")</button>
 </form>

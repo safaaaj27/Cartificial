@@ -426,3 +426,37 @@ Nothing. The email is sent after the order is saved. The page then says honestly
 
 **3. Does a cancelled order count as a sale?**
 No. It stays in the order history, but it does not count in total sales, in what the customer spent, or in popularity. It is also final: the administrator cannot reopen it, because its products are already back in stock.
+
+## Bonus: languages (English, Hebrew, Arabic) and currency ($ / ₪)
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Resources/Texts.he.resx`, `Texts.ar.resx` | The translations. The key is the English text |
+| `Services/Texts.cs` | `T("Cart")` returns the text in the visitor's language, or the English text if there is no translation |
+| `Services/CurrencyService.cs` | `Show(price)` displays dollars or shekels |
+| `Controllers/PreferencesController.cs` | Saves the two choices in cookies |
+| `Views/Shared/_Preferences.cshtml` | The two icons in the header |
+| `Program.cs` | `UseRequestLocalization` sets the language of every request |
+| `appsettings.json` | `Currency:ShekelsPerDollar`, the exchange rate |
+
+### How a request flows: changing to Hebrew
+
+1. The visitor clicks the globe and chooses עברית. The browser sends `POST /Preferences/Language` with the antiforgery token.
+2. The controller accepts only `en`, `he` or `ar`, saves the choice in a cookie, and redirects to the same page.
+3. On the next request `UseRequestLocalization` reads the cookie and sets the language (`CurrentUICulture`).
+4. The view calls `T("Cart")`, which looks in `Texts.he.resx`. The layout writes `<html lang="he" dir="rtl">` and loads the right-to-left Bootstrap file, so the page is mirrored.
+
+### Questions a lecturer might ask
+
+**1. In which currency is the customer charged?**
+Always in US dollars. The database, the checkout and the orders contain only dollars. Shekels are calculated for the screen with one fixed rate, and the cart, checkout and order pages also show the dollar amount. So a changed exchange rate can never change an order.
+
+**2. Why is changing the language a POST and not a link?**
+It saves something (a cookie), and in this project GET never changes anything. The antiforgery token also stops another site from changing it.
+
+**3. What happens with a number such as 1,299.50 in a Hebrew form?**
+.NET has two settings: `CurrentUICulture` for texts and `CurrentCulture` for numbers. We change only the first one, so numbers in forms are read the same way in every language.
+
+**What is not translated:** product names, descriptions and specifications, and the admin area.

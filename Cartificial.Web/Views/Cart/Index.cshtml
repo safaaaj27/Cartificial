@@ -1,21 +1,21 @@
 @model CartViewModel
 @{
-    ViewData["Title"] = "Cart";
+    ViewData["Title"] = T("Cart");
 }
 
-<h1 class="h3 mb-3">Your cart</h1>
+<h1 class="h3 mb-3">@T("Your cart")</h1>
 
 @if (Model.Lines.Count == 0)
 {
-    <p>Your cart is empty.</p>
-    <a class="btn btn-primary" asp-controller="Products" asp-action="Index">See products</a>
+    <p>@T("Your cart is empty.")</p>
+    <a class="btn btn-primary" asp-controller="Products" asp-action="Index">@T("See products")</a>
 }
 else
 {
     <div class="table-responsive">
         <table class="table align-middle stack-table">
             <thead>
-                <tr><th>Product</th><th>Unit price</th><th>Quantity</th><th>Discount</th><th>Total</th><th></th></tr>
+                <tr><th>@T("Product")</th><th>@T("Unit price")</th><th>@T("Quantity")</th><th>@T("Discount")</th><th>@T("Total")</th><th></th></tr>
             </thead>
             <tbody>
                 @foreach (var line in Model.Lines)
@@ -27,11 +27,11 @@ else
                                 <div>
                                     @if (line.IsAvailable)
                                     {
-                                        <a asp-controller="Products" asp-action="Details" asp-route-id="@line.Id">@line.Name</a>
+                                        <a asp-controller="Products" asp-action="Details" asp-route-id="@line.Id"><bdi>@line.Name</bdi></a>
                                     }
                                     else
                                     {
-                                        <span class="text-muted">@line.Name</span>
+                                        <span class="text-muted"><bdi>@line.Name</bdi></span>
                                     }
                                     @if (line.Problem != null)
                                     {
@@ -42,26 +42,26 @@ else
                         </td>
                         @if (line.IsAvailable)
                         {
-                            <td data-label="Unit price"><partial name="_Price" model="line" /></td>
-                            <td data-label="Quantity">
+                            <td data-label="@T("Unit price")"><partial name="_Price" model="line" /></td>
+                            <td data-label="@T("Quantity")">
                                 <form asp-action="Update" method="post" class="d-flex gap-1">
                                     <input type="hidden" name="productId" value="@line.Id" />
                                     <input type="number" name="quantity" value="@line.Quantity" min="1" max="@line.Stock"
-                                           class="form-control form-control-sm quantity-input" aria-label="Quantity of @line.Name" />
-                                    <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                                           class="form-control form-control-sm quantity-input" aria-label="@T("Quantity of {0}", line.Name)" />
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">@T("Update")</button>
                                 </form>
                             </td>
-                            <td data-label="Discount">@(line.IsOnSale ? "-" + line.LineDiscount.ToString("C") : "-")</td>
-                            <td data-label="Total" class="fw-bold">@line.LineTotal.ToString("C")</td>
+                            <td data-label="@T("Discount")">@(line.IsOnSale ? Currency.Show(-line.LineDiscount) : "-")</td>
+                            <td data-label="@T("Total")" class="fw-bold">@Currency.Show(line.LineTotal)</td>
                         }
                         else
                         {
-                            <td colspan="4" class="text-muted">Not available</td>
+                            <td colspan="4" class="text-muted">@T("Not available")</td>
                         }
                         <td>
                             <form asp-action="Remove" method="post">
                                 <input type="hidden" name="productId" value="@line.Id" />
-                                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                <button type="submit" class="btn btn-sm btn-outline-danger">@T("Remove")</button>
                             </form>
                         </td>
                     </tr>
@@ -73,16 +73,20 @@ else
     <div class="text-end">
         @if (Model.TotalDiscount > 0)
         {
-            <p class="mb-1 text-danger">You save @Model.TotalDiscount.ToString("C")</p>
+            <p class="mb-1 text-danger">@T("You save {0}", Currency.Show(Model.TotalDiscount))</p>
         }
-        <p class="fs-4">Total: <strong id="cart-total">@Model.Total.ToString("C")</strong></p>
+        <p class="fs-4">@T("Total"): <strong id="cart-total">@Currency.Show(Model.Total)</strong></p>
+        @if (Currency.IsShekel)
+        {
+            <p class="text-muted small">@T("Shekel prices are only for display. The order is charged in US dollars: {0}.", CurrencyService.ShowDollars(Model.Total))</p>
+        }
         @if (Model.HasProblems)
         {
-            <p class="text-danger">Fix the products marked above before checkout.</p>
+            <p class="text-danger">@T("Fix the products marked above before checkout.")</p>
         }
         else
         {
-            <a class="btn btn-primary" asp-controller="Checkout" asp-action="Index">Go to checkout</a>
+            <a class="btn btn-primary" asp-controller="Checkout" asp-action="Index">@T("Go to checkout")</a>
         }
     </div>
 }

@@ -1,31 +1,31 @@
 @model List<OrderRowViewModel>
 @{
-    ViewData["Title"] = "My orders";
+    ViewData["Title"] = T("My orders");
 }
 
-<h1 class="h3 mb-3">My orders</h1>
+<h1 class="h3 mb-3">@T("My orders")</h1>
 
 @if (Model.Count == 0)
 {
-    <p>You have no orders yet.</p>
-    <a class="btn btn-primary" asp-controller="Products" asp-action="Index">See products</a>
+    <p>@T("You have no orders yet.")</p>
+    <a class="btn btn-primary" asp-controller="Products" asp-action="Index">@T("See products")</a>
 }
 else
 {
     <div class="table-responsive">
         <table class="table align-middle stack-table">
             <thead>
-                <tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr>
+                <tr><th>@T("Order")</th><th>@T("Date")</th><th>@T("Items")</th><th>@T("Total")</th><th>@T("Status")</th></tr>
             </thead>
             <tbody>
                 @foreach (var order in Model)
                 {
                     <tr>
-                        <td><a asp-action="Details" asp-route-id="@order.Id">#@order.Id</a></td>
-                        <td data-label="Date">@order.CreatedAtUtc.ToLocalTime().ToString("MMM d, yyyy, HH:mm")</td>
-                        <td data-label="Items">@order.ItemCount</td>
-                        <td data-label="Total">@order.Total.ToString("C")</td>
-                        <td data-label="Status">@order.Status</td>
+                        <td><a asp-action="Details" asp-route-id="@order.Id"><bdi>#@order.Id</bdi></a></td>
+                        <td data-label="@T("Date")">@ShowDate(order.CreatedAtUtc)</td>
+                        <td data-label="@T("Items")">@order.ItemCount</td>
+                        <td data-label="@T("Total")">@Currency.Show(order.Total)</td>
+                        <td data-label="@T("Status")">@T(order.Status.ToString())</td>
                     </tr>
                 }
             </tbody>

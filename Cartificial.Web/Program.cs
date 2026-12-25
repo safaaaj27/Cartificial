@@ -1,11 +1,14 @@
 using System.Globalization;
+using Cartificial.Web.Controllers;
 using Cartificial.Web.Data;
 using Cartificial.Web.Models;
 using Cartificial.Web.Services;
 using Microsoft.AspNetCore.CookiePolicy;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using static Cartificial.Web.Services.Texts;
 
 // Always show prices as $1,299.00, whatever language this computer uses.
 CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-US");
@@ -21,7 +24,26 @@ builder.Services.AddControllersWithViews(options =>
 
     // A readable message when, for example, a price is not a number.
     options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor(
-        (value, field) => $"\"{value}\" is not valid for {field}.");
+        (value, field) => T("\"{0}\" is not valid for {1}.", value, field));
+})
+// The labels and error messages in the ViewModels use the same translation files as Texts.T.
+.AddDataAnnotationsLocalization(options => options.DataAnnotationLocalizerProvider =
+    (_, factory) => factory.Create("Texts", typeof(Program).Assembly.GetName().Name!));
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+
+// The language of each request. Numbers always use the English format, so a price in a form is read correctly.
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture("en-US", "en");
+    options.SupportedCultures = new[] { new CultureInfo("en-US") };
+    options.SupportedUICultures = PreferencesController.Languages.Select(l => new CultureInfo(l)).ToArray();
+    options.RequestCultureProviders = new IRequestCultureProvider[]
+    {
+        // The admin area is only in English.
+        new CustomRequestCultureProvider(context => Task.FromResult(
+            context.Request.Path.StartsWithSegments("/Admin") ? new ProviderCultureResult("en-US", "en") : null)),
+        new CookieRequestCultureProvider() // the visitor's choice
+    };
 });
 
 // The connection string contains a password, so it lives in user-secrets.
@@ -57,6 +79,7 @@ builder.Services.AddAuthorization(options => options.AddPolicy(Roles.ShopperPoli
 
 builder.Services.AddHttpContextAccessor(); // lets CartService read the guest cookie
 builder.Services.AddScoped<PricingService>();
+builder.Services.AddScoped<CurrencyService>();
 builder.Services.AddScoped<CatalogService>();
 builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<PaymentService>();
@@ -89,6 +112,8 @@ if (app.Environment.IsDevelopment())
 }
 
 // ----- Request pipeline (the order matters) -----
+app.UseRequestLocalization(); // first, so the error pages are translated too
+
 // Friendly error pages, also in development. Details are written only to the server log.
 app.UseExceptionHandler("/Error/500");                // our code crashed
 app.UseStatusCodePagesWithReExecute("/Error/{0}");    // empty 400, 403, 404... responses

@@ -3,6 +3,7 @@ using Cartificial.Web.Models;
 using Cartificial.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.Controllers;
 
@@ -49,12 +50,12 @@ public class OrdersController : Controller
         if (await _orders.CancelAsync(id, CurrentUserId))
         {
             var emailSent = await _emails.SendCancellationAsync(id);
-            TempData["Message"] = "Your order is cancelled."
-                + (emailSent ? " We sent you an email about it." : " We could not send you an email about it.");
+            TempData["Message"] = T("Your order is cancelled.") + " "
+                + (emailSent ? T("We sent you an email about it.") : T("We could not send you an email about it."));
         }
         else
         {
-            TempData["Error"] = "This order cannot be cancelled. It was already sent or cancelled.";
+            TempData["Error"] = T("This order cannot be cancelled. It was already sent or cancelled.");
         }
         return RedirectToAction(nameof(Details), new { id });
     }

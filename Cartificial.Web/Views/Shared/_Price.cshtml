@@ -3,12 +3,12 @@
 <p class="mb-2">
     @if (Model.IsOnSale)
     {
-        <del class="text-muted">@Model.OriginalPrice.ToString("C")</del>
-        <strong class="text-danger">@Model.CurrentPrice.ToString("C")</strong>
-        <span class="badge text-bg-danger">Sale</span>
+        <del class="text-muted">@Currency.Show(Model.OriginalPrice)</del>
+        <strong class="text-danger">@Currency.Show(Model.CurrentPrice)</strong>
+        <span class="badge text-bg-danger">@T("Sale")</span>
     }
     else
     {
-        <strong>@Model.CurrentPrice.ToString("C")</strong>
+        <strong>@Currency.Show(Model.CurrentPrice)</strong>
     }
 </p>

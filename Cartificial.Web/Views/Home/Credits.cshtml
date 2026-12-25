@@ -1,18 +1,18 @@
 @model List<PhotoCreditViewModel>
 @{
-    ViewData["Title"] = "Photo credits";
+    ViewData["Title"] = T("Photo credits");
 }
 
-<h1 class="h3">Photo credits</h1>
+<h1 class="h3">@T("Photo credits")</h1>
 <p>
-    The product photos come from Wikimedia Commons. We removed the backgrounds, erased small leftovers and added a soft shadow.
-    Edited photos keep the license of the original.
+    @T("The product photos come from Wikimedia Commons. We removed the backgrounds, erased small leftovers and added a soft shadow.")
+    @T("Edited photos keep the license of the original.")
 </p>
 
 <div class="table-responsive">
     <table class="table stack-table">
         <thead>
-            <tr><th>Product</th><th>Original photo</th><th>Author</th><th>License</th></tr>
+            <tr><th>@T("Product")</th><th>@T("Original photo")</th><th>@T("Author")</th><th>@T("License")</th></tr>
         </thead>
         <tbody>
             @foreach (var credit in Model)
@@ -20,16 +20,16 @@
                 <tr>
                     <td>
                         <div>
-                            @credit.Product
+                            <bdi>@credit.Product</bdi>
                             @if (credit.Shows != "")
                             {
-                                <div class="text-muted small">The photo shows @credit.Shows.</div>
+                                <div class="text-muted small">@T("The photo shows {0}.", credit.Shows)</div>
                             }
                         </div>
                     </td>
-                    <td data-label="Photo"><a href="@credit.Source" rel="noopener">@credit.Title</a></td>
-                    <td data-label="Author">@credit.Author</td>
-                    <td data-label="License">
+                    <td data-label="@T("Photo")"><a href="@credit.Source" rel="noopener" dir="auto">@credit.Title</a></td>
+                    <td data-label="@T("Author")"><bdi>@credit.Author</bdi></td>
+                    <td data-label="@T("License")">
                         @if (credit.LicenseUrl != "")
                         {
                             <a href="@credit.LicenseUrl" rel="noopener">@credit.License</a>

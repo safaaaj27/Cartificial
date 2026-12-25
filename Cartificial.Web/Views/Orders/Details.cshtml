@@ -1,21 +1,25 @@
 @model Order
 @{
-    ViewData["Title"] = $"Order #{Model.Id}";
+    ViewData["Title"] = T("Order {0}", $"#{Model.Id}");
 }
 
-<h1 class="h3">Order #@Model.Id</h1>
+<h1 class="h3">@T("Order {0}", $"#{Model.Id}")</h1>
 <p>
-    @Model.CreatedAtUtc.ToLocalTime().ToString("MMMM d, yyyy, HH:mm")<br />
-    Status: <strong id="order-status">@Model.Status</strong>
+    @ShowDate(Model.CreatedAtUtc)<br />
+    @T("Status"): <strong id="order-status">@T(Model.Status.ToString())</strong>
 </p>
 
 <partial name="_OrderItems" model="Model" />
+@if (Currency.IsShekel)
+{
+    <p class="text-muted small">@T("Shekel prices are only for display. The order is charged in US dollars: {0}.", CurrencyService.ShowDollars(Model.Total))</p>
+}
 
 @if (Model.CanBeCancelled)
 {
-    <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="mb-3" data-confirm="Cancel this order? You cannot undo this.">
-        <button type="submit" class="btn btn-outline-primary">Cancel order</button>
+    <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="mb-3" data-confirm="@T("Cancel this order? You cannot undo this.")">
+        <button type="submit" class="btn btn-outline-primary">@T("Cancel order")</button>
     </form>
 }
 
-<p><a asp-action="Index">All my orders</a></p>
+<p><a asp-action="Index">@T("All my orders")</a></p>

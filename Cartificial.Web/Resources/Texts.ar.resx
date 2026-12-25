@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- name = the English text in the code, value = the translation -->
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name='"{0}" is not valid for {1}.' xml:space="preserve"><value>القيمة "{0}" غير صالحة في الحقل {1}.</value></data>
+  <data name="1 product found" xml:space="preserve"><value>تم العثور على منتج واحد</value></data>
+  <data name="4-digit code" xml:space="preserve"><value>رمز من 4 أرقام</value></data>
+  <data name="A code was just sent to this email. Log in to enter it, or wait a minute and register again." xml:space="preserve"><value>تم إرسال رمز إلى هذا البريد قبل قليل. يمكنك تسجيل الدخول وإدخاله، أو الانتظار دقيقة والتسجيل مرة أخرى.</value></data>
+  <data name="Access denied" xml:space="preserve"><value>الوصول مرفوض</value></data>
+  <data name="Accessories" xml:space="preserve"><value>إكسسوارات</value></data>
+  <data name="Add to Cart" xml:space="preserve"><value>أضف إلى السلة</value></data>
+  <data name="Admin" xml:space="preserve"><value>الإدارة</value></data>
+  <data name="All" xml:space="preserve"><value>الكل</value></data>
+  <data name="All categories" xml:space="preserve"><value>كل الفئات</value></data>
+  <data name="All my orders" xml:space="preserve"><value>كل طلباتي</value></data>
+  <data name="All products" xml:space="preserve"><value>كل المنتجات</value></data>
+  <data name="Already have an account?" xml:space="preserve"><value>لديك حساب بالفعل؟</value></data>
+  <data name="An account with this email already exists. Log in instead." xml:space="preserve"><value>يوجد حساب بهذا البريد الإلكتروني. يمكن تسجيل الدخول إليه.</value></data>
+  <data name="Ask Carti" xml:space="preserve"><value>اسأل Carti</value></data>
+  <data name="Ask Carti, the AI assistant" xml:space="preserve"><value>اسأل Carti، المساعد الذكي</value></data>
+  <data name="At least 8 characters, with an uppercase letter, a lowercase letter, a digit and a symbol." xml:space="preserve"><value>8 أحرف على الأقل، مع حرف إنجليزي كبير وحرف صغير ورقم ورمز.</value></data>
+  <data name="Author" xml:space="preserve"><value>صاحب الصورة</value></data>
+  <data name="Availability" xml:space="preserve"><value>التوفر</value></data>
+  <data name="Back to the admin area" xml:space="preserve"><value>العودة إلى منطقة الإدارة</value></data>
+  <data name="Back to the home page" xml:space="preserve"><value>العودة إلى الصفحة الرئيسية</value></data>
+  <data name="Buy Now" xml:space="preserve"><value>اشترِ الآن</value></data>
+  <data name="Cameras" xml:space="preserve"><value>كاميرات</value></data>
+  <data name="Cancel order" xml:space="preserve"><value>إلغاء الطلب</value></data>
+  <data name="Cancel this order? You cannot undo this." xml:space="preserve"><value>هل تريد إلغاء هذا الطلب؟ لا يمكن التراجع عن ذلك.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>ملغى</value></data>
+  <data name="Card number" xml:space="preserve"><value>رقم البطاقة</value></data>
+  <data name="Cart" xml:space="preserve"><value>السلة</value></data>
+  <data name="Carti is looking around the shop..." xml:space="preserve"><value>Carti يبحث في المتجر...</value></data>
+  <data name="Carti, our AI assistant, finds and compares products for you." xml:space="preserve"><value>Carti، مساعدنا الذكي، يجد المنتجات ويقارن بينها من أجلكم.</value></data>
+  <data name="Cartificial - university project, no real purchases" xml:space="preserve"><value>Cartificial - مشروع جامعي، بدون عمليات شراء حقيقية</value></data>
+  <data name="Cartificial is a university project. The payment was simulated and no real money was used." xml:space="preserve"><value>Cartificial هو مشروع جامعي. كان الدفع محاكاة ولم تُستخدم أي أموال حقيقية.</value></data>
+  <data name="Cartificial order {0} is cancelled" xml:space="preserve"><value>تم إلغاء طلبك {0} في Cartificial</value></data>
+  <data name="Cartificial order {0} is confirmed" xml:space="preserve"><value>تم تأكيد طلبك {0} في Cartificial</value></data>
+  <data name="Categories" xml:space="preserve"><value>الفئات</value></data>
+  <data name="Category" xml:space="preserve"><value>الفئة</value></data>
+  <data name="Change stock" xml:space="preserve"><value>تعديل المخزون</value></data>
+  <data name="Change the cart" xml:space="preserve"><value>تعديل السلة</value></data>
+  <data name="Chat with Carti" xml:space="preserve"><value>محادثة مع Carti</value></data>
+  <data name="Checkout" xml:space="preserve"><value>إتمام الشراء</value></data>
+  <data name="Choose a password." xml:space="preserve"><value>يرجى اختيار كلمة مرور.</value></data>
+  <data name="Choose a quantity between 1 and {0}." xml:space="preserve"><value>يرجى اختيار كمية بين 1 و {0}.</value></data>
+  <data name="Clear filters" xml:space="preserve"><value>مسح عوامل التصفية</value></data>
+  <data name="Close the chat" xml:space="preserve"><value>إغلاق المحادثة</value></data>
+  <data name="Confirm" xml:space="preserve"><value>تأكيد</value></data>
+  <data name="Confirm password" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="Confirm Payment" xml:space="preserve"><value>تأكيد الدفع</value></data>
+  <data name="Confirm your email" xml:space="preserve"><value>تأكيد البريد الإلكتروني</value></data>
+  <data name="Confirm your email first. If your code has expired, request a new one." xml:space="preserve"><value>يجب تأكيد البريد الإلكتروني أولًا. إذا انتهت صلاحية الرمز، يمكن طلب رمز جديد.</value></data>
+  <data name="Correct the filters above to see products." xml:space="preserve"><value>يرجى تصحيح عوامل التصفية أعلاه لعرض المنتجات.</value></data>
+  <data name="Create account" xml:space="preserve"><value>إنشاء الحساب</value></data>
+  <data name="Create an account" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Currency" xml:space="preserve"><value>العملة</value></data>
+  <data name="Date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Delivered" xml:space="preserve"><value>تم التسليم</value></data>
+  <data name="Discount" xml:space="preserve"><value>الخصم</value></data>
+  <data name="Discover" xml:space="preserve"><value>اكتشف المزيد</value></data>
+  <data name="Edit product" xml:space="preserve"><value>تعديل المنتج</value></data>
+  <data name="Edited photos keep the license of the original." xml:space="preserve"><value>تحتفظ الصور المعدلة برخصة الصورة الأصلية.</value></data>
+  <data name="Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Enter a valid email address, for example name@example.com." xml:space="preserve"><value>يرجى إدخال بريد إلكتروني صالح، مثل name@example.com.</value></data>
+  <data name="Enter the 4-digit code we sent to {0}." xml:space="preserve"><value>يرجى إدخال الرمز المكون من 4 أرقام الذي أرسلناه إلى {0}.</value></data>
+  <data name="Enter the card number." xml:space="preserve"><value>يرجى إدخال رقم البطاقة.</value></data>
+  <data name="Enter the code from the email." xml:space="preserve"><value>يرجى إدخال الرمز المرسل بالبريد الإلكتروني.</value></data>
+  <data name="Enter the expiry date." xml:space="preserve"><value>يرجى إدخال تاريخ الانتهاء.</value></data>
+  <data name="Enter the password again." xml:space="preserve"><value>يرجى إدخال كلمة المرور مرة أخرى.</value></data>
+  <data name="Enter the security code." xml:space="preserve"><value>يرجى إدخال رمز الأمان.</value></data>
+  <data name="Enter your email address." xml:space="preserve"><value>يرجى إدخال البريد الإلكتروني.</value></data>
+  <data name="Enter your full name." xml:space="preserve"><value>يرجى إدخال الاسم الكامل.</value></data>
+  <data name="Enter your password." xml:space="preserve"><value>يرجى إدخال كلمة المرور.</value></data>
+  <data name="Expiry date" xml:space="preserve"><value>تاريخ الانتهاء</value></data>
+  <data name="Featured products" xml:space="preserve"><value>منتجات مميزة</value></data>
+  <data name="Fix the products marked above before checkout." xml:space="preserve"><value>يرجى تصحيح المنتجات المشار إليها أعلاه قبل الدفع.</value></data>
+  <data name="Full name" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Gaming" xml:space="preserve"><value>ألعاب الفيديو</value></data>
+  <data name="Go back and choose an image of at most 2 MB." xml:space="preserve"><value>يرجى الرجوع واختيار صورة لا يزيد حجمها عن 2 MB.</value></data>
+  <data name="Go back to the home page and try again." xml:space="preserve"><value>يرجى العودة إلى الصفحة الرئيسية والمحاولة مرة أخرى.</value></data>
+  <data name="Go to checkout" xml:space="preserve"><value>الانتقال إلى الدفع</value></data>
+  <data name="Headphones &amp; Audio" xml:space="preserve"><value>سماعات وصوتيات</value></data>
+  <data name="Hello {0}," xml:space="preserve"><value>مرحبًا {0}،</value></data>
+  <data name="Here's what I found for you:" xml:space="preserve"><value>إليك ما وجدته لك:</value></data>
+  <data name="Hey, I'm Carti, your shopping buddy! 👋 Tell me what you need, like &quot;a laptop under $800 with 16 GB RAM&quot;, and I'll go look for it." xml:space="preserve"><value>مرحبًا، أنا Carti، رفيقك في التسوق! 👋 اكتب لي ما تبحث عنه وسأبحث عنه. حاليًا أفهم الإنجليزية أكثر من غيرها.</value></data>
+  <data name="Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="I compare two products at a time. Tell me both names and I'm on it!" xml:space="preserve"><value>أقارن بين منتجين في كل مرة. اكتبوا لي الاسمين وسأبدأ فورًا!</value></data>
+  <data name="If this email is waiting for confirmation, a new code is on its way. You can request one code per minute." xml:space="preserve"><value>إذا كان هذا البريد بانتظار التأكيد، فسيصله رمز جديد قريبًا. يمكن طلب رمز واحد كل دقيقة.</value></data>
+  <data name="In stock" xml:space="preserve"><value>متوفر</value></data>
+  <data name="Israeli shekel" xml:space="preserve"><value>شيكل إسرائيلي</value></data>
+  <data name="It is valid for 10 minutes. Check the spam folder too." xml:space="preserve"><value>الرمز صالح لمدة 10 دقائق. يرجى التحقق من مجلد الرسائل غير المرغوب فيها أيضًا.</value></data>
+  <data name="It is valid for 10 minutes. If you did not register at Cartificial, ignore this email." xml:space="preserve"><value>الرمز صالح لمدة 10 دقائق. إذا لم تسجل في Cartificial، يمكنك تجاهل هذه الرسالة.</value></data>
+  <data name="Items" xml:space="preserve"><value>القطع</value></data>
+  <data name="Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Laptops" xml:space="preserve"><value>أجهزة لابتوب</value></data>
+  <data name="License" xml:space="preserve"><value>الرخصة</value></data>
+  <data name="Log in" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Log out" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Maximum price" xml:space="preserve"><value>الحد الأقصى للسعر</value></data>
+  <data name="Minimum price" xml:space="preserve"><value>الحد الأدنى للسعر</value></data>
+  <data name="MM/YY" xml:space="preserve"><value>MM/YY</value></data>
+  <data name="More in {0}" xml:space="preserve"><value>المزيد في {0}</value></data>
+  <data name="Most popular" xml:space="preserve"><value>الأكثر رواجًا</value></data>
+  <data name="Most wanted" xml:space="preserve"><value>الأكثر طلبًا</value></data>
+  <data name="My orders" xml:space="preserve"><value>طلباتي</value></data>
+  <data name="Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Name, category or keyword" xml:space="preserve"><value>اسم أو فئة أو كلمة مفتاحية</value></data>
+  <data name="New here?" xml:space="preserve"><value>ليس لديك حساب؟</value></data>
+  <data name="New in" xml:space="preserve"><value>وصل حديثًا</value></data>
+  <data name="Newest" xml:space="preserve"><value>الأحدث</value></data>
+  <data name="No products match your search. Try fewer words or filters." xml:space="preserve"><value>لا توجد منتجات تطابق البحث. جرب كلمات أو عوامل تصفية أقل.</value></data>
+  <data name="Not available" xml:space="preserve"><value>غير متوفر</value></data>
+  <data name="Not sure what to choose?" xml:space="preserve"><value>هل أنتم محتارون في الاختيار؟</value></data>
+  <data name="On sale now" xml:space="preserve"><value>عرض خاص الآن</value></data>
+  <data name="On sale only" xml:space="preserve"><value>العروض فقط</value></data>
+  <data name="Only {0} left in stock. Lower the quantity to continue." xml:space="preserve"><value>بقي في المخزون {0} فقط. يرجى تقليل الكمية للمتابعة.</value></data>
+  <data name="Only {0} of {1} are in stock." xml:space="preserve"><value>لا يوجد في المخزون سوى {0} من {1}.</value></data>
+  <data name="Oops, I got my words mixed up. Please ask me again!" xml:space="preserve"><value>عذرًا، اختلطت عليّ الكلمات. يرجى أن تسألني مرة أخرى!</value></data>
+  <data name="Oops, no suitable products were found this time!" xml:space="preserve"><value>عذرًا، لم يتم العثور على منتجات مناسبة هذه المرة!</value></data>
+  <data name="Order" xml:space="preserve"><value>الطلب</value></data>
+  <data name="Order {0}" xml:space="preserve"><value>طلب {0}</value></data>
+  <data name="Original photo" xml:space="preserve"><value>الصورة الأصلية</value></data>
+  <data name="Original price" xml:space="preserve"><value>السعر الأصلي</value></data>
+  <data name="Out of Stock" xml:space="preserve"><value>نفد من المخزون</value></data>
+  <data name="Page not found" xml:space="preserve"><value>الصفحة غير موجودة</value></data>
+  <data name="Paid price" xml:space="preserve"><value>السعر المدفوع</value></data>
+  <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Passwords must be at least 8 characters." xml:space="preserve"><value>يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.</value></data>
+  <data name="Passwords must have at least one digit ('0'-'9')." xml:space="preserve"><value>يجب أن تحتوي كلمة المرور على رقم واحد على الأقل (0-9).</value></data>
+  <data name="Passwords must have at least one lowercase ('a'-'z')." xml:space="preserve"><value>يجب أن تحتوي كلمة المرور على حرف إنجليزي صغير واحد على الأقل (a-z).</value></data>
+  <data name="Passwords must have at least one non alphanumeric character." xml:space="preserve"><value>يجب أن تحتوي كلمة المرور على رمز واحد على الأقل، مثل ! أو #.</value></data>
+  <data name="Passwords must have at least one uppercase ('A'-'Z')." xml:space="preserve"><value>يجب أن تحتوي كلمة المرور على حرف إنجليزي كبير واحد على الأقل (A-Z).</value></data>
+  <data name="Pause motion" xml:space="preserve"><value>إيقاف الحركة</value></data>
+  <data name="Payment" xml:space="preserve"><value>الدفع</value></data>
+  <data name="Payment successful. Thank you for your order!" xml:space="preserve"><value>تم الدفع بنجاح. شكرًا على طلبك!</value></data>
+  <data name="Pending" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="Phew, so many questions! Give me a minute and ask me again." xml:space="preserve"><value>أسئلة كثيرة! أمهلني دقيقة ثم اسألني مرة أخرى.</value></data>
+  <data name="Photo" xml:space="preserve"><value>الصورة</value></data>
+  <data name="Photo credits" xml:space="preserve"><value>مصادر الصور</value></data>
+  <data name="Price" xml:space="preserve"><value>السعر</value></data>
+  <data name="Price: high to low" xml:space="preserve"><value>السعر: من الأعلى إلى الأقل</value></data>
+  <data name="Price: low to high" xml:space="preserve"><value>السعر: من الأقل إلى الأعلى</value></data>
+  <data name="Processing" xml:space="preserve"><value>قيد المعالجة</value></data>
+  <data name="Product" xml:space="preserve"><value>المنتج</value></data>
+  <data name="Products" xml:space="preserve"><value>المنتجات</value></data>
+  <data name="products in our shop." xml:space="preserve"><value>منتج في متجرنا.</value></data>
+  <data name="Quantity" xml:space="preserve"><value>الكمية</value></data>
+  <data name="Quantity of {0}" xml:space="preserve"><value>كمية {0}</value></data>
+  <data name="Register" xml:space="preserve"><value>التسجيل</value></data>
+  <data name="Register again" xml:space="preserve"><value>التسجيل من جديد</value></data>
+  <data name="Remove" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Sale" xml:space="preserve"><value>تخفيضات</value></data>
+  <data name="Sale ends {0}" xml:space="preserve"><value>ينتهي العرض في {0}</value></data>
+  <data name="Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Search and filter" xml:space="preserve"><value>البحث والتصفية</value></data>
+  <data name="Security code" xml:space="preserve"><value>رمز الأمان</value></data>
+  <data name="See all products" xml:space="preserve"><value>عرض كل المنتجات</value></data>
+  <data name="See products" xml:space="preserve"><value>عرض المنتجات</value></data>
+  <data name="Send" xml:space="preserve"><value>إرسال</value></data>
+  <data name="Send a new code" xml:space="preserve"><value>إرسال رمز جديد</value></data>
+  <data name="Shekel prices are only for display. The order is charged in US dollars: {0}." xml:space="preserve"><value>الأسعار بالشيكل للعرض فقط. يتم الدفع بالدولار الأمريكي: {0}.</value></data>
+  <data name="Shipped" xml:space="preserve"><value>تم الشحن</value></data>
+  <data name="Show products" xml:space="preserve"><value>عرض المنتجات</value></data>
+  <data name="Slide {0}" xml:space="preserve"><value>الشريحة {0}</value></data>
+  <data name="Smartphones" xml:space="preserve"><value>هواتف ذكية</value></data>
+  <data name="Smartwatches" xml:space="preserve"><value>ساعات ذكية</value></data>
+  <data name="Some products cannot be bought right now. See the notes below." xml:space="preserve"><value>لا يمكن شراء بعض المنتجات حاليًا. التفاصيل موضحة أدناه.</value></data>
+  <data name="Some products cannot be bought right now. You were not charged." xml:space="preserve"><value>لا يمكن شراء بعض المنتجات حاليًا. لم يتم خصم أي مبلغ.</value></data>
+  <data name="Something went wrong" xml:space="preserve"><value>حدث خطأ ما</value></data>
+  <data name="Sorry, I can't answer right now. Please try again a bit later. You can keep shopping as usual." xml:space="preserve"><value>عذرًا، لا أستطيع الإجابة الآن. يرجى المحاولة لاحقًا. يمكنك متابعة التسوق كالمعتاد.</value></data>
+  <data name="Sorry, that took me too long. Please ask me again!" xml:space="preserve"><value>عذرًا، استغرقت وقتًا طويلًا. يرجى أن تسألني مرة أخرى!</value></data>
+  <data name="Sort by" xml:space="preserve"><value>ترتيب حسب</value></data>
+  <data name="Specifications" xml:space="preserve"><value>المواصفات</value></data>
+  <data name="Start motion" xml:space="preserve"><value>تشغيل الحركة</value></data>
+  <data name="Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Stock" xml:space="preserve"><value>المخزون</value></data>
+  <data name="Tablets &amp; E-readers" xml:space="preserve"><value>أجهزة لوحية وقارئات إلكترونية</value></data>
+  <data name="Thank you for your order! Here is what you bought:" xml:space="preserve"><value>شكرًا على طلبك! هذه هي المنتجات التي اشتريتها:</value></data>
+  <data name="the card is declined" xml:space="preserve"><value>يتم رفض البطاقة</value></data>
+  <data name="The card number must have 16 digits." xml:space="preserve"><value>يجب أن يتكون رقم البطاقة من 16 رقمًا.</value></data>
+  <data name="The card was declined. You were not charged and nothing was ordered. Try another card." xml:space="preserve"><value>تم رفض البطاقة. لم يتم خصم أي مبلغ ولم يتم تنفيذ أي طلب. يرجى تجربة بطاقة أخرى.</value></data>
+  <data name="The checkout page was not complete. Please start checkout again." xml:space="preserve"><value>صفحة الدفع لم تكن مكتملة. يرجى بدء الدفع من جديد.</value></data>
+  <data name="The code has exactly 4 digits." xml:space="preserve"><value>يتكون الرمز من 4 أرقام بالضبط.</value></data>
+  <data name="The email can contain only English letters, digits and - . _ @ +" xml:space="preserve"><value>يمكن أن يحتوي البريد الإلكتروني على أحرف إنجليزية وأرقام والرموز - . _ @ + فقط</value></data>
+  <data name="The email can have at most 256 characters." xml:space="preserve"><value>يمكن أن يحتوي البريد الإلكتروني على 256 حرفًا كحد أقصى.</value></data>
+  <data name="The email could not be confirmed. Please try again." xml:space="preserve"><value>تعذر تأكيد البريد الإلكتروني. يرجى المحاولة مرة أخرى.</value></data>
+  <data name="The email or password is incorrect." xml:space="preserve"><value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value></data>
+  <data name="The file is too large" xml:space="preserve"><value>الملف كبير جدًا</value></data>
+  <data name="The form could not be sent" xml:space="preserve"><value>تعذر إرسال النموذج</value></data>
+  <data name="The maximum price must be between 0 and 1,000,000." xml:space="preserve"><value>يجب أن يكون الحد الأقصى للسعر بين 0 و 1,000,000.</value></data>
+  <data name="The minimum price cannot be higher than the maximum price." xml:space="preserve"><value>لا يمكن أن يكون الحد الأدنى للسعر أعلى من الحد الأقصى.</value></data>
+  <data name="The minimum price must be between 0 and 1,000,000." xml:space="preserve"><value>يجب أن يكون الحد الأدنى للسعر بين 0 و 1,000,000.</value></data>
+  <data name="The name can have at most 100 characters." xml:space="preserve"><value>يمكن أن يحتوي الاسم على 100 حرف كحد أقصى.</value></data>
+  <data name="The order could not be saved. You were not charged. Please start checkout again." xml:space="preserve"><value>تعذر حفظ الطلب. لم يتم خصم أي مبلغ. يرجى بدء الدفع من جديد.</value></data>
+  <data name="The page may have been open for too long. Go back, refresh it and try again." xml:space="preserve"><value>ربما بقيت الصفحة مفتوحة لفترة طويلة. يرجى الرجوع وتحديث الصفحة والمحاولة مرة أخرى.</value></data>
+  <data name="The password must have 8 to 100 characters." xml:space="preserve"><value>يجب أن تتكون كلمة المرور من 8 إلى 100 حرف.</value></data>
+  <data name="the payment succeeds" xml:space="preserve"><value>ينجح الدفع</value></data>
+  <data name="The photo shows {0}." xml:space="preserve"><value>تظهر في الصورة {0}.</value></data>
+  <data name="The problem is on our side. Please try again in a moment." xml:space="preserve"><value>المشكلة من جهتنا. يرجى المحاولة مرة أخرى بعد قليل.</value></data>
+  <data name="The product photos come from Wikimedia Commons. We removed the backgrounds, erased small leftovers and added a soft shadow." xml:space="preserve"><value>صور المنتجات من Wikimedia Commons. أزلنا الخلفيات ومسحنا بقايا صغيرة وأضفنا ظلًا خفيفًا.</value></data>
+  <data name="The product was added to your cart." xml:space="preserve"><value>تمت إضافة المنتج إلى السلة.</value></data>
+  <data name="The product was removed from your cart." xml:space="preserve"><value>تمت إزالة المنتج من السلة.</value></data>
+  <data name="The quantity must be a whole number, at least 1." xml:space="preserve"><value>يجب أن تكون الكمية عددًا صحيحًا، 1 على الأقل.</value></data>
+  <data name="The quantity must be at least 1." xml:space="preserve"><value>يجب أن تكون الكمية 1 على الأقل.</value></data>
+  <data name="The quantity must be at least 1. Use Remove to take a product out of the cart." xml:space="preserve"><value>يجب أن تكون الكمية 1 على الأقل. لإخراج منتج من السلة اضغط على "إزالة".</value></data>
+  <data name="The quantity was updated." xml:space="preserve"><value>تم تحديث الكمية.</value></data>
+  <data name="The question can have at most 500 characters." xml:space="preserve"><value>يمكن أن يحتوي السؤال على 500 حرف كحد أقصى.</value></data>
+  <data name="The question could not be read. Please try again." xml:space="preserve"><value>تعذرت قراءة السؤال. يرجى المحاولة مرة أخرى.</value></data>
+  <data name="The request could not be completed" xml:space="preserve"><value>تعذر إكمال الطلب</value></data>
+  <data name="The search can have at most 100 characters." xml:space="preserve"><value>يمكن أن يحتوي البحث على 100 حرف كحد أقصى.</value></data>
+  <data name="The security code must have 3 digits." xml:space="preserve"><value>يجب أن يتكون رمز الأمان من 3 أرقام.</value></data>
+  <data name="The shop could not be reached. Check your connection and try again." xml:space="preserve"><value>تعذر الاتصال بالمتجر. يرجى التحقق من الاتصال والمحاولة مرة أخرى.</value></data>
+  <data name="The total has changed from {0} to {1}. You were not charged. Check the new total and confirm again." xml:space="preserve"><value>تغير المجموع من {0} إلى {1}. لم يتم خصم أي مبلغ. يرجى مراجعة المجموع الجديد والتأكيد مرة أخرى.</value></data>
+  <data name="The two passwords do not match." xml:space="preserve"><value>كلمتا المرور غير متطابقتين.</value></data>
+  <data name="This card has expired." xml:space="preserve"><value>انتهت صلاحية هذه البطاقة.</value></data>
+  <data name="This code has expired. Request a new one." xml:space="preserve"><value>انتهت صلاحية الرمز. يرجى طلب رمز جديد.</value></data>
+  <data name="This code is not correct. Check the email and try again." xml:space="preserve"><value>الرمز غير صحيح. يرجى مراجعة البريد الإلكتروني والمحاولة مرة أخرى.</value></data>
+  <data name="This is a demo. Never enter a real card." xml:space="preserve"><value>هذا عرض تجريبي. لا تدخل بطاقة حقيقية أبدًا.</value></data>
+  <data name="This is not a demo card. Use one of the demo cards shown on this page, never a real card." xml:space="preserve"><value>هذه ليست بطاقة تجريبية. يرجى استخدام إحدى البطاقات التجريبية المعروضة في الصفحة، وليس بطاقة حقيقية أبدًا.</value></data>
+  <data name="This order cannot be cancelled. It was already sent or cancelled." xml:space="preserve"><value>لا يمكن إلغاء هذا الطلب. فقد تم شحنه أو إلغاؤه من قبل.</value></data>
+  <data name="This order was already placed. You were not charged again." xml:space="preserve"><value>تم تنفيذ هذا الطلب من قبل. لم يتم خصم المبلغ مرة أخرى.</value></data>
+  <data name="This page does not exist or is no longer available." xml:space="preserve"><value>هذه الصفحة غير موجودة أو لم تعد متوفرة.</value></data>
+  <data name="This product is no longer available." xml:space="preserve"><value>لم يعد هذا المنتج متوفرًا.</value></data>
+  <data name="This product is no longer available. Remove it to continue." xml:space="preserve"><value>لم يعد هذا المنتج متوفرًا. يرجى إزالته للمتابعة.</value></data>
+  <data name="This product is no longer available. You were not charged." xml:space="preserve"><value>لم يعد هذا المنتج متوفرًا. لم يتم خصم أي مبلغ.</value></data>
+  <data name="This product is no longer in your cart." xml:space="preserve"><value>لم يعد هذا المنتج في سلتك.</value></data>
+  <data name="This product is not available." xml:space="preserve"><value>هذا المنتج غير متوفر.</value></data>
+  <data name="This product is out of stock. Remove it to continue." xml:space="preserve"><value>نفد هذا المنتج من المخزون. يرجى إزالته للمتابعة.</value></data>
+  <data name="Too many wrong attempts. Request a new code." xml:space="preserve"><value>محاولات خاطئة كثيرة. يرجى طلب رمز جديد.</value></data>
+  <data name="Too many wrong attempts. Wait 5 minutes and try again." xml:space="preserve"><value>محاولات خاطئة كثيرة. يرجى الانتظار 5 دقائق ثم المحاولة مرة أخرى.</value></data>
+  <data name="Total" xml:space="preserve"><value>المجموع</value></data>
+  <data name="Total to pay" xml:space="preserve"><value>المبلغ المطلوب</value></data>
+  <data name="Unit price" xml:space="preserve"><value>سعر الوحدة</value></data>
+  <data name="Update" xml:space="preserve"><value>تحديث</value></data>
+  <data name="US dollar" xml:space="preserve"><value>دولار أمريكي</value></data>
+  <data name="Use any future expiry date and any 3-digit security code." xml:space="preserve"><value>يمكن استخدام أي تاريخ انتهاء مستقبلي وأي رمز أمان من 3 أرقام.</value></data>
+  <data name="We could not send the code to this email. Check the address and try again." xml:space="preserve"><value>تعذر إرسال الرمز إلى هذا البريد. يرجى التحقق من العنوان والمحاولة مرة أخرى.</value></data>
+  <data name="We could not send the confirmation email, but your order is saved." xml:space="preserve"><value>تعذر إرسال رسالة التأكيد، لكن طلبك محفوظ.</value></data>
+  <data name="We could not send you an email about it." xml:space="preserve"><value>تعذر إرسال رسالة إليك بذلك.</value></data>
+  <data name="We currently have" xml:space="preserve"><value>لدينا حاليًا</value></data>
+  <data name="We sent you a confirmation email." xml:space="preserve"><value>أرسلنا إليك رسالة تأكيد بالبريد الإلكتروني.</value></data>
+  <data name="We sent you an email about it." xml:space="preserve"><value>أرسلنا إليك رسالة بذلك.</value></data>
+  <data name="We will send a 4-digit code to this address." xml:space="preserve"><value>سنرسل رمزًا من 4 أرقام إلى هذا العنوان.</value></data>
+  <data name="Welcome to Cartificial" xml:space="preserve"><value>أهلًا بكم في Cartificial</value></data>
+  <data name="Write a question" xml:space="preserve"><value>اكتب سؤالًا</value></data>
+  <data name="Write a question first." xml:space="preserve"><value>يرجى كتابة سؤال أولًا.</value></data>
+  <data name="Write the expiry date as MM/YY, for example 08/30." xml:space="preserve"><value>يرجى كتابة تاريخ الانتهاء بصيغة شهر/سنة، مثل 08/30.</value></data>
+  <data name="Wrong address?" xml:space="preserve"><value>العنوان غير صحيح؟</value></data>
+  <data name="You already have {0} of {1} in your cart, and only {2} are in stock." xml:space="preserve"><value>لديك بالفعل {0} من {1} في السلة، ولا يوجد في المخزون سوى {2}.</value></data>
+  <data name="You are buying only this product. Your cart stays as it is." xml:space="preserve"><value>أنت تشتري هذا المنتج فقط. تبقى سلتك كما هي.</value></data>
+  <data name="You are logged out." xml:space="preserve"><value>تم تسجيل خروجك.</value></data>
+  <data name="You are looking at the shop as administrator." xml:space="preserve"><value>أنت تشاهد المتجر كمدير.</value></data>
+  <data name="You have no orders yet." xml:space="preserve"><value>ليس لديك طلبات بعد.</value></data>
+  <data name="You save {0}" xml:space="preserve"><value>وفرت {0}</value></data>
+  <data name="Your account does not have permission to open this page." xml:space="preserve"><value>ليس لدى حسابك إذن لفتح هذه الصفحة.</value></data>
+  <data name="Your cart" xml:space="preserve"><value>سلتك</value></data>
+  <data name="Your cart has changed since this page was opened. You were not charged. Check the products and confirm again." xml:space="preserve"><value>تغيرت السلة منذ فتح هذه الصفحة. لم يتم خصم أي مبلغ. يرجى مراجعة المنتجات والتأكيد مرة أخرى.</value></data>
+  <data name="Your cart is empty." xml:space="preserve"><value>سلتك فارغة.</value></data>
+  <data name="Your cart is empty. Add a product before checkout." xml:space="preserve"><value>السلة فارغة. يرجى إضافة منتج قبل الدفع.</value></data>
+  <data name="Your Cartificial code" xml:space="preserve"><value>رمزك في Cartificial</value></data>
+  <data name="Your confirmation code is: {0}" xml:space="preserve"><value>رمز التأكيد الخاص بك: {0}</value></data>
+  <data name="Your email is confirmed and you are now logged in." xml:space="preserve"><value>تم تأكيد بريدك الإلكتروني وتم تسجيل دخولك.</value></data>
+  <data name="Your order is cancelled, as you asked. These products will not be sent:" xml:space="preserve"><value>تم إلغاء طلبك بناءً على رغبتك. لن يتم إرسال هذه المنتجات:</value></data>
+  <data name="Your order is cancelled." xml:space="preserve"><value>تم إلغاء طلبك.</value></data>
+  <data name="Your question" xml:space="preserve"><value>سؤالك</value></data>
+  <data name="Your question is sent to an external AI service, so do not write personal details." xml:space="preserve"><value>يُرسل سؤالك إلى خدمة ذكاء اصطناعي خارجية، لذلك لا تكتب معلومات شخصية.</value></data>
+  <data name="{0} is no longer available in this quantity. You were not charged and nothing was ordered." xml:space="preserve"><value>لم يعد {0} متوفرًا بهذه الكمية. لم يتم خصم أي مبلغ ولم يتم تنفيذ أي طلب.</value></data>
+  <data name="{0} is out of stock." xml:space="preserve"><value>نفد المنتج {0} من المخزون.</value></data>
+  <data name="{0} products" xml:space="preserve"><value>عدد المنتجات: {0}</value></data>
+  <data name="{0} products found" xml:space="preserve"><value>المنتجات التي عُثر عليها: {0}</value></data>
+</root>

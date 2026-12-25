@@ -2,6 +2,7 @@ using Cartificial.Web.Data;
 using Cartificial.Web.Models;
 using Cartificial.Web.ViewModels;
 using Microsoft.EntityFrameworkCore;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.Services;
 
@@ -27,12 +28,14 @@ public class CheckoutService
     private readonly ApplicationDbContext _db;
     private readonly CartService _cart;
     private readonly PaymentService _payment;
+    private readonly CurrencyService _currency;
 
-    public CheckoutService(ApplicationDbContext db, CartService cart, PaymentService payment)
+    public CheckoutService(ApplicationDbContext db, CartService cart, PaymentService payment, CurrencyService currency)
     {
         _db = db;
         _cart = cart;
         _payment = payment;
+        _currency = currency;
     }
 
     // What is being bought, with current prices: one product (Buy Now) or the whole cart.
@@ -76,15 +79,14 @@ public class CheckoutService
         if (cart!.Summary != form.DisplayedItems)
         {
             return Failed(CheckoutOutcome.CartChanged,
-                "Your cart has changed since this page was opened. "
-                + "You were not charged. Check the products and confirm again.");
+                T("Your cart has changed since this page was opened. You were not charged. Check the products and confirm again."));
         }
 
         if (cart.Total != form.DisplayedTotal)
         {
             return Failed(CheckoutOutcome.TotalChanged,
-                $"The total has changed from {form.DisplayedTotal:C} to {cart.Total:C}. "
-                + "You were not charged. Check the new total and confirm again.");
+                T("The total has changed from {0} to {1}. You were not charged. Check the new total and confirm again.",
+                    _currency.Show(form.DisplayedTotal), _currency.Show(cart.Total)));
         }
 
         var paymentError = _payment.Pay(form.CardNumber);
@@ -134,7 +136,7 @@ public class CheckoutService
             var existingOrderId = await FindOrderIdAsync(form.CheckoutId);
             return existingOrderId != null
                 ? new CheckoutResult { Outcome = CheckoutOutcome.AlreadyOrdered, OrderId = existingOrderId.Value }
-                : Failed(CheckoutOutcome.CannotBuy, "The order could not be saved. You were not charged. Please start checkout again.");
+                : Failed(CheckoutOutcome.CannotBuy, T("The order could not be saved. You were not charged. Please start checkout again."));
         }
 
         foreach (var line in lines)
@@ -165,15 +167,15 @@ public class CheckoutService
     {
         if (cart == null)
         {
-            return "This product is no longer available. You were not charged.";
+            return T("This product is no longer available. You were not charged.");
         }
         if (cart.Lines.Count == 0)
         {
-            return "Your cart is empty. Add a product before checkout.";
+            return T("Your cart is empty. Add a product before checkout.");
         }
         if (cart.Lines.Any(l => l.Quantity < 1))
         {
-            return "The quantity must be at least 1.";
+            return T("The quantity must be at least 1.");
         }
         var line = cart.Lines.FirstOrDefault(l => l.Problem != null);
         return line == null ? null : NotAvailable(line);
@@ -181,7 +183,7 @@ public class CheckoutService
 
     private static string NotAvailable(CartLineViewModel line)
     {
-        return $"{line.Name} is no longer available in this quantity. You were not charged and nothing was ordered.";
+        return T("{0} is no longer available in this quantity. You were not charged and nothing was ordered.", line.Name);
     }
 
     private static CheckoutResult Failed(CheckoutOutcome outcome, string message)

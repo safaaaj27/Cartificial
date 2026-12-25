@@ -7,16 +7,19 @@ namespace Cartificial.Web.Controllers;
 public class ProductsController : Controller
 {
     private readonly CatalogService _catalog;
+    private readonly CurrencyService _currency;
 
-    public ProductsController(CatalogService catalog)
+    public ProductsController(CatalogService catalog, CurrencyService currency)
     {
         _catalog = catalog;
+        _currency = currency;
     }
 
     // GET: /Products?Search=laptop&MaxPrice=800
     [HttpGet]
     public async Task<IActionResult> Index(CatalogFilterViewModel filter)
     {
+        filter.Rate = _currency.Rate;
         var model = new CatalogViewModel
         {
             Filter = filter,

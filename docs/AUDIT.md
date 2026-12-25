@@ -102,3 +102,7 @@ One browser check reported a JavaScript error once and passed in six repeats. Th
 # After phase 11: 100 products
 
 50 products were added, so the shop shows 100 (101 with the hidden one). All automated tests and website checks passed again. Key numbers of 8 new products were compared with other sources (Huawei MateBook 14 and X Pro, Garmin Instinct 2 Solar, JBL Live 650BTNC, Logitech G515, Beyerdynamic DT 990 Pro, Canon EOS R100, Instax Mini 40) and agreed. The other 42 were not compared. 25 of the 101 photos show a similar or maybe different version of the product; the page `/Home/Credits` says which.
+
+# Bonus: languages and currency
+
+All shop pages, error messages and emails were opened in Hebrew and Arabic by a test that searches for English text left over, at three screen widths, in Chrome. **Not checked:** the quality of the Hebrew and Arabic by a native speaker, and other browsers.

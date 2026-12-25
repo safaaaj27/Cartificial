@@ -103,6 +103,12 @@ fetch("/Assistant/Ask", { method: "POST", headers: { "Content-Type": "applicatio
 - Log in as `admin@cartificial.example`. Show the dashboard, then **Hide** a product. In the incognito window it is gone from the shop, and its address gives **404**. Show it again afterwards.
 - Try a discount of 8 days. **See:** a clear error next to the form.
 
+## 9. Bonus features (if there is time)
+
+- Click the globe and choose עברית or العربية. **See:** the page is mirrored. In Network: **POST** `/Preferences/Language`, status **302**, and the cookie `.AspNetCore.Culture`.
+- Click the **$** icon and choose **₪**. The cart also shows the amount in dollars, because that is what is charged.
+- Open a new order and click **Cancel order**. **See:** the stock of the product goes back up.
+
 ## If something goes wrong
 
 | Problem | What to do |

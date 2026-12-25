@@ -52,13 +52,24 @@ public class TestDatabase : IAsyncLifetime
         var request = new FakeRequest { HttpContext = new DefaultHttpContext { User = new ClaimsPrincipal(identity) } };
         var pricing = new PricingService();
         var cart = new CartService(db, pricing, new CatalogService(db, pricing), request);
-        return new CheckoutService(db, cart, new PaymentService());
+        return new CheckoutService(db, cart, new PaymentService(), NewCurrency());
     }
 
     public AiAssistantService NewAssistant(ApplicationDbContext db, IAiClient ai)
     {
         var pricing = new PricingService();
-        return new AiAssistantService(new CatalogService(db, pricing), pricing, ai);
+        return new AiAssistantService(new CatalogService(db, pricing), pricing, ai, NewCurrency());
+    }
+
+    // Prices for a visitor who chose this currency, at 3.31 shekels per dollar.
+    public static CurrencyService NewCurrency(string currency = CurrencyService.Dollar, string path = "/")
+    {
+        var settings = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["Currency:ShekelsPerDollar"] = "3.31" }).Build();
+        var http = new DefaultHttpContext();
+        http.Request.Path = path;
+        http.Request.Headers.Cookie = $"{CurrencyService.CookieName}={currency}";
+        return new CurrencyService(new FakeRequest { HttpContext = http }, settings);
     }
 
     // Adds a customer whose cart contains one unit of each product.

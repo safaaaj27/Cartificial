@@ -2,6 +2,7 @@ using System.Text;
 using Cartificial.Web.Data;
 using Cartificial.Web.Models;
 using Microsoft.EntityFrameworkCore;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.Services;
 
@@ -20,16 +21,16 @@ public class OrderEmailService
 
     public Task<bool> SendConfirmationAsync(int orderId)
     {
-        return SendAsync(orderId, "is confirmed", "Thank you for your order! Here is what you bought:");
+        return SendAsync(orderId, "Cartificial order {0} is confirmed", "Thank you for your order! Here is what you bought:");
     }
 
     public Task<bool> SendCancellationAsync(int orderId)
     {
-        return SendAsync(orderId, "is cancelled", "Your order is cancelled, as you asked. These products will not be sent:");
+        return SendAsync(orderId, "Cartificial order {0} is cancelled", "Your order is cancelled, as you asked. These products will not be sent:");
     }
 
     // Returns false if the email could not be sent.
-    private async Task<bool> SendAsync(int orderId, string whatHappened, string introduction)
+    private async Task<bool> SendAsync(int orderId, string subject, string introduction)
     {
         var order = await _db.Orders.AsNoTracking()
             .Include(o => o.User)
@@ -37,15 +38,15 @@ public class OrderEmailService
             .FirstAsync(o => o.Id == orderId);
 
         var text = new StringBuilder();
-        text.AppendLine($"Hello {order.User.FullName},").AppendLine();
-        text.AppendLine(introduction).AppendLine();
+        text.AppendLine(T("Hello {0},", order.User.FullName)).AppendLine();
+        text.AppendLine(T(introduction)).AppendLine();
         foreach (var item in order.Items)
         {
-            text.AppendLine($"{item.Quantity} x {item.ProductName}: {item.PaidUnitPrice * item.Quantity:C}");
+            text.AppendLine($"{item.Quantity} x {item.ProductName}: {CurrencyService.ShowDollars(item.PaidUnitPrice * item.Quantity)}");
         }
-        text.AppendLine().AppendLine($"Total: {order.Total:C}").AppendLine();
-        text.AppendLine("Cartificial is a university project. The payment was simulated and no real money was used.");
+        text.AppendLine().AppendLine(T("Total") + ": " + KeepTogether(CurrencyService.ShowDollars(order.Total))).AppendLine();
+        text.AppendLine(T("Cartificial is a university project. The payment was simulated and no real money was used."));
 
-        return await _email.SendAsync(order.User.Email!, $"Cartificial order #{order.Id} {whatHappened}", text.ToString());
+        return await _email.SendAsync(order.User.Email!, T(subject, $"#{order.Id}"), text.ToString());
     }
 }

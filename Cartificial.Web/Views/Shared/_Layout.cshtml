@@ -1,4 +1,4 @@
-@using Cartificial.Web.Services
+@using System.Globalization
 @{
     // Carti is on every shop page, but not in the admin area.
     var route = ViewContext.RouteData.Values;
@@ -7,20 +7,27 @@
     var isChatPage = route["controller"]?.ToString() == "Assistant";
 }
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(IsRightToLeft ? "rtl" : "ltr")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Cartificial</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    @if (IsRightToLeft)
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    }
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="d-flex flex-column min-vh-100">
     @if (User.IsInRole(Roles.Administrator) && !isAdminArea)
     {
         <div class="admin-bar">
-            You are looking at the shop as administrator.
-            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Back to the admin area</a>
+            @T("You are looking at the shop as administrator.")
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@T("Back to the admin area")</a>
         </div>
     }
     <header>
@@ -34,19 +41,19 @@
                     }
                     else
                     {
-                        <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index">Products</a>
-                        <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index" asp-route-OnSale="true">Sale</a>
+                        <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index">@T("Products")</a>
+                        <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index" asp-route-OnSale="true">@T("Sale")</a>
                     }
                 </div>
-                <a class="site-logo" asp-area="" asp-controller="Home" asp-action="Index">Cartificial</a>
+                <a class="site-logo" lang="en" asp-area="" asp-controller="Home" asp-action="Index">Cartificial</a>
                 <div class="d-flex flex-wrap align-items-center site-links site-links-end">
                     @if (!User.IsInRole(Roles.Administrator))
                     {
-                        <a class="site-link" asp-area="" asp-controller="Cart" asp-action="Index">Cart</a>
+                        <a class="site-link" asp-area="" asp-controller="Cart" asp-action="Index">@T("Cart")</a>
                     }
                     @if (User.IsInRole(Roles.Customer))
                     {
-                        <a class="site-link" asp-area="" asp-controller="Orders" asp-action="Index">My orders</a>
+                        <a class="site-link" asp-area="" asp-controller="Orders" asp-action="Index">@T("My orders")</a>
                     }
                     @* This only hides links. The real protection is [Authorize] on the server. *@
                     @if (User.Identity?.IsAuthenticated == true)
@@ -54,16 +61,20 @@
                         <span class="site-user">@(User.FindFirst(UserClaimsFactory.FullName)?.Value ?? User.Identity.Name)</span>
                         @if (User.IsInRole(Roles.Administrator) && !isAdminArea)
                         {
-                            <a class="site-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin</a>
+                            <a class="site-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@T("Admin")</a>
                         }
                         <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
-                            <button type="submit" class="site-link">Log out</button>
+                            <button type="submit" class="site-link">@T("Log out")</button>
                         </form>
                     }
                     else
                     {
-                        <a class="site-link" asp-area="" asp-controller="Account" asp-action="Login">Log in</a>
-                        <a class="site-link" asp-area="" asp-controller="Account" asp-action="Register">Register</a>
+                        <a class="site-link" asp-area="" asp-controller="Account" asp-action="Login">@T("Log in")</a>
+                        <a class="site-link" asp-area="" asp-controller="Account" asp-action="Register">@T("Register")</a>
+                    }
+                    @if (!isAdminArea)
+                    {
+                        <partial name="_Preferences" />
                     }
                 </div>
             </div>
@@ -86,14 +97,14 @@
     {
     <footer class="site-footer">
         <div class="container-fluid px-3 px-lg-5">
-            <p class="footer-logo">Cartificial</p>
+            <p class="footer-logo" lang="en">Cartificial</p>
             <div class="d-flex flex-wrap site-links mb-4">
-                <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index">All products</a>
-                <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index" asp-route-OnSale="true">Sale</a>
-                <a class="site-link" asp-area="" asp-controller="Assistant" asp-action="Index">Ask Carti</a>
-                <a class="site-link" asp-area="" asp-controller="Home" asp-action="Credits">Photo credits</a>
+                <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index">@T("All products")</a>
+                <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index" asp-route-OnSale="true">@T("Sale")</a>
+                <a class="site-link" asp-area="" asp-controller="Assistant" asp-action="Index">@T("Ask Carti")</a>
+                <a class="site-link" asp-area="" asp-controller="Home" asp-action="Credits">@T("Photo credits")</a>
             </div>
-            <p class="mb-0">Cartificial - university project, no real purchases</p>
+            <p class="mb-0">@T("Cartificial - university project, no real purchases")</p>
         </div>
     </footer>
     }

@@ -2,6 +2,7 @@ using Cartificial.Web.Services;
 using Cartificial.Web.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.Controllers;
 
@@ -83,7 +84,7 @@ public class AccountController : Controller
             return View(model);
         }
 
-        TempData["Message"] = "Your email is confirmed and you are now logged in.";
+        TempData["Message"] = T("Your email is confirmed and you are now logged in.");
         return RedirectToLocal(model.ReturnUrl);
     }
 
@@ -98,8 +99,7 @@ public class AccountController : Controller
 
         await _accounts.ResendCodeAsync(email);
         // The same answer in every case, so it does not reveal who has an account.
-        TempData["Message"] = "If this email is waiting for confirmation, a new code is on its way. "
-            + "You can request one code per minute.";
+        TempData["Message"] = T("If this email is waiting for confirmation, a new code is on its way. You can request one code per minute.");
         return RedirectToAction(nameof(VerifyEmail), new { email, returnUrl });
     }
 
@@ -141,15 +141,15 @@ public class AccountController : Controller
         // Correct password, but the emailed code was never entered.
         if (result.IsNotAllowed && await _accounts.IsWaitingForCodeAsync(model))
         {
-            TempData["Message"] = "Confirm your email first. If your code has expired, request a new one.";
+            TempData["Message"] = T("Confirm your email first. If your code has expired, request a new one.");
             return RedirectToAction(nameof(VerifyEmail), new { email = model.Email.Trim(), returnUrl = model.ReturnUrl });
         }
 
         // The same message for a wrong email and a wrong password,
         // so this page does not reveal which emails have an account.
         ModelState.AddModelError(string.Empty, result.IsLockedOut
-            ? "Too many wrong attempts. Wait 5 minutes and try again."
-            : "The email or password is incorrect.");
+            ? T("Too many wrong attempts. Wait 5 minutes and try again.")
+            : T("The email or password is incorrect."));
         return View(model);
     }
 
@@ -158,7 +158,7 @@ public class AccountController : Controller
     public async Task<IActionResult> Logout()
     {
         await _accounts.LogoutAsync();
-        TempData["Message"] = "You are logged out.";
+        TempData["Message"] = T("You are logged out.");
         return RedirectToAction("Index", "Home");
     }
 
@@ -182,22 +182,22 @@ public class AccountController : Controller
             {
                 case nameof(IdentityErrorDescriber.DuplicateEmail):
                     ModelState.AddModelError(nameof(RegisterViewModel.Email),
-                        "An account with this email already exists. Log in instead.");
+                        T("An account with this email already exists. Log in instead."));
                     break;
                 case nameof(IdentityErrorDescriber.DuplicateUserName):
                     break; // the username is the email, so this repeats DuplicateEmail
                 case nameof(IdentityErrorDescriber.InvalidEmail):
                 case nameof(IdentityErrorDescriber.InvalidUserName):
                     ModelState.AddModelError(nameof(RegisterViewModel.Email),
-                        "The email can contain only English letters, digits and - . _ @ +");
+                        T("The email can contain only English letters, digits and - . _ @ +"));
                     break;
                 case "CodeSentRecently":
                 case "EmailNotSent":
-                    ModelState.AddModelError(nameof(RegisterViewModel.Email), error.Description);
+                    ModelState.AddModelError(nameof(RegisterViewModel.Email), T(error.Description));
                     break;
                 default:
                     var field = error.Code.StartsWith("Password") ? nameof(RegisterViewModel.Password) : string.Empty;
-                    ModelState.AddModelError(field, error.Description);
+                    ModelState.AddModelError(field, T(error.Description));
                     break;
             }
         }

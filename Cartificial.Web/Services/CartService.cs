@@ -4,6 +4,7 @@ using Cartificial.Web.Data;
 using Cartificial.Web.Models;
 using Cartificial.Web.ViewModels;
 using Microsoft.EntityFrameworkCore;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.Services;
 
@@ -88,11 +89,11 @@ public class CartService
         var product = await _catalog.VisibleProducts().AsNoTracking().FirstOrDefaultAsync(p => p.Id == productId);
         if (product == null)
         {
-            return "This product is not available.";
+            return T("This product is not available.");
         }
         if (product.Stock == 0)
         {
-            return $"{product.Name} is out of stock.";
+            return T("{0} is out of stock.", product.Name);
         }
 
         var cartId = await GetOrCreateCartIdAsync();
@@ -110,7 +111,8 @@ public class CartService
         }
         else
         {
-            return $"You already have {item.Quantity} of {product.Name} in your cart, and only {product.Stock} are in stock.";
+            return T("You already have {0} of {1} in your cart, and only {2} are in stock.",
+                item.Quantity, product.Name, product.Stock);
         }
 
         await _db.SaveChangesAsync();
@@ -122,22 +124,22 @@ public class CartService
     {
         if (quantity < 1)
         {
-            return "The quantity must be at least 1. Use Remove to take a product out of the cart.";
+            return T("The quantity must be at least 1. Use Remove to take a product out of the cart.");
         }
 
         var product = await _catalog.VisibleProducts().AsNoTracking().FirstOrDefaultAsync(p => p.Id == productId);
         if (product == null)
         {
-            return "This product is no longer available.";
+            return T("This product is no longer available.");
         }
         if (quantity > product.Stock)
         {
-            return $"Only {product.Stock} of {product.Name} are in stock.";
+            return T("Only {0} of {1} are in stock.", product.Stock, product.Name);
         }
 
         var rows = await CurrentItems(productId)
             .ExecuteUpdateAsync(set => set.SetProperty(i => i.Quantity, quantity));
-        return rows == 1 ? null : "This product is no longer in your cart.";
+        return rows == 1 ? null : T("This product is no longer in your cart.");
     }
 
     // Removing something that is already gone is not an error.

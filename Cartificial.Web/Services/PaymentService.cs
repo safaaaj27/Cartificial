@@ -1,3 +1,5 @@
+using static Cartificial.Web.Services.Texts;
+
 namespace Cartificial.Web.Services;
 
 // A simulated payment. No money moves, and nothing is stored or logged.
@@ -13,8 +15,8 @@ public class PaymentService
         return digits switch
         {
             SuccessCard => null,
-            DeclinedCard => "The card was declined. You were not charged and nothing was ordered. Try another card.",
-            _ => "This is not a demo card. Use one of the demo cards shown on this page, never a real card."
+            DeclinedCard => T("The card was declined. You were not charged and nothing was ordered. Try another card."),
+            _ => T("This is not a demo card. Use one of the demo cards shown on this page, never a real card.")
         };
     }
 }

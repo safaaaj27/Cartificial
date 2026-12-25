@@ -4,6 +4,7 @@ const messages = document.getElementById("chat-messages");
 const form = document.getElementById("chat-form");
 const questionBox = document.getElementById("chat-question");
 const sendButton = form.querySelector("button");
+const texts = form.dataset; // translated by the server
 
 // The conversation is kept in this browser tab, so it stays when the visitor opens another page.
 // It contains questions and answers, for example { question: "..." } or { answer: { ... } }.
@@ -69,7 +70,7 @@ form.addEventListener("submit", async function (event) {
     save({ question: question });
     questionBox.value = "";
     sendButton.disabled = true;
-    const waiting = addMessage("Carti is looking around the shop...", "text-muted");
+    const waiting = addMessage(texts.waiting, "text-muted");
 
     try {
         const response = await fetch("/Assistant/Ask", {
@@ -90,7 +91,7 @@ form.addEventListener("submit", async function (event) {
         }
     } catch {
         waiting.remove();
-        addMessage("The shop could not be reached. Check your connection and try again.", "text-danger");
+        addMessage(texts.offline, "text-danger");
     }
 
     sendButton.disabled = false;
@@ -111,6 +112,7 @@ function showAnswer(answer) {
 
 function addMessage(text, className) {
     const box = create("div", text, "chat-message " + className);
+    box.dir = "auto"; // English text stays left to right on a Hebrew page
     messages.append(box);
     messages.scrollTop = messages.scrollHeight;
     return box;
@@ -121,6 +123,7 @@ function createProduct(product) {
     card.append(createLink(product), createPrice(product), create("div", stockText(product), stockClass(product)));
 
     const list = create("ul", "", "small mb-0 mt-1");
+    list.dir = "ltr"; // specifications are in English
     for (const row of product.specifications) {
         list.append(create("li", row.key + ": " + row.value, ""));
     }
@@ -131,8 +134,8 @@ function createProduct(product) {
 function createComparison(first, second) {
     const table = create("table", "", "table table-sm bg-white mt-2 mb-0");
     addRow(table, "", createLink(first), createLink(second));
-    addRow(table, "Price", createPrice(first), createPrice(second));
-    addRow(table, "Stock", create("span", stockText(first), stockClass(first)), create("span", stockText(second), stockClass(second)));
+    addRow(table, texts.price, createPrice(first), createPrice(second));
+    addRow(table, texts.stock, create("span", stockText(first), stockClass(first)), create("span", stockText(second), stockClass(second)));
 
     // Every specification that at least one of the two products has.
     const keys = new Set([...first.specifications, ...second.specifications].map(row => row.key));
@@ -147,7 +150,7 @@ function createComparison(first, second) {
 
 function findSpecification(product, key) {
     const row = product.specifications.find(r => r.key === key);
-    return create("span", row ? row.value : "Not available", row ? "" : "text-muted");
+    return create("span", row ? row.value : texts.notAvailable, row ? "" : "text-muted");
 }
 
 function addRow(table, title, first, second) {
@@ -159,6 +162,7 @@ function addRow(table, title, first, second) {
 
 function createLink(product) {
     const link = create("a", product.name, "fw-bold");
+    link.dir = "auto";
     link.href = "/Products/Details/" + product.id;
     return link;
 }
@@ -173,7 +177,7 @@ function createPrice(product) {
 }
 
 function stockText(product) {
-    return product.stock > 0 ? product.stock + " in stock" : "Out of stock";
+    return product.stock > 0 ? texts.inStock + ": " + product.stock : texts.outOfStock;
 }
 
 function stockClass(product) {

@@ -2,6 +2,7 @@ using Cartificial.Web.Models;
 using Cartificial.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.Controllers;
 
@@ -27,7 +28,7 @@ public class CartController : Controller
     [HttpPost]
     public async Task<IActionResult> Add(int productId)
     {
-        return BackToCart(await _cart.AddAsync(productId), "The product was added to your cart.");
+        return BackToCart(await _cart.AddAsync(productId), T("The product was added to your cart."));
     }
 
     // POST: /Cart/Update
@@ -36,8 +37,8 @@ public class CartController : Controller
     {
         var error = ModelState.IsValid
             ? await _cart.SetQuantityAsync(productId, quantity)
-            : "The quantity must be a whole number, at least 1.";
-        return BackToCart(error, "The quantity was updated.");
+            : T("The quantity must be a whole number, at least 1.");
+        return BackToCart(error, T("The quantity was updated."));
     }
 
     // POST: /Cart/Remove
@@ -45,7 +46,7 @@ public class CartController : Controller
     public async Task<IActionResult> Remove(int productId)
     {
         await _cart.RemoveAsync(productId);
-        return BackToCart(null, "The product was removed from your cart.");
+        return BackToCart(null, T("The product was removed from your cart."));
     }
 
     private IActionResult BackToCart(string? error, string success)

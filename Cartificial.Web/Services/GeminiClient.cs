@@ -6,8 +6,7 @@ namespace Cartificial.Web.Services;
 // Documentation: https://ai.google.dev/gemini-api/docs/structured-output
 public class GeminiClient : IAiClient
 {
-    private const string Unavailable = "Sorry, I can't answer right now. Please try again a bit later. "
-        + "You can keep shopping as usual.";
+    private const string Unavailable = "Sorry, I can't answer right now. Please try again a bit later. You can keep shopping as usual.";
 
     private readonly HttpClient _http;
     private readonly IConfiguration _configuration;

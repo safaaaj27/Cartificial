@@ -41,7 +41,7 @@ if (hero) {
 
     function showMotion() {
         document.body.classList.toggle("motion-off", !isMoving);
-        motionButton.textContent = isMoving ? "Pause motion" : "Start motion";
+        motionButton.textContent = isMoving ? motionButton.dataset.pause : motionButton.dataset.start;
         if (isMoving) {
             slideshow.cycle();
         } else {

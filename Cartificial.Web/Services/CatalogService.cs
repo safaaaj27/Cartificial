@@ -71,13 +71,14 @@ public class CatalogService
         {
             query = query.Where(p => p.Product.CategoryId == filter.CategoryId);
         }
+        // Compared with the price on the screen, for example in shekels.
         if (filter.MinPrice != null)
         {
-            query = query.Where(p => p.CurrentPrice >= filter.MinPrice);
+            query = query.Where(p => Math.Round(p.CurrentPrice * filter.Rate, 2) >= filter.MinPrice);
         }
         if (filter.MaxPrice != null)
         {
-            query = query.Where(p => p.CurrentPrice <= filter.MaxPrice);
+            query = query.Where(p => Math.Round(p.CurrentPrice * filter.Rate, 2) <= filter.MaxPrice);
         }
         if (filter.Availability == AvailabilityFilter.InStock)
         {

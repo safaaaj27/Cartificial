@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.ViewModels;
 
@@ -6,7 +8,7 @@ public enum AvailabilityFilter
 {
     [Display(Name = "All products")] All,
     [Display(Name = "In stock")] InStock,
-    [Display(Name = "Out of stock")] OutOfStock
+    [Display(Name = "Out of Stock")] OutOfStock
 }
 
 public enum CatalogSort
@@ -22,6 +24,7 @@ public enum CatalogSort
 public class CatalogFilterViewModel : IValidatableObject
 {
     [StringLength(100, ErrorMessage = "The search can have at most 100 characters.")]
+    [Display(Name = "Search")]
     public string? Search { get; set; }
 
     [Display(Name = "Category")]
@@ -35,10 +38,15 @@ public class CatalogFilterViewModel : IValidatableObject
     [Range(0, 1000000, ErrorMessage = "The maximum price must be between 0 and 1,000,000.")]
     public decimal? MaxPrice { get; set; }
 
+    [Display(Name = "Availability")]
     public AvailabilityFilter Availability { get; set; }
 
     [Display(Name = "On sale only")]
     public bool OnSale { get; set; }
+
+    // The prices above are in the visitor's currency. Set by the controller, never by the browser. 1 = dollars.
+    [BindNever]
+    public decimal Rate { get; set; } = 1;
 
     [Display(Name = "Sort by")]
     public CatalogSort Sort { get; set; }
@@ -48,7 +56,7 @@ public class CatalogFilterViewModel : IValidatableObject
     {
         if (MinPrice > MaxPrice)
         {
-            yield return new ValidationResult("The minimum price cannot be higher than the maximum price.",
+            yield return new ValidationResult(T("The minimum price cannot be higher than the maximum price."),
                 new[] { nameof(MinPrice) });
         }
     }

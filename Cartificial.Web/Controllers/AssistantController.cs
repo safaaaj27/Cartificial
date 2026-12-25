@@ -1,6 +1,7 @@
 using Cartificial.Web.Services;
 using Cartificial.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.Controllers;
 
@@ -28,7 +29,7 @@ public class AssistantController : Controller
     {
         if (model == null)
         {
-            return BadRequest(new { message = "The question could not be read. Please try again." });
+            return BadRequest(new { message = T("The question could not be read. Please try again.") });
         }
         if (!ModelState.IsValid)
         {
@@ -43,7 +44,7 @@ public class AssistantController : Controller
         catch (AiException ex)
         {
             var status = ex.IsTimeout ? StatusCodes.Status504GatewayTimeout : StatusCodes.Status503ServiceUnavailable;
-            return StatusCode(status, new { message = ex.Message });
+            return StatusCode(status, new { message = T(ex.Message) });
         }
     }
 }

@@ -74,6 +74,10 @@ dotnet user-secrets set "Email:Password" "${APP_PASSWORD// /}" > /dev/null; unse
 
 To return to codes in the terminal, run `dotnet user-secrets remove "Email:Password"`.
 
+## Exchange rate
+
+Shekel prices use one fixed rate, `Currency:ShekelsPerDollar` in `Cartificial.Web/appsettings.json` (3.31, about the Bank of Israel rate of December 23, 2026). Change it there (two decimals) and restart the website.
+
 ## Reset the demo database
 
 Demo discounts expire after 7 days, so reset on the day of the defense. Stop the website first. This **deletes everything** in the demo database and creates it again:

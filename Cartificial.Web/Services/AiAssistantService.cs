@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Cartificial.Web.ViewModels;
 using Microsoft.EntityFrameworkCore;
+using static Cartificial.Web.Services.Texts;
 
 namespace Cartificial.Web.Services;
 
@@ -71,12 +72,14 @@ public class AiAssistantService
     private readonly CatalogService _catalog;
     private readonly PricingService _pricing;
     private readonly IAiClient _ai;
+    private readonly CurrencyService _currency;
 
-    public AiAssistantService(CatalogService catalog, PricingService pricing, IAiClient ai)
+    public AiAssistantService(CatalogService catalog, PricingService pricing, IAiClient ai, CurrencyService currency)
     {
         _catalog = catalog;
         _pricing = pricing;
         _ai = ai;
+        _currency = currency;
     }
 
     // Throws AiException if the AI fails.
@@ -117,7 +120,7 @@ public class AiAssistantService
                 var suitable = products.Where(p => p.IsInStock && limit.Allows(p.CurrentPrice)).Take(MaxProducts).ToList();
                 if (suitable.Count == 0)
                 {
-                    return Answer("none", NothingFound);
+                    return Answer("none", T(NothingFound));
                 }
                 // If something was dropped, the AI's text may still talk about it.
                 return Answer("recommend", suitable.Count == requestedIds.Count ? message : string.Empty, suitable);
@@ -125,17 +128,17 @@ public class AiAssistantService
             case "compare":
                 return products.Count == 2
                     ? Answer("compare", message, products)
-                    : Answer("none", "I compare two products at a time. Tell me both names and I'm on it!");
+                    : Answer("none", T("I compare two products at a time. Tell me both names and I'm on it!"));
 
             case "answer":
                 if (requestedIds.Count > 0 && products.Count == 0)
                 {
-                    return Answer("none", NothingFound);
+                    return Answer("none", T(NothingFound));
                 }
                 return Answer("answer", message, products.Take(MaxProducts).ToList());
 
             case "none":
-                return Answer("none", $"{NothingFound} {message}".Trim());
+                return Answer("none", $"{T(NothingFound)} {message}".Trim());
 
             default:
                 throw new AiException(UnreadableAnswer);
@@ -226,20 +229,20 @@ public class AiAssistantService
         return string.Join(' ', sentences.Where(s => !Regex.IsMatch(s, figure, RegexOptions.IgnoreCase))).Trim();
     }
 
-    private static AssistantAnswerViewModel Answer(string type, string message, List<ProductDetailsViewModel>? products = null)
+    private AssistantAnswerViewModel Answer(string type, string message, List<ProductDetailsViewModel>? products = null)
     {
         return new AssistantAnswerViewModel
         {
             Type = type,
-            Message = message != string.Empty ? message : "Here's what I found for you:",
+            Message = message != string.Empty ? message : T("Here's what I found for you:"),
             Products = (products ?? new List<ProductDetailsViewModel>()).Select(p => new AssistantProductViewModel
             {
                 Id = p.Id,
                 Name = p.Name,
-                Category = p.CategoryName,
+                Category = T(p.CategoryName),
                 ImagePath = p.ImagePath,
-                Price = p.CurrentPrice.ToString("C"),
-                OldPrice = p.IsOnSale ? p.OriginalPrice.ToString("C") : null,
+                Price = _currency.Show(p.CurrentPrice),
+                OldPrice = p.IsOnSale ? _currency.Show(p.OriginalPrice) : null,
                 Stock = p.Stock,
                 Specifications = p.SpecificationRows()
             }).ToList()
