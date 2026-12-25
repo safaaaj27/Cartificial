@@ -831,3 +831,22 @@ main > .hero:first-child {
 [dir="rtl"] :is(.site-link, .site-user, .btn, .form-label, .eyebrow, .category-links a, .filters summary, .motion-button) {
     font-size: 0.85rem;
 }
+
+/* Reviews */
+/* A link to #reviews must not hide the heading behind the fixed header. */
+#reviews {
+    scroll-margin-top: 11rem;
+}
+
+.stars {
+    letter-spacing: 0.1em;
+}
+
+.review-form {
+    max-width: 32rem;
+}
+
+.review-text {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}

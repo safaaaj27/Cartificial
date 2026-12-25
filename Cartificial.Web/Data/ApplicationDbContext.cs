@@ -18,6 +18,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<CartItem> CartItems => Set<CartItem>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<Review> Reviews => Set<Review>();
     public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder builder)
@@ -83,6 +84,13 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             item.ToTable(t => t.HasCheckConstraint("CK_OrderItems_Quantity", "[Quantity] > 0"));
             item.HasOne(i => i.Product).WithMany()
                 .HasForeignKey(i => i.ProductId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<Review>(review =>
+        {
+            review.ToTable(t => t.HasCheckConstraint("CK_Reviews_Rating", "[Rating] BETWEEN 1 AND 5"));
+            // One review per customer for each product.
+            review.HasIndex(r => new { r.ProductId, r.UserId }).IsUnique();
         });
 
         builder.Entity<ChatMessage>(message =>

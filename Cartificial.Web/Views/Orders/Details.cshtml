@@ -15,6 +15,17 @@
     <p class="text-muted small">@T("Shekel prices are only for display. The order is charged in US dollars: {0}.", CurrencyService.ShowDollars(Model.Total))</p>
 }
 
+@if (Model.Status == OrderStatus.Delivered)
+{
+    <p>
+        @T("Tell other customers what you think:")
+        @foreach (var item in Model.Items.Where(i => !i.Product.IsHidden && !i.Product.IsDeleted))
+        {
+            <a class="d-block" asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId" asp-fragment="reviews"><bdi>@item.ProductName</bdi></a>
+        }
+    </p>
+}
+
 @if (Model.CanBeCancelled)
 {
     <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="mb-3" data-confirm="@T("Cancel this order? You cannot undo this.")">

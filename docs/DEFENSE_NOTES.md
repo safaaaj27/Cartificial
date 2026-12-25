@@ -526,3 +526,35 @@ The question, the last messages, and the ID, name and category of products bough
 
 **3. Why do you not show the AI's own text for a cart proposal?**
 Because it could write "I added it for you", and that would be false. A sentence about an action must come from the code that knows what happened.
+
+## Bonus: reviews only by customers who bought the product
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Models/Review.cs` | One review: product, customer, 1 to 5 stars, text. Table `Reviews` |
+| `Services/ReviewService.cs` | Decides who may write a review, and saves, changes and deletes it |
+| `Controllers/ProductsController.cs` | `Review` and `DeleteReview`: POST, only for the Customer role |
+| `Views/Products/_Reviews.cshtml`, `_ReviewForm.cshtml` | The list, the average and the form on the product page |
+| `Data/ApplicationDbContext.cs` | Unique index on product + user, and stars between 1 and 5 |
+
+### How a request flows: a customer saves a review
+
+1. A delivered order shows links to its products. The product page shows the form, because `CanReviewAsync` found a delivered order of this customer with this product.
+2. The form is sent to `POST /Products/Review/5` with the antiforgery token. The product is in the address, and the customer is known from the login cookie.
+3. Wrong input (no stars, or more than 1000 characters) shows the page again with a message next to the field.
+4. `ReviewService.SaveAsync` checks the delivered order **again**, because anybody can send a POST without seeing the form.
+5. If the customer already has a review of this product, it is changed. Otherwise a new one is added.
+6. Redirect to the product page (Post/Redirect/Get), so refresh does not send it twice.
+
+### Questions a lecturer might ask
+
+**1. Why must the order be delivered?**
+A pending order can still be cancelled. Somebody could order, write a review and cancel. Also, a customer cannot judge a product before it arrives.
+
+**2. What happens with a double click on Save?**
+Two requests may both see "no review yet" and both try to add one. The unique index lets only one succeed. The other gets a `DbUpdateException`, and then changes the existing review. A test sends 5 requests at the same moment, 10 times.
+
+**3. Can a review contain dangerous HTML?**
+It can contain the characters, but Razor shows them as text (`&lt;script&gt;`), so nothing runs. Everybody can read reviews, so only the first name and one letter are shown, for example "Maya H."

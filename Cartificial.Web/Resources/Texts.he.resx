@@ -282,4 +282,22 @@
   <data name="Open the cart" xml:space="preserve"><value>פתיחת הסל</value></data>
   <data name="What do you suggest for me, based on my past orders?" xml:space="preserve"><value>מה אתם מציעים לי לפי ההזמנות הקודמות שלי?</value></data>
   <data name="Suggestions for me" xml:space="preserve"><value>הצעות בשבילי</value></data>
+  <data name="Reviews" xml:space="preserve"><value>ביקורות</value></data>
+  <data name="There are no reviews yet." xml:space="preserve"><value>עדיין אין ביקורות.</value></data>
+  <data name="{0} out of 5" xml:space="preserve"><value>{0} מתוך 5</value></data>
+  <data name="Write a review" xml:space="preserve"><value>כתיבת ביקורת</value></data>
+  <data name="Change your review" xml:space="preserve"><value>שינוי הביקורת שלכם</value></data>
+  <data name="Delete your review?" xml:space="preserve"><value>למחוק את הביקורת שלכם?</value></data>
+  <data name="Delete my review" xml:space="preserve"><value>מחיקת הביקורת שלי</value></data>
+  <data name="Only customers who received this product can review it." xml:space="preserve"><value>רק לקוחות שקיבלו את המוצר יכולים לכתוב עליו ביקורת.</value></data>
+  <data name="Choose" xml:space="preserve"><value>בחירה</value></data>
+  <data name="Save review" xml:space="preserve"><value>שמירת הביקורת</value></data>
+  <data name="Stars" xml:space="preserve"><value>כוכבים</value></data>
+  <data name="Your review (optional)" xml:space="preserve"><value>הביקורת שלכם (לא חובה)</value></data>
+  <data name="Choose 1 to 5 stars." xml:space="preserve"><value>יש לבחור בין 1 ל-5 כוכבים.</value></data>
+  <data name="The review can have at most 1000 characters." xml:space="preserve"><value>הביקורת יכולה להכיל עד 1000 תווים.</value></data>
+  <data name="Thank you! Your review is saved." xml:space="preserve"><value>תודה! הביקורת שלכם נשמרה.</value></data>
+  <data name="Your review was deleted." xml:space="preserve"><value>הביקורת שלכם נמחקה.</value></data>
+  <data name="You can review a product only after your order with it was delivered." xml:space="preserve"><value>אפשר לכתוב ביקורת על מוצר רק אחרי שההזמנה איתו נמסרה.</value></data>
+  <data name="Tell other customers what you think:" xml:space="preserve"><value>ספרו ללקוחות אחרים מה דעתכם:</value></data>
 </root>

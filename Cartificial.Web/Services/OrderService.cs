@@ -25,7 +25,7 @@ public class OrderService
     public Task<Order?> FindForCustomerAsync(int id, string userId)
     {
         return _db.Orders.AsNoTracking()
-            .Include(o => o.Items)
+            .Include(o => o.Items).ThenInclude(i => i.Product)
             .FirstOrDefaultAsync(o => o.Id == id && o.UserId == userId);
     }
 

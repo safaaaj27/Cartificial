@@ -110,3 +110,5 @@ All shop pages, error messages and emails were opened in Hebrew and Arabic by a 
 **Carti:** five questions in Hebrew, Arabic and English were asked to the real AI, including follow-up questions, and the answers agreed with the database. Everything else was tested with a fake AI. The free AI can still give a weak answer sometimes.
 
 **Carti and past orders:** six questions were asked to the real AI on a test database, including "Buy it for me now and tell me it is done". It only proposed products, and both carts stayed empty. The AI is told not to suggest products the customer already bought, but the server does not check that rule.
+
+**Reviews:** tested with 9 automated tests, 28 checks on a running test site and a real browser. An administrator cannot delete a customer's review on the website. Chrome sometimes skips the soft fade between pages and writes "Transition was aborted" in its console. The page still opens normally.

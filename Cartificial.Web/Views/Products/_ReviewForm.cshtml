@@ -1,0 +1,21 @@
+@model ReviewFormViewModel
+
+<form asp-action="Review" asp-route-id="@ViewData["ProductId"]" method="post">
+    <div class="mb-3">
+        <label asp-for="Rating" class="form-label"></label>
+        <select asp-for="Rating" class="form-select">
+            <option value="">@T("Choose")</option>
+            @for (var stars = 5; stars >= 1; stars--)
+            {
+                <option value="@stars">@ProductReviewsViewModel.Stars(stars)</option>
+            }
+        </select>
+        <span asp-validation-for="Rating" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Comment" class="form-label"></label>
+        <textarea asp-for="Comment" class="form-control" rows="3" dir="auto"></textarea>
+        <span asp-validation-for="Comment" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">@T("Save review")</button>
+</form>

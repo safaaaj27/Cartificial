@@ -109,6 +109,7 @@ fetch("/Assistant/Ask", { method: "POST", headers: { "Content-Type": "applicatio
 - Click the **$** icon and choose **₪**. The cart also shows the amount in dollars, because that is what is charged.
 - Ask Carti `מחשב נייד עד 3000 שקל`, then `ומה הכי קל מביניהם?`. **See:** the second answer is about the same laptops. Open another page: the conversation is still there.
 - Log in as a customer with past orders, open Carti and click **Suggestions for me**. Then write `add the first one to my cart`. **See:** Carti asks first; the cart changes only after **Yes, add it**.
+- Log in as a customer with a **Delivered** order, open the order and click a product at the bottom. Choose stars and save. **See:** the review and the average. Another customer who did not receive the product has no form.
 - Open a new order and click **Cancel order**. **See:** the stock of the product goes back up.
 
 ## If something goes wrong

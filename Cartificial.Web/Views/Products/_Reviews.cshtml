@@ -1,0 +1,47 @@
+@model ProductReviewsViewModel
+
+<section id="reviews" class="mt-5">
+    <h2 class="h5">@T("Reviews")</h2>
+
+    @if (Model.Reviews.Count == 0)
+    {
+        <p class="text-muted">@T("There are no reviews yet.")</p>
+    }
+    else
+    {
+        <p id="review-average"><span class="stars" aria-hidden="true">★</span> @T("{0} out of 5", Model.Average.ToString("0.0")) (@Model.Reviews.Count)</p>
+    }
+
+    @if (Model.CanReview)
+    {
+        <div class="review-form mb-4">
+            <h3 class="h6">@(Model.HasReviewed ? T("Change your review") : T("Write a review"))</h3>
+            <partial name="_ReviewForm" model="Model.Form" view-data='new ViewDataDictionary(ViewData) { ["ProductId"] = Model.ProductId }' />
+            @if (Model.HasReviewed)
+            {
+                <form asp-action="DeleteReview" asp-route-id="@Model.ProductId" method="post" class="mt-2" data-confirm="@T("Delete your review?")">
+                    <button type="submit" class="btn btn-outline-primary btn-sm">@T("Delete my review")</button>
+                </form>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="small text-muted">@T("Only customers who received this product can review it.")</p>
+    }
+
+    @foreach (var review in Model.Reviews)
+    {
+        <article class="review border-top py-3">
+            <p class="mb-1">
+                <span class="stars" role="img" aria-label="@T("{0} out of 5", review.Rating)">@ProductReviewsViewModel.Stars(review.Rating)</span>
+                <bdi class="fw-bold">@review.ShortName</bdi>
+                <span class="small text-muted">@ShowDate(review.CreatedAtUtc)</span>
+            </p>
+            @if (review.Comment != "")
+            {
+                <p class="review-text mb-0" dir="auto">@review.Comment</p>
+            }
+        </article>
+    }
+</section>

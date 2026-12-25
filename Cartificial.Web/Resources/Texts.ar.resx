@@ -282,4 +282,22 @@
   <data name="Open the cart" xml:space="preserve"><value>فتح السلة</value></data>
   <data name="What do you suggest for me, based on my past orders?" xml:space="preserve"><value>ماذا تقترحون لي بناءً على طلباتي السابقة؟</value></data>
   <data name="Suggestions for me" xml:space="preserve"><value>اقتراحات لي</value></data>
+  <data name="Reviews" xml:space="preserve"><value>التقييمات</value></data>
+  <data name="There are no reviews yet." xml:space="preserve"><value>لا توجد تقييمات بعد.</value></data>
+  <data name="{0} out of 5" xml:space="preserve"><value>{0} من 5</value></data>
+  <data name="Write a review" xml:space="preserve"><value>كتابة تقييم</value></data>
+  <data name="Change your review" xml:space="preserve"><value>تعديل تقييمكم</value></data>
+  <data name="Delete your review?" xml:space="preserve"><value>هل تريدون حذف تقييمكم؟</value></data>
+  <data name="Delete my review" xml:space="preserve"><value>حذف تقييمي</value></data>
+  <data name="Only customers who received this product can review it." xml:space="preserve"><value>يمكن فقط للعملاء الذين استلموا هذا المنتج تقييمه.</value></data>
+  <data name="Choose" xml:space="preserve"><value>اختيار</value></data>
+  <data name="Save review" xml:space="preserve"><value>حفظ التقييم</value></data>
+  <data name="Stars" xml:space="preserve"><value>النجوم</value></data>
+  <data name="Your review (optional)" xml:space="preserve"><value>تقييمكم (اختياري)</value></data>
+  <data name="Choose 1 to 5 stars." xml:space="preserve"><value>يرجى اختيار من نجمة إلى 5 نجوم.</value></data>
+  <data name="The review can have at most 1000 characters." xml:space="preserve"><value>يمكن أن يحتوي التقييم على 1000 حرف كحد أقصى.</value></data>
+  <data name="Thank you! Your review is saved." xml:space="preserve"><value>شكرًا! تم حفظ تقييمكم.</value></data>
+  <data name="Your review was deleted." xml:space="preserve"><value>تم حذف تقييمكم.</value></data>
+  <data name="You can review a product only after your order with it was delivered." xml:space="preserve"><value>يمكن تقييم المنتج فقط بعد تسليم الطلب الذي يحتويه.</value></data>
+  <data name="Tell other customers what you think:" xml:space="preserve"><value>أخبروا العملاء الآخرين برأيكم:</value></data>
 </root>

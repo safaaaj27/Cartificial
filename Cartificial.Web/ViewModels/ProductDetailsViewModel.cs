@@ -7,6 +7,7 @@ public class ProductDetailsViewModel : ProductCardViewModel
     public string Description { get; set; } = string.Empty;
     public string Specifications { get; set; } = string.Empty;
     public DateTime? DiscountEndsAtUtc { get; set; }
+    public ProductReviewsViewModel Reviews { get; set; } = new(); // filled only for the details page
 
     // "RAM: 16 GB" becomes Key = "RAM", Value = "16 GB".
     public List<KeyValuePair<string, string>> SpecificationRows()

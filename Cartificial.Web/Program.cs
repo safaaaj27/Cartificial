@@ -95,6 +95,7 @@ builder.Services.AddScoped<ProductAdminService>();
 builder.Services.AddScoped<CategoryService>();
 builder.Services.AddScoped<DiscountService>();
 builder.Services.AddScoped<OrderService>();
+builder.Services.AddScoped<ReviewService>();
 builder.Services.AddScoped<DashboardService>();
 
 var app = builder.Build();
