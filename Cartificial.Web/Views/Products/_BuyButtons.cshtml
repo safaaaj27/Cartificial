@@ -1,0 +1,15 @@
+@model ProductCardViewModel
+
+@if (Model.IsInStock)
+{
+    <p class="text-success small mb-2">In stock</p>
+    @* Disabled until the cart is added in phase 5. *@
+    <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-primary btn-sm" disabled>Add to Cart</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" disabled>Buy Now</button>
+    </div>
+}
+else
+{
+    <span class="badge text-bg-secondary">Out of Stock</span>
+}

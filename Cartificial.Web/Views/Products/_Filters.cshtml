@@ -1,0 +1,51 @@
+@model CatalogFilterViewModel
+
+@* GET, because searching changes nothing. The filters stay in the address, so it can be shared or refreshed. *@
+<form asp-controller="Products" asp-action="Index" method="get" class="card card-body bg-light mb-4">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="row g-3">
+        <div class="col-12 col-lg-6">
+            <label asp-for="Search" class="form-label"></label>
+            <input asp-for="Search" type="search" class="form-control" placeholder="Name, category or keyword" />
+            <span asp-validation-for="Search" class="text-danger"></span>
+        </div>
+        <div class="col-6 col-lg-3">
+            <label asp-for="CategoryId" class="form-label"></label>
+            <select asp-for="CategoryId" asp-items='(SelectList)ViewData["Categories"]!' class="form-select">
+                <option value="">All categories</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+        <div class="col-6 col-lg-3">
+            <label asp-for="Sort" class="form-label"></label>
+            <select asp-for="Sort" asp-items="Html.GetEnumSelectList<CatalogSort>()" class="form-select"></select>
+            <span asp-validation-for="Sort" class="text-danger"></span>
+        </div>
+        <div class="col-6 col-lg-3">
+            <label asp-for="MinPrice" class="form-label"></label>
+            <input asp-for="MinPrice" type="text" inputmode="decimal" class="form-control" placeholder="$" />
+            <span asp-validation-for="MinPrice" class="text-danger"></span>
+        </div>
+        <div class="col-6 col-lg-3">
+            <label asp-for="MaxPrice" class="form-label"></label>
+            <input asp-for="MaxPrice" type="text" inputmode="decimal" class="form-control" placeholder="$" />
+            <span asp-validation-for="MaxPrice" class="text-danger"></span>
+        </div>
+        <div class="col-6 col-lg-3">
+            <label asp-for="Availability" class="form-label"></label>
+            <select asp-for="Availability" asp-items="Html.GetEnumSelectList<AvailabilityFilter>()" class="form-select"></select>
+            <span asp-validation-for="Availability" class="text-danger"></span>
+        </div>
+        <div class="col-6 col-lg-3 d-flex align-items-end">
+            <div class="form-check mb-2">
+                <input type="checkbox" id="OnSale" name="OnSale" value="true" class="form-check-input" checked="@Model.OnSale" />
+                <label asp-for="OnSale" class="form-check-label"></label>
+                <span asp-validation-for="OnSale" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Show products</button>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-link">Clear filters</a>
+    </div>
+</form>

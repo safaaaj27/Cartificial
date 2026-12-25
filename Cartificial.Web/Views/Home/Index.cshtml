@@ -8,6 +8,7 @@
     <p class="lead mb-0">
         We currently have <strong id="product-count">@Model.ProductCount</strong> products in our shop.
     </p>
+    <a class="btn btn-primary mt-3" asp-controller="Products" asp-action="Index">See all products</a>
 </section>
 
 <h2 class="h4 mb-3">Categories</h2>
@@ -17,7 +18,9 @@
         <div class="col">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
-                    <h3 class="card-title h5">@category.Name</h3>
+                    <h3 class="card-title h5">
+                        <a class="stretched-link text-decoration-none" asp-controller="Products" asp-action="Index" asp-route-CategoryId="@category.Id">@category.Name</a>
+                    </h3>
                     <p class="card-text text-muted">@category.ProductCount products</p>
                 </div>
             </div>

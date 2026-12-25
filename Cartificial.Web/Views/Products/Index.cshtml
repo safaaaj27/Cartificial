@@ -1,0 +1,30 @@
+@model CatalogViewModel
+@{
+    ViewData["Title"] = "Products";
+    ViewData["Categories"] = new SelectList(Model.Categories, "Id", "Name");
+}
+
+<h1 class="h3 mb-3">Products</h1>
+
+<partial name="_Filters" model="Model.Filter" />
+
+@if (Model.Products == null)
+{
+    <p class="text-muted">Correct the filters above to see products.</p>
+}
+else if (Model.Products.Count == 0)
+{
+    <div class="alert alert-info">No products match your search. Try fewer words or filters.</div>
+}
+else
+{
+    <p class="text-muted" id="result-count">@Model.Products.Count @(Model.Products.Count == 1 ? "product" : "products") found</p>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col">
+                <partial name="_ProductCard" model="product" />
+            </div>
+        }
+    </div>
+}

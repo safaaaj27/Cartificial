@@ -1,3 +1,4 @@
+using System.Globalization;
 using Cartificial.Web.Data;
 using Cartificial.Web.Models;
 using Cartificial.Web.Services;
@@ -6,6 +7,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
+// Always show prices as $1,299.00, whatever language this computer uses.
+CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-US");
+CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("en-US");
+
 var builder = WebApplication.CreateBuilder(args);
 
 // ----- Services (dependency injection) -----
@@ -13,6 +18,10 @@ builder.Services.AddControllersWithViews(options =>
 {
     // Every POST must contain a valid antiforgery token, even if we forget the attribute.
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+
+    // A readable message when, for example, a price is not a number.
+    options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor(
+        (value, field) => $"\"{value}\" is not valid for {field}.");
 });
 
 // The connection string contains a password, so it lives in user-secrets.
@@ -40,6 +49,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
+builder.Services.AddScoped<PricingService>();
 builder.Services.AddScoped<CatalogService>();
 builder.Services.AddScoped<AccountService>();
 

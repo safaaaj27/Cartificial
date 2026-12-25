@@ -16,3 +16,9 @@
     margin: 0;
     padding: 0;
 }
+
+/* All catalog pictures get the same shape. */
+.product-image {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}

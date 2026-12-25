@@ -83,3 +83,36 @@ Authentication is "who are you?" (the login cookie). Authorization is "are you a
 
 **3. How are the cookies protected, and why is there also an antiforgery token?**
 `HttpOnly` stops JavaScript from reading them, `Secure` sends them only over HTTPS, and `SameSite` limits sending them from other sites. The token proves that the form came from our own page, so another site cannot submit it for a logged-in user (CSRF).
+
+## Phase 3: Catalog and product details
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Controllers/ProductsController.cs` | `Index` = catalog, `Details` = one product |
+| `Services/PricingService.cs` | The only place that calculates the current price, including an active discount |
+| `Services/CatalogService.cs` | Builds the search query: visible products, words, filters, sorting |
+| `ViewModels/CatalogFilterViewModel.cs` | What the shopper can choose, with validation |
+| `Views/Products/_Filters.cshtml` | The filter form (GET) |
+| `Views/Products/_ProductCard.cshtml`, `_Price.cshtml`, `_BuyButtons.cshtml` | Small reusable parts, so price and buttons look the same everywhere |
+
+### How a request flows: searching
+
+1. The form sends `GET /Products?Search=laptop&MaxPrice=800&Sort=PriceLowToHigh`.
+2. ASP.NET puts the values into `CatalogFilterViewModel` and validates them. If the minimum price is above the maximum, the page shows an error and does not search.
+3. `CatalogService` starts from the visible products, and `PricingService` adds the current price.
+4. Each chosen filter adds one `Where`, and the sort adds an `OrderBy`. Nothing has been read from the database yet.
+5. `ToListAsync` sends one SQL SELECT. SQL Server filters and sorts.
+6. The view shows the cards and fills the form with the same values, so the filters stay selected.
+
+### Questions a lecturer might ask
+
+**1. Do you load all products and filter them in C#?**
+No. The service builds an `IQueryable`, which is only a description of a query. EF Core turns it into one SQL statement with `WHERE` and `ORDER BY`, and it runs at `ToListAsync`.
+
+**2. A laptop costs $999, with a discount to $899. Is it found with a maximum price of $950?**
+Yes. Filters and sorting use the current price from `PricingService`, not the original price. A discount counts only between its start and end, so it stops by itself without anyone changing the product.
+
+**3. What happens if someone types the address of a hidden product, or SQL in the search box?**
+Hidden and removed products are excluded in the query, so the result is a 404. Search text is sent to SQL Server as a parameter, never joined into the SQL, so it is only text (no SQL injection). Razor also encodes it on the page, so it cannot run as HTML.

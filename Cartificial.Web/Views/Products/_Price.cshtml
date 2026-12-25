@@ -1,0 +1,14 @@
+@model ProductCardViewModel
+
+<p class="mb-2">
+    @if (Model.IsOnSale)
+    {
+        <del class="text-muted">@Model.OriginalPrice.ToString("C")</del>
+        <strong class="text-danger">@Model.CurrentPrice.ToString("C")</strong>
+        <span class="badge text-bg-danger">Sale</span>
+    }
+    else
+    {
+        <strong>@Model.CurrentPrice.ToString("C")</strong>
+    }
+</p>

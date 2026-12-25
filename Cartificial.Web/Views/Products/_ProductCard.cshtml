@@ -1,0 +1,17 @@
+@model ProductCardViewModel
+
+<div class="card h-100 shadow-sm">
+    <a asp-action="Details" asp-route-id="@Model.Id">
+        <img src="@Model.ImagePath" alt="@Model.Name" class="card-img-top product-image" loading="lazy" />
+    </a>
+    <div class="card-body d-flex flex-column">
+        <p class="text-muted small mb-1">@Model.CategoryName</p>
+        <h2 class="card-title h6">
+            <a asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none text-dark">@Model.Name</a>
+        </h2>
+        <div class="mt-auto">
+            <partial name="_Price" model="Model" />
+            <partial name="_BuyButtons" model="Model" />
+        </div>
+    </div>
+</div>
