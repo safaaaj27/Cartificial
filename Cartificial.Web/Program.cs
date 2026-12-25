@@ -25,6 +25,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
         options.User.RequireUniqueEmail = true;
         options.Password.RequiredLength = 8;
+        options.SignIn.RequireConfirmedEmail = true; // no login before the emailed code is entered
     })
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
@@ -42,6 +43,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 builder.Services.AddScoped<CatalogService>();
 builder.Services.AddScoped<AccountService>();
+builder.Services.AddScoped<EmailService>();
 
 var app = builder.Build();
 

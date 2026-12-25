@@ -45,8 +45,62 @@ public class AccountController : Controller
             return View(model);
         }
 
-        TempData["Message"] = "Your account was created and you are now logged in.";
+        return RedirectToAction(nameof(VerifyEmail), new { email = model.Email.Trim(), returnUrl = model.ReturnUrl });
+    }
+
+    // GET: /Account/VerifyEmail
+    [HttpGet]
+    public IActionResult VerifyEmail(string? email, string? returnUrl)
+    {
+        if (IsLoggedIn())
+        {
+            return RedirectToLocal(returnUrl);
+        }
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            return RedirectToAction(nameof(Register));
+        }
+        return View(new VerifyEmailViewModel { Email = email, ReturnUrl = returnUrl });
+    }
+
+    // POST: /Account/VerifyEmail
+    [HttpPost]
+    public async Task<IActionResult> VerifyEmail(VerifyEmailViewModel model)
+    {
+        if (IsLoggedIn())
+        {
+            return RedirectToLocal(model.ReturnUrl);
+        }
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var error = await _accounts.VerifyEmailAsync(model.Email, model.Code);
+        if (error != null)
+        {
+            ModelState.AddModelError(nameof(model.Code), error);
+            return View(model);
+        }
+
+        TempData["Message"] = "Your email is confirmed and you are now logged in.";
         return RedirectToLocal(model.ReturnUrl);
+    }
+
+    // POST: /Account/ResendCode
+    [HttpPost]
+    public async Task<IActionResult> ResendCode(string? email, string? returnUrl)
+    {
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            return RedirectToAction(nameof(Register));
+        }
+
+        await _accounts.ResendCodeAsync(email);
+        // The same answer in every case, so it does not reveal who has an account.
+        TempData["Message"] = "If this email is waiting for confirmation, a new code is on its way. "
+            + "You can request one code per minute.";
+        return RedirectToAction(nameof(VerifyEmail), new { email, returnUrl });
     }
 
     // GET: /Account/Login
@@ -77,6 +131,13 @@ public class AccountController : Controller
         if (result.Succeeded)
         {
             return RedirectToLocal(model.ReturnUrl);
+        }
+
+        // Correct password, but the emailed code was never entered.
+        if (result.IsNotAllowed && await _accounts.IsWaitingForCodeAsync(model))
+        {
+            TempData["Message"] = "Confirm your email first. If your code has expired, request a new one.";
+            return RedirectToAction(nameof(VerifyEmail), new { email = model.Email.Trim(), returnUrl = model.ReturnUrl });
         }
 
         // The same message for a wrong email and a wrong password,
@@ -124,6 +185,10 @@ public class AccountController : Controller
                 case nameof(IdentityErrorDescriber.InvalidUserName):
                     ModelState.AddModelError(nameof(RegisterViewModel.Email),
                         "The email can contain only English letters, digits and - . _ @ +");
+                    break;
+                case "CodeSentRecently":
+                case "EmailNotSent":
+                    ModelState.AddModelError(nameof(RegisterViewModel.Email), error.Description);
                     break;
                 default:
                     var field = error.Code.StartsWith("Password") ? nameof(RegisterViewModel.Password) : string.Empty;

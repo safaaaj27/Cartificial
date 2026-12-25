@@ -83,3 +83,32 @@ Authentication is "who are you?" (the login cookie). Authorization is "are you a
 
 **3. How are the cookies protected, and why is there also an antiforgery token?**
 `HttpOnly` stops JavaScript from reading them, `Secure` sends them only over HTTPS, and `SameSite` limits sending them from other sites. The token proves that the form came from our own page, so another site cannot submit it for a logged-in user (CSRF).
+
+## Phase 2 addition: confirming the email with a 4-digit code
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Services/AccountService.cs` | Creates the code, checks it, limits attempts, confirms the account |
+| `Services/EmailService.cs` | Sends the email through an SMTP server (Gmail), or prints it in the terminal if no email account is configured in development |
+| `Views/Account/VerifyEmail.cshtml` | The page where the code is entered |
+| `Models/ApplicationUser.cs` | Three new columns: code hash, time sent, number of attempts |
+
+### How a request flows
+
+1. `POST /Account/Register` saves the user with `EmailConfirmed = false` and the hash of a random code. The code itself is sent by email.
+2. The browser is redirected to `/Account/VerifyEmail`. The user is not logged in yet, and `RequireConfirmedEmail` blocks login.
+3. `POST /Account/VerifyEmail` checks that the code is not older than 10 minutes, counts the attempt, and compares the code with the hash.
+4. If it is correct, `EmailConfirmed` becomes true, the code is deleted, and the user is logged in.
+
+### Questions a lecturer might ask
+
+**1. How do you know the email is real?**
+Checking the format is not enough. Only someone who can open that mailbox can read the code, so entering it proves that the mailbox exists and belongs to them.
+
+**2. Is a 4-digit code safe? There are only 10,000 options.**
+Alone, no. So a code allows 5 attempts, expires after 10 minutes, works once, and a new one can be requested only once a minute. The attempt is counted with one conditional UPDATE in the database, so sending many guesses at the same moment does not give extra attempts.
+
+**3. What if someone registers with another person's email?**
+They cannot confirm it without the code. The unconfirmed account does not block the real owner: registering again replaces it.

@@ -47,7 +47,13 @@ public static class SeedData
         {
             var password = configuration[passwordSetting]
                 ?? throw new InvalidOperationException($"Setting '{passwordSetting}' is missing.");
-            var user = new ApplicationUser { FullName = fullName, UserName = email, Email = email };
+            var user = new ApplicationUser
+            {
+                FullName = fullName,
+                UserName = email,
+                Email = email,
+                EmailConfirmed = true // demo accounts do not need a code
+            };
             Check(await userManager.CreateAsync(user, password)); // Identity hashes the password
             Check(await userManager.AddToRoleAsync(user, role));
             return user;
