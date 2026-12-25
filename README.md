@@ -36,23 +36,6 @@ dotnet run
 
 The first start creates the tables and the demo data.
 
-## Send real confirmation emails
-
-Registration emails a 4-digit code. Without this setup, the code is printed in the terminal running `dotnet run` (development only).
-
-1. Use a Gmail account with 2-Step Verification, and create an app password at https://myaccount.google.com/apppasswords. This is not your normal password.
-2. Run this in `Cartificial.Web`, with your own Gmail address. The app password stays invisible while you paste it:
-
-```bash
-dotnet user-secrets set "Email:Username" "YOUR_ADDRESS@gmail.com"
-printf "App password: "; read -rs APP_PASSWORD; echo
-dotnet user-secrets set "Email:Password" "$APP_PASSWORD" > /dev/null; unset APP_PASSWORD
-```
-
-3. Restart the website.
-
-To return to codes in the terminal, run `dotnet user-secrets remove "Email:Password"`.
-
 ## Reset the demo database
 
 Demo discounts expire after 7 days, so reset on the day of the defense. Stop the website first. This **deletes everything** in the demo database and creates it again:

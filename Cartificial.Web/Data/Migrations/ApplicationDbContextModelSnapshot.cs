@@ -38,16 +38,6 @@ namespace Cartificial.Web.Data.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
-                    b.Property<int>("EmailCodeAttempts")
-                        .HasColumnType("int");
-
-                    b.Property<string>("EmailCodeHash")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
-
-                    b.Property<DateTime?>("EmailCodeSentAtUtc")
-                        .HasColumnType("datetime2");
-
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 

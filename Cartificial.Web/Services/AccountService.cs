@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using Cartificial.Web.Data;
 using Cartificial.Web.Models;
 using Cartificial.Web.ViewModels;
@@ -9,50 +8,26 @@ namespace Cartificial.Web.Services;
 
 public class AccountService
 {
-    // A 4-digit code has only 10,000 options, so guessing must be limited.
-    private const int MaxCodeAttempts = 5;
-    private static readonly TimeSpan CodeLifetime = TimeSpan.FromMinutes(10);
-    private static readonly TimeSpan TimeBetweenCodes = TimeSpan.FromMinutes(1);
-
     private readonly ApplicationDbContext _db;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
-    private readonly EmailService _email;
 
     public AccountService(ApplicationDbContext db, UserManager<ApplicationUser> userManager,
-        SignInManager<ApplicationUser> signInManager, EmailService email)
+        SignInManager<ApplicationUser> signInManager)
     {
         _db = db;
         _userManager = userManager;
         _signInManager = signInManager;
-        _email = email;
     }
 
-    // Creates an unconfirmed account and emails a code. The role is always Customer.
+    // Creates the account and logs in. The role is always Customer.
     public async Task<IdentityResult> RegisterCustomerAsync(RegisterViewModel model)
     {
         var email = model.Email.Trim();
         var user = new ApplicationUser { FullName = model.FullName.Trim(), UserName = email, Email = email };
-        var code = SetNewCode(user);
 
         // One transaction, so a user can never be saved without a role.
         await using var transaction = await _db.Database.BeginTransactionAsync();
-
-        // Someone may have typed this email before without confirming it.
-        // That must not block the real owner, so the old attempt is replaced.
-        var existing = await _userManager.FindByEmailAsync(email);
-        if (existing != null && !existing.EmailConfirmed)
-        {
-            if (WasCodeSentRecently(existing))
-            {
-                return IdentityResult.Failed(new IdentityError
-                {
-                    Code = "CodeSentRecently",
-                    Description = "A code was just sent to this email. Log in to enter it, or wait a minute and register again."
-                });
-            }
-            await _userManager.DeleteAsync(existing);
-        }
 
         IdentityResult result;
         try
@@ -78,109 +53,8 @@ public class AccountService
         }
 
         await transaction.CommitAsync();
-
-        if (!await SendCodeAsync(user, code))
-        {
-            await _userManager.DeleteAsync(user); // so the visitor can simply try again
-            return IdentityResult.Failed(new IdentityError
-            {
-                Code = "EmailNotSent",
-                Description = "We could not send the code to this email. Check the address and try again."
-            });
-        }
-        return result;
-    }
-
-    // Checks the code. Returns an error message, or null if the email is now confirmed.
-    public async Task<string?> VerifyEmailAsync(string email, string code)
-    {
-        const string wrongCode = "This code is not correct. Check the email and try again.";
-
-        var user = await _userManager.FindByEmailAsync(email.Trim());
-        if (user == null || user.EmailConfirmed || user.EmailCodeHash == null)
-        {
-            return wrongCode;
-        }
-        if (user.EmailCodeSentAtUtc + CodeLifetime < DateTime.UtcNow)
-        {
-            return "This code has expired. Request a new one.";
-        }
-
-        // Count the attempt before checking the code. One conditional UPDATE,
-        // so many requests at the same moment cannot get extra attempts.
-        var counted = await _db.Users
-            .Where(u => u.Id == user.Id && u.EmailCodeAttempts < MaxCodeAttempts)
-            .ExecuteUpdateAsync(set => set.SetProperty(u => u.EmailCodeAttempts, u => u.EmailCodeAttempts + 1));
-        if (counted == 0)
-        {
-            return "Too many wrong attempts. Request a new code.";
-        }
-
-        var check = _userManager.PasswordHasher.VerifyHashedPassword(user, user.EmailCodeHash, code);
-        if (check == PasswordVerificationResult.Failed)
-        {
-            return wrongCode;
-        }
-
-        user.EmailConfirmed = true;
-        user.EmailCodeHash = null; // a code works only once
-        user.EmailCodeSentAtUtc = null;
-        user.EmailCodeAttempts = 0;
-        var result = await _userManager.UpdateAsync(user);
-        if (!result.Succeeded)
-        {
-            return "The email could not be confirmed. Please try again.";
-        }
-
         await _signInManager.SignInAsync(user, isPersistent: false);
-        return null;
-    }
-
-    public async Task ResendCodeAsync(string email)
-    {
-        var user = await _userManager.FindByEmailAsync(email.Trim());
-        if (user == null || user.EmailConfirmed || WasCodeSentRecently(user))
-        {
-            return;
-        }
-
-        var code = SetNewCode(user);
-        var result = await _userManager.UpdateAsync(user);
-        if (result.Succeeded)
-        {
-            await SendCodeAsync(user, code);
-        }
-    }
-
-    // True only with the correct password, so a stranger learns nothing.
-    public async Task<bool> IsWaitingForCodeAsync(LoginViewModel model)
-    {
-        var user = await _userManager.FindByEmailAsync(model.Email.Trim());
-        return user != null && !user.EmailConfirmed
-            && await _userManager.CheckPasswordAsync(user, model.Password);
-    }
-
-    private static bool WasCodeSentRecently(ApplicationUser user)
-    {
-        return user.EmailCodeSentAtUtc + TimeBetweenCodes > DateTime.UtcNow;
-    }
-
-    // Puts a new code on the user (as a hash) and returns the code itself for the email.
-    private string SetNewCode(ApplicationUser user)
-    {
-        // A secure random number, 0000 to 9999.
-        var code = RandomNumberGenerator.GetInt32(0, 10000).ToString("D4");
-        user.EmailCodeHash = _userManager.PasswordHasher.HashPassword(user, code);
-        user.EmailCodeSentAtUtc = DateTime.UtcNow;
-        user.EmailCodeAttempts = 0;
-        return code;
-    }
-
-    private Task<bool> SendCodeAsync(ApplicationUser user, string code)
-    {
-        return _email.SendAsync(user.Email!, "Your Cartificial code",
-            $"Hello {user.FullName},\n\nYour confirmation code is: {code}\n\n"
-            + "It is valid for 10 minutes. If you did not register at Cartificial, ignore this email.");
+        return result;
     }
 
     // Checks the password and, if it is correct, sends the login cookie.
