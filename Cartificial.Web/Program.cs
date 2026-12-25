@@ -59,7 +59,11 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
         options.SignIn.RequireConfirmedEmail = true; // no login before the emailed code is entered
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders() // creates and checks the token in the "forgot password" link
     .AddClaimsPrincipalFactory<UserClaimsFactory>(); // puts the full name in the login cookie
+
+// The link for a new password works for one hour.
+builder.Services.Configure<DataProtectionTokenProviderOptions>(options => options.TokenLifespan = TimeSpan.FromHours(1));
 
 builder.Services.ConfigureApplicationCookie(options =>
 {

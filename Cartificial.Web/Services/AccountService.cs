@@ -191,6 +191,57 @@ public class AccountService
             + T("It is valid for 10 minutes. If you did not register at Cartificial, ignore this email."));
     }
 
+    // The secret part of the "forgot password" link. Null if no email should be sent:
+    // unknown email, email never confirmed, or a link was sent less than a minute ago.
+    public async Task<string?> CreateResetTokenAsync(string email)
+    {
+        var user = await _userManager.FindByEmailAsync(email.Trim());
+        if (user == null || !user.EmailConfirmed || WasCodeSentRecently(user))
+        {
+            return null;
+        }
+
+        // A confirmed account no longer uses this time for a code, so it limits the links instead.
+        user.EmailCodeSentAtUtc = DateTime.UtcNow;
+        var result = await _userManager.UpdateAsync(user);
+        return result.Succeeded ? await _userManager.GeneratePasswordResetTokenAsync(user) : null;
+    }
+
+    public async Task SendResetLinkAsync(string email, string link)
+    {
+        var user = await _userManager.FindByEmailAsync(email.Trim());
+        if (user == null)
+        {
+            return;
+        }
+
+        await _email.SendAsync(user.Email!, T("Choose a new Cartificial password"),
+            T("Hello {0},", user.FullName) + "\n\n"
+            + T("Open this link to choose a new password:") + "\n\n"
+            + link + "\n\n"
+            + T("The link is valid for one hour and works once. If you did not ask for it, ignore this email: your password stays the same."));
+    }
+
+    // Identity checks the token. A successful change also makes all earlier links invalid.
+    public async Task<IdentityResult> ResetPasswordAsync(ResetPasswordViewModel model)
+    {
+        var user = await _userManager.FindByEmailAsync(model.Email.Trim());
+        if (user == null)
+        {
+            // The same error as for a wrong token, so it does not reveal who has an account.
+            return IdentityResult.Failed(_userManager.ErrorDescriber.InvalidToken());
+        }
+
+        var result = await _userManager.ResetPasswordAsync(user, model.Token, model.Password);
+        if (result.Succeeded)
+        {
+            // Wrong attempts with the old password must not block the new one.
+            await _userManager.SetLockoutEndDateAsync(user, null);
+            await _userManager.ResetAccessFailedCountAsync(user);
+        }
+        return result;
+    }
+
     // Used right after login, to choose the first page.
     public async Task<bool> IsAdministratorAsync(string email)
     {

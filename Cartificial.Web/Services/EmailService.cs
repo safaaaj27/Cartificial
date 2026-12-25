@@ -23,8 +23,10 @@ public class EmailService
         var username = _configuration["Email:Username"];
         var password = _configuration["Email:Password"];
 
-        // The demo customers have invented addresses at example.com. Nobody can read those emails.
-        var isDemoAddress = to.EndsWith("@example.com", StringComparison.OrdinalIgnoreCase);
+        // The demo accounts have invented addresses: customers at example.com, the administrator
+        // at cartificial.example. Nobody can read those emails.
+        var isDemoAddress = to.EndsWith("@example.com", StringComparison.OrdinalIgnoreCase)
+            || to.EndsWith(".example", StringComparison.OrdinalIgnoreCase);
 
         if (isDemoAddress || string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
         {

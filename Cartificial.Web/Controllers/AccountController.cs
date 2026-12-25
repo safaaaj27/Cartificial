@@ -153,6 +153,68 @@ public class AccountController : Controller
         return View(model);
     }
 
+    // GET: /Account/ForgotPassword
+    [HttpGet]
+    public IActionResult ForgotPassword()
+    {
+        return View(new ForgotPasswordViewModel());
+    }
+
+    // POST: /Account/ForgotPassword
+    [HttpPost]
+    public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var token = await _accounts.CreateResetTokenAsync(model.Email);
+        if (token != null)
+        {
+            // A complete address (https://...), because it is opened from an email.
+            var link = Url.Action(nameof(ResetPassword), "Account",
+                new { email = model.Email.Trim(), token }, Request.Scheme)!;
+            await _accounts.SendResetLinkAsync(model.Email, link);
+        }
+
+        // The same answer in every case, so it does not reveal who has an account.
+        TempData["Message"] = T("If this email has an account, a link to choose a new password is on its way. Check the spam folder too. You can request one link per minute.");
+        return RedirectToAction(nameof(Login));
+    }
+
+    // GET: /Account/ResetPassword. The link in the email opens this page.
+    [HttpGet]
+    public IActionResult ResetPassword(string? email, string? token)
+    {
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(token))
+        {
+            return RedirectToAction(nameof(ForgotPassword));
+        }
+        return View(new ResetPasswordViewModel { Email = email, Token = token });
+    }
+
+    // POST: /Account/ResetPassword
+    [HttpPost]
+    public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var result = await _accounts.ResetPasswordAsync(model);
+        if (!result.Succeeded)
+        {
+            AddErrors(result);
+            return View(model);
+        }
+
+        await _accounts.LogoutAsync(); // in case someone was logged in on this browser
+        TempData["Message"] = T("Your password is changed. Log in with the new password.");
+        return RedirectToAction(nameof(Login));
+    }
+
     // POST: /Account/Logout. Not GET, because it changes something.
     [HttpPost]
     public async Task<IActionResult> Logout()
@@ -190,6 +252,10 @@ public class AccountController : Controller
                 case nameof(IdentityErrorDescriber.InvalidUserName):
                     ModelState.AddModelError(nameof(RegisterViewModel.Email),
                         T("The email can contain only English letters, digits and - . _ @ +"));
+                    break;
+                case nameof(IdentityErrorDescriber.InvalidToken):
+                    ModelState.AddModelError(string.Empty,
+                        T("This link is not valid or has expired. Request a new one."));
                     break;
                 case "CodeSentRecently":
                 case "EmailNotSent":

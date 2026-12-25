@@ -558,3 +558,40 @@ Two requests may both see "no review yet" and both try to add one. The unique in
 
 **3. Can a review contain dangerous HTML?**
 It can contain the characters, but Razor shows them as text (`&lt;script&gt;`), so nothing runs. Everybody can read reviews, so only the first name and one letter are shown, for example "Maya H."
+
+## Bonus: forgot password, and the eye icon in password fields
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Controllers/AccountController.cs` | `ForgotPassword` (asks for the email) and `ResetPassword` (the page that the link opens) |
+| `Services/AccountService.cs` | `CreateResetTokenAsync`, `SendResetLinkAsync`, `ResetPasswordAsync` |
+| `Program.cs` | `AddDefaultTokenProviders` lets Identity create reset tokens; they work for one hour |
+| `Views/Account/_ShowPasswordButton.cshtml` | The eye icon, used in login, registration and the new password page |
+| `wwwroot/js/site.js` | A click on the eye changes the field between `type="password"` and `type="text"` |
+
+### How a request flows: a customer forgot the password
+
+1. "Forgot your password?" on the login page opens a form. It is sent to `POST /Account/ForgotPassword`.
+2. If the email belongs to a confirmed account, Identity creates a token. The server emails a link with the email and the token.
+3. The customer sees the same message whether or not the account exists.
+4. The link opens `GET /Account/ResetPassword`. This only shows a form and changes nothing.
+5. `POST /Account/ResetPassword` sends the new password. Identity checks the token and the password rules, and saves a new hash.
+6. Redirect to login with the message "Your password is changed."
+
+### Questions a lecturer might ask
+
+**1. Why do you not email the old password?**
+We cannot: the database has only a hash, and a hash cannot be turned back into the password. Sending a password by email would also be unsafe.
+
+**2. Where is the token saved, and why does the link work only once?**
+It is not saved. Identity encrypts the user ID, the time and the user's `SecurityStamp` into the token. Changing the password changes the `SecurityStamp` in the database, so all earlier links stop matching.
+
+**3. Is showing the password with the eye icon a security problem?**
+It changes only what is on the user's own screen. The password is sent over HTTPS in the same way, and it is never saved as text.
+
+**4. Why is `AllowedHosts` now `localhost`?**
+The link is built from the address of the request. Without this setting, an attacker could send a request with a false Host header, and our email would contain a link to the attacker's site. Now such a request gets 400. A real website would put its own domain there.
+
+**Limit:** the link starts with `https://localhost`, so it opens only on the computer that runs the shop, not on a phone.

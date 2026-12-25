@@ -59,7 +59,7 @@ On the free tier Google may use the questions to improve its products, so do not
 
 ## Send real confirmation emails
 
-Registration emails a 4-digit code. Without this setup, the code is printed in the terminal running `dotnet run` (development only).
+Registration emails a 4-digit code, and "Forgot your password?" emails a link. Without this setup, both are printed in the terminal running `dotnet run` (development only). Emails to the demo accounts are always printed there, because their addresses are invented. The link opens only on the computer that runs the shop.
 
 1. Use a Gmail account with 2-Step Verification, and create an app password at https://myaccount.google.com/apppasswords. This is not your normal password.
 2. Run this in `Cartificial.Web`, with your own Gmail address. The app password stays invisible while you paste it:

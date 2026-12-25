@@ -501,6 +501,33 @@ main > .hero:first-child {
     max-width: 420px;
 }
 
+/* The eye icon sits inside the password field, at its end (left in Hebrew and Arabic). */
+.password-field {
+    position: relative;
+}
+
+.password-field .form-control {
+    padding-inline-end: 2.75rem;
+}
+
+/* Edge would add a second eye of its own. */
+.password-field .form-control::-ms-reveal {
+    display: none;
+}
+
+.show-password {
+    bottom: 0;
+    height: auto;
+    inset-inline-end: 0.4rem;
+    position: absolute;
+    top: 0;
+}
+
+/* The line through the eye means that the password is hidden. */
+.show-password[aria-pressed="true"] .eye-line {
+    display: none;
+}
+
 /* Bootstrap would show an empty red box when there is no error. */
 .validation-summary-valid {
     display: none;

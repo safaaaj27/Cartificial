@@ -300,4 +300,19 @@
   <data name="Your review was deleted." xml:space="preserve"><value>הביקורת שלכם נמחקה.</value></data>
   <data name="You can review a product only after your order with it was delivered." xml:space="preserve"><value>אפשר לכתוב ביקורת על מוצר רק אחרי שההזמנה איתו נמסרה.</value></data>
   <data name="Tell other customers what you think:" xml:space="preserve"><value>ספרו ללקוחות אחרים מה דעתכם:</value></data>
+  <data name="Forgot your password?" xml:space="preserve"><value>שכחת את הסיסמה?</value></data>
+  <data name="Enter your email and we will send you a link to choose a new password." xml:space="preserve"><value>יש להזין את האימייל, ונשלח אליו קישור לבחירת סיסמה חדשה.</value></data>
+  <data name="Send the link" xml:space="preserve"><value>שליחת הקישור</value></data>
+  <data name="Back to login" xml:space="preserve"><value>חזרה להתחברות</value></data>
+  <data name="Choose a new password" xml:space="preserve"><value>בחירת סיסמה חדשה</value></data>
+  <data name="New password" xml:space="preserve"><value>סיסמה חדשה</value></data>
+  <data name="Save the new password" xml:space="preserve"><value>שמירת הסיסמה החדשה</value></data>
+  <data name="Request a new link" xml:space="preserve"><value>בקשת קישור חדש</value></data>
+  <data name="Show password" xml:space="preserve"><value>הצגת הסיסמה</value></data>
+  <data name="Choose a new Cartificial password" xml:space="preserve"><value>בחירת סיסמה חדשה ל-Cartificial</value></data>
+  <data name="Open this link to choose a new password:" xml:space="preserve"><value>יש לפתוח את הקישור הזה כדי לבחור סיסמה חדשה:</value></data>
+  <data name="The link is valid for one hour and works once. If you did not ask for it, ignore this email: your password stays the same." xml:space="preserve"><value>הקישור תקף לשעה אחת ולשימוש חד-פעמי. אם לא ביקשת אותו, אפשר להתעלם מההודעה: הסיסמה לא תשתנה.</value></data>
+  <data name="If this email has an account, a link to choose a new password is on its way. Check the spam folder too. You can request one link per minute." xml:space="preserve"><value>אם יש חשבון עם האימייל הזה, קישור לבחירת סיסמה חדשה בדרך אליו. כדאי לבדוק גם בתיקיית הספאם. אפשר לבקש קישור אחד בדקה.</value></data>
+  <data name="Your password is changed. Log in with the new password." xml:space="preserve"><value>הסיסמה שונתה. אפשר להתחבר עם הסיסמה החדשה.</value></data>
+  <data name="This link is not valid or has expired. Request a new one." xml:space="preserve"><value>הקישור אינו תקין או שתוקפו פג. יש לבקש קישור חדש.</value></data>
 </root>

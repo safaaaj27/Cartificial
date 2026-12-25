@@ -31,6 +31,16 @@ window.addEventListener("pageshow", function (event) {
     }
 });
 
+// The eye icon shows or hides the password in the same field.
+for (const button of document.querySelectorAll("[data-show-password]")) {
+    button.addEventListener("click", function () {
+        const input = button.parentElement.querySelector("input");
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        button.setAttribute("aria-pressed", show);
+    });
+}
+
 // ----- Movement on the home page and in the catalog -----
 const wantsLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

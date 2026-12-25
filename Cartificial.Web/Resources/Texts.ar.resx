@@ -300,4 +300,19 @@
   <data name="Your review was deleted." xml:space="preserve"><value>تم حذف تقييمكم.</value></data>
   <data name="You can review a product only after your order with it was delivered." xml:space="preserve"><value>يمكن تقييم المنتج فقط بعد تسليم الطلب الذي يحتويه.</value></data>
   <data name="Tell other customers what you think:" xml:space="preserve"><value>أخبروا العملاء الآخرين برأيكم:</value></data>
+  <data name="Forgot your password?" xml:space="preserve"><value>هل نسيت كلمة المرور؟</value></data>
+  <data name="Enter your email and we will send you a link to choose a new password." xml:space="preserve"><value>يرجى إدخال بريدك الإلكتروني وسنرسل إليه رابطًا لاختيار كلمة مرور جديدة.</value></data>
+  <data name="Send the link" xml:space="preserve"><value>إرسال الرابط</value></data>
+  <data name="Back to login" xml:space="preserve"><value>العودة إلى تسجيل الدخول</value></data>
+  <data name="Choose a new password" xml:space="preserve"><value>اختيار كلمة مرور جديدة</value></data>
+  <data name="New password" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
+  <data name="Save the new password" xml:space="preserve"><value>حفظ كلمة المرور الجديدة</value></data>
+  <data name="Request a new link" xml:space="preserve"><value>طلب رابط جديد</value></data>
+  <data name="Show password" xml:space="preserve"><value>إظهار كلمة المرور</value></data>
+  <data name="Choose a new Cartificial password" xml:space="preserve"><value>اختيار كلمة مرور جديدة لـ Cartificial</value></data>
+  <data name="Open this link to choose a new password:" xml:space="preserve"><value>يرجى فتح هذا الرابط لاختيار كلمة مرور جديدة:</value></data>
+  <data name="The link is valid for one hour and works once. If you did not ask for it, ignore this email: your password stays the same." xml:space="preserve"><value>الرابط صالح لمدة ساعة واحدة ولاستخدام واحد. إذا لم تطلبه، يمكنك تجاهل هذه الرسالة: لن تتغير كلمة المرور.</value></data>
+  <data name="If this email has an account, a link to choose a new password is on its way. Check the spam folder too. You can request one link per minute." xml:space="preserve"><value>إذا كان لهذا البريد حساب، فسيصله قريبًا رابط لاختيار كلمة مرور جديدة. يرجى التحقق من مجلد الرسائل غير المرغوب فيها أيضًا. يمكن طلب رابط واحد كل دقيقة.</value></data>
+  <data name="Your password is changed. Log in with the new password." xml:space="preserve"><value>تم تغيير كلمة المرور. يمكنك تسجيل الدخول بكلمة المرور الجديدة.</value></data>
+  <data name="This link is not valid or has expired. Request a new one." xml:space="preserve"><value>الرابط غير صالح أو انتهت صلاحيته. يرجى طلب رابط جديد.</value></data>
 </root>
