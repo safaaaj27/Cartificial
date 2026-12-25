@@ -55,6 +55,12 @@ public class TestDatabase : IAsyncLifetime
         return new CheckoutService(db, cart, new PaymentService());
     }
 
+    public AiAssistantService NewAssistant(ApplicationDbContext db, IAiClient ai)
+    {
+        var pricing = new PricingService();
+        return new AiAssistantService(new CatalogService(db, pricing), pricing, ai);
+    }
+
     // Adds a customer whose cart contains one unit of each product.
     public async Task<string> AddCustomerAsync(params Product[] cartProducts)
     {
@@ -105,6 +111,12 @@ public class TestDatabase : IAsyncLifetime
     {
         await using var db = NewContext();
         return await db.CartItems.CountAsync(i => i.Cart.UserId == userId);
+    }
+
+    // One database for all test classes. They share it and run one after another.
+    [CollectionDefinition("Database")]
+    public class DatabaseCollection : ICollectionFixture<TestDatabase>
+    {
     }
 
     private class FakeRequest : IHttpContextAccessor

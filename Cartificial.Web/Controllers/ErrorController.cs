@@ -23,6 +23,10 @@ public class ErrorController : Controller
         };
 
         Response.StatusCode = code; // a friendly page, but still the correct status code
+        if (Request.HasJsonContentType())
+        {
+            return Json(new { message }); // the chat expects JSON, not a page
+        }
         return View(new ErrorViewModel { StatusCode = code, Title = title, Message = message });
     }
 }

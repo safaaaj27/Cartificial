@@ -14,6 +14,7 @@
                 <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">Cartificial</a>
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <a class="btn btn-outline-light btn-sm" asp-area="" asp-controller="Products" asp-action="Index">Products</a>
+                    <a class="btn btn-outline-light btn-sm" asp-area="" asp-controller="Assistant" asp-action="Index">Ask Carti</a>
                     @if (!User.IsInRole(Roles.Administrator))
                     {
                         <a class="btn btn-outline-light btn-sm" asp-area="" asp-controller="Cart" asp-action="Index">Cart</a>

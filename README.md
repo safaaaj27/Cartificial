@@ -36,6 +36,19 @@ dotnet run
 
 The first start creates the tables and the demo data.
 
+## Set the AI key
+
+Carti uses the Google Gemini API (free tier). Create a key at https://aistudio.google.com/apikey, then run this in `Cartificial.Web`. The key stays invisible while you paste it:
+
+```bash
+printf "Gemini API key: "; read -rs AI_KEY; echo
+dotnet user-secrets set "Ai:ApiKey" "$AI_KEY" > /dev/null; unset AI_KEY
+```
+
+Restart the website afterwards. Without a key the shop works, but Carti says it is not available. The model and timeout are in `appsettings.json` under `Ai`.
+
+On the free tier Google may use the questions to improve its products, so do not write personal details in the chat.
+
 ## Reset the demo database
 
 Demo discounts expire after 7 days, so reset on the day of the defense. Stop the website first. This **deletes everything** in the demo database and creates it again:

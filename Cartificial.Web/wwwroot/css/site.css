@@ -36,3 +36,28 @@
 .quantity-input {
     width: 80px;
 }
+
+.chat {
+    max-width: 760px;
+}
+
+#chat-messages {
+    height: 55vh;
+    overflow-y: auto;
+}
+
+.chat-message {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 0.75rem;
+    margin-bottom: 0.75rem;
+    max-width: 90%;
+    overflow-wrap: anywhere;
+    padding: 0.5rem 0.75rem;
+    width: fit-content;
+}
+
+.chat-question-text {
+    background: #e7f0ff;
+    margin-left: auto;
+}

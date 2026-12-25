@@ -9,7 +9,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Cartificial.Tests;
 
-public class CheckoutTests : IClassFixture<TestDatabase>
+[Collection("Database")]
+public class CheckoutTests
 {
     private const string GoodCard = "4242 4242 4242 4242";
     private const string DeclinedCard = "4000 0000 0000 0002";

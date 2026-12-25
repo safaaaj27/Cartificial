@@ -1,0 +1,280 @@
+using Cartificial.Web.Models;
+using Cartificial.Web.Services;
+using Cartificial.Web.ViewModels;
+using Microsoft.EntityFrameworkCore;
+
+namespace Cartificial.Tests;
+
+// Checks what the server does with the AI's reply. The AI is fake, so no internet and no key are needed.
+[Collection("Database")]
+public class AssistantTests
+{
+    private readonly TestDatabase _database;
+
+    public AssistantTests(TestDatabase database)
+    {
+        _database = database;
+    }
+
+    private class FakeAi : IAiClient
+    {
+        public string Reply { get; set; } = string.Empty;
+        public string LastInput { get; private set; } = string.Empty;
+        public Func<Task>? WhileThinking { get; set; }
+
+        public async Task<string> AskAsync(string instructions, string input)
+        {
+            LastInput = input;
+            if (WhileThinking != null)
+            {
+                await WhileThinking();
+            }
+            return Reply;
+        }
+    }
+
+    private static string Reply(string type, string message, params int[] ids)
+    {
+        return $$"""{ "type": "{{type}}", "productIds": [{{string.Join(",", ids)}}], "message": "{{message}}" }""";
+    }
+
+    private async Task<AssistantAnswerViewModel> AskAsync(string question, string reply)
+    {
+        return await AskAsync(question, new FakeAi { Reply = reply });
+    }
+
+    private async Task<AssistantAnswerViewModel> AskAsync(string question, FakeAi ai)
+    {
+        await using var db = _database.NewContext();
+        return await _database.NewAssistant(db, ai).AskAsync(question);
+    }
+
+    private async Task ChangeAsync(Product product, Action<Product> change)
+    {
+        await using var db = _database.NewContext();
+        change(await db.Products.SingleAsync(p => p.Id == product.Id));
+        await db.SaveChangesAsync();
+    }
+
+    [Fact]
+    public async Task ValidRecommendation_ShowsDatabaseValues()
+    {
+        var lamp = await _database.AddProductAsync(price: 40, stock: 5);
+
+        var answer = await AskAsync("A lamp under $50", Reply("recommend", "A good lamp.", lamp.Id));
+
+        var product = Assert.Single(answer.Products);
+        Assert.Equal("recommend", answer.Type);
+        Assert.Equal("A good lamp.", answer.Message);
+        Assert.Equal(lamp.Name, product.Name);
+        Assert.Equal(5, product.Stock);
+        Assert.Contains("40.00", product.Price);
+        Assert.Equal("White", product.Specifications.Single(s => s.Key == "Color").Value);
+    }
+
+    [Fact]
+    public async Task InvalidAndDuplicateIds_AreDropped()
+    {
+        var lamp = await _database.AddProductAsync(price: 40, stock: 5);
+
+        var answer = await AskAsync("A lamp", Reply("recommend", "Two lamps.", 999999, lamp.Id, lamp.Id, -1));
+
+        Assert.Equal(lamp.Id, Assert.Single(answer.Products).Id);
+        Assert.DoesNotContain("Two lamps", answer.Message); // the text may describe a dropped product
+    }
+
+    [Fact]
+    public async Task OnlyInvalidIds_SaysNothingFound()
+    {
+        var answer = await AskAsync("A lamp", Reply("recommend", "Buy this!", 999999));
+
+        Assert.Equal("none", answer.Type);
+        Assert.Equal("No suitable products were found.", answer.Message);
+        Assert.Empty(answer.Products);
+    }
+
+    [Theory]
+    [InlineData("recommend")]
+    [InlineData("answer")]
+    public async Task HiddenAndRemovedProducts_AreNeverSentOrShown(string type)
+    {
+        var hidden = await _database.AddProductAsync(price: 40, stock: 5);
+        var removed = await _database.AddProductAsync(price: 40, stock: 5);
+        await ChangeAsync(hidden, p => p.IsHidden = true);
+        await ChangeAsync(removed, p => p.IsDeleted = true);
+        var ai = new FakeAi { Reply = Reply(type, "Here.", hidden.Id, removed.Id) };
+
+        var answer = await AskAsync("A lamp", ai);
+
+        Assert.Empty(answer.Products);
+        Assert.DoesNotContain(hidden.Name, ai.LastInput);
+        Assert.DoesNotContain(removed.Name, ai.LastInput);
+    }
+
+    [Fact]
+    public async Task ProductHiddenWhileTheAiIsThinking_IsNotShown()
+    {
+        var lamp = await _database.AddProductAsync(price: 40, stock: 5);
+        var ai = new FakeAi
+        {
+            Reply = Reply("recommend", "Here.", lamp.Id),
+            WhileThinking = () => ChangeAsync(lamp, p => p.IsHidden = true)
+        };
+
+        Assert.Empty((await AskAsync("A lamp", ai)).Products);
+    }
+
+    [Fact]
+    public async Task OutOfStock_IsNotRecommended_ButCanBeAnswered()
+    {
+        var lamp = await _database.AddProductAsync(price: 40, stock: 0);
+
+        var recommendation = await AskAsync("A lamp", Reply("recommend", "Here.", lamp.Id));
+        var direct = await AskAsync("Is the lamp in stock?", Reply("answer", "See below.", lamp.Id));
+
+        Assert.Empty(recommendation.Products);
+        Assert.Equal(0, Assert.Single(direct.Products).Stock);
+    }
+
+    [Fact]
+    public async Task OverBudget_IsNotRecommended_AndDiscountCounts()
+    {
+        var expensive = await _database.AddProductAsync(price: 120, stock: 5);
+        var onSale = await _database.AddProductAsync(price: 120, stock: 5);
+        await using (var db = _database.NewContext())
+        {
+            db.Discounts.Add(new Discount
+            {
+                ProductId = onSale.Id,
+                DiscountedPrice = 90,
+                StartsAtUtc = DateTime.UtcNow.AddHours(-1),
+                EndsAtUtc = DateTime.UtcNow.AddDays(1)
+            });
+            await db.SaveChangesAsync();
+        }
+
+        var answer = await AskAsync("A lamp under $100", Reply("recommend", "Here.", expensive.Id, onSale.Id));
+
+        Assert.Equal(onSale.Id, Assert.Single(answer.Products).Id);
+    }
+
+    [Fact]
+    public async Task MoreThanThree_ShowsOnlyThree()
+    {
+        var ids = new List<int>();
+        for (var i = 0; i < 5; i++)
+        {
+            ids.Add((await _database.AddProductAsync(price: 40, stock: 5)).Id);
+        }
+
+        var answer = await AskAsync("Lamps", Reply("recommend", "Here.", ids.ToArray()));
+
+        Assert.Equal(ids.Take(3), answer.Products.Select(p => p.Id));
+    }
+
+    [Fact]
+    public async Task IdThatWasNotSent_IsDropped()
+    {
+        var expensive = await _database.AddProductAsync(price: 5000, stock: 5);
+        await _database.AddProductAsync(price: 40, stock: 5);
+        var ai = new FakeAi { Reply = Reply("answer", "Here.", expensive.Id) };
+
+        // "gift" matches no product name, so only products within the budget are sent.
+        var answer = await AskAsync("A gift under $50", ai);
+
+        Assert.DoesNotContain(expensive.Name, ai.LastInput);
+        Assert.Empty(answer.Products);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("Sorry, I cannot do that.")]
+    [InlineData("{ \"type\": \"recommend\", \"productIds\": [1")]
+    [InlineData("{ \"type\": \"recommend\", \"productIds\": [\"one\"], \"message\": \"x\" }")]
+    [InlineData("{ \"type\": \"delete\", \"productIds\": [], \"message\": \"x\" }")]
+    [InlineData("null")]
+    [InlineData("[]")]
+    public async Task BrokenReply_GivesAReadableError(string reply)
+    {
+        var error = await Assert.ThrowsAsync<AiException>(() => AskAsync("A lamp", reply));
+
+        Assert.Contains("try again", error.Message);
+    }
+
+    [Fact]
+    public async Task Comparison_NeedsExactlyTwoProducts()
+    {
+        var first = await _database.AddProductAsync(price: 40, stock: 5);
+        var second = await _database.AddProductAsync(price: 60, stock: 0);
+        var third = await _database.AddProductAsync(price: 80, stock: 5);
+
+        var two = await AskAsync("Compare lamps", Reply("compare", "The second is larger.", first.Id, second.Id));
+        var one = await AskAsync("Compare lamps", Reply("compare", "x", first.Id, 999999));
+        var three = await AskAsync("Compare lamps", Reply("compare", "x", first.Id, second.Id, third.Id));
+
+        Assert.Equal("compare", two.Type);
+        Assert.Equal(2, two.Products.Count);
+        Assert.Equal("none", one.Type);
+        Assert.Equal("none", three.Type);
+    }
+
+    [Fact]
+    public async Task PriceWrittenByTheAi_IsRemoved()
+    {
+        var lamp = await _database.AddProductAsync(price: 40, stock: 5);
+
+        var answer = await AskAsync("Lamp price?", Reply("answer", "It is bright. It costs $12.50 today! Enjoy.", lamp.Id));
+
+        Assert.Equal("It is bright. Enjoy.", answer.Message);
+        Assert.Contains("40.00", answer.Products[0].Price);
+    }
+
+    [Theory]
+    [InlineData("Both have a 512 GB SSD.")]
+    [InlineData("It lasts 30 hours.")]
+    [InlineData("It has a 13.6-inch screen.")]
+    [InlineData("It weighs 1.24kg.")]
+    [InlineData("There are 14 in stock.")]
+    public async Task SpecificationValueWrittenByTheAi_IsRemoved(string sentence)
+    {
+        var lamp = await _database.AddProductAsync(price: 40, stock: 5);
+
+        var answer = await AskAsync("Tell me about the lamp", Reply("answer", "The iPhone 15 fits. " + sentence, lamp.Id));
+
+        Assert.Equal("The iPhone 15 fits.", answer.Message);
+    }
+
+    [Theory]
+    [InlineData("Laptop under $800 with 16 GB RAM", 799.99, 800)]
+    [InlineData("laptop below 800 dollars", 799, 800)]
+    [InlineData("up to $1,200", 1200, 1200.01)]
+    [InlineData("max 500", 500, 501)]
+    [InlineData("my budget is $300", 300, 301)]
+    [InlineData("$250 or less", 250, 251)]
+    [InlineData("under $1.5k", 1499, 1500)]
+    [InlineData("over $900", 900, 899)]
+    [InlineData("between $300 and $600", 300, 299)]
+    [InlineData("between 300 and 600", 600, 601)]
+    public void PriceLimit_IsUnderstood(string question, decimal allowed, decimal refused)
+    {
+        var limit = PriceLimit.Find(question);
+
+        Assert.True(limit.Allows(allowed));
+        Assert.False(limit.Allows(refused));
+    }
+
+    [Theory]
+    [InlineData("A laptop under 2 kg")]
+    [InlineData("a laptop below 800kg")]
+    [InlineData("at least 16 GB RAM")]
+    [InlineData("Less than 15 inches")]
+    [InlineData("more than 20 hours of battery")]
+    [InlineData("Compare iPhone 15 and Galaxy S24")]
+    public void OtherNumbers_AreNotAPriceLimit(string question)
+    {
+        var limit = PriceLimit.Find(question);
+
+        Assert.Null(limit.Min);
+        Assert.Null(limit.Max);
+    }
+}

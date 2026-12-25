@@ -59,6 +59,8 @@ builder.Services.AddScoped<CatalogService>();
 builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<PaymentService>();
 builder.Services.AddScoped<CheckoutService>();
+builder.Services.AddScoped<AiAssistantService>();
+builder.Services.AddHttpClient<IAiClient, GeminiClient>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<ImageService>();
 builder.Services.AddScoped<ProductAdminService>();

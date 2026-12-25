@@ -225,3 +225,54 @@ Both requests have the same `CheckoutId`, and it has a unique index. The databas
 
 **3. What do you do with the card number?**
 It is only compared with the demo cards in memory. It is not saved in the database, not written to the log, and not sent back to the page after an error. All requests use HTTPS.
+
+## Phase 7: Carti, the AI shopping assistant
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `wwwroot/js/assistant.js` | Sends the question as JSON and shows the answer. Talks only to our server |
+| `Controllers/AssistantController.cs` | Receives the question, returns JSON and the correct status code |
+| `Services/AiAssistantService.cs` | Chooses the products to send, asks the AI once, and checks the reply |
+| `Services/GeminiClient.cs` | The only file that calls the external AI API |
+| `Services/PriceLimit.cs` | Finds a limit such as "under $800" in the question, so the server can check it |
+| `Cartificial.Tests/AssistantTests.cs`, `GeminiClientTests.cs` | Tests with a fake AI |
+
+### How a request flows: "Laptop under $800 with 16 GB RAM"
+
+1. The browser sends `POST /Assistant/Ask` with `{ "question": "..." }` and the antiforgery token in a header.
+2. The controller checks the question: not empty and at most 500 characters. Otherwise it answers 400.
+3. `AiAssistantService` loads the visible products and chooses the relevant ones: here, laptops with a current price under $800.
+4. `GeminiClient` sends the instructions, the question and these products to Google. The API key is in a request header.
+5. The AI returns only JSON: a type, product IDs and a short message.
+6. The server does not trust it. It keeps only IDs that it sent, loads them again from the database, and removes hidden products, out-of-stock products, products over the price limit, and everything after the third.
+7. The browser gets JSON with names, prices, stock and specifications from the database.
+
+### Status codes
+
+| Code | When |
+|---|---|
+| 200 | An answer, also "No suitable products were found" |
+| 400 | Empty, too long or unreadable question |
+| 503 | The AI is unavailable, over its request limit, or its answer cannot be read |
+| 504 | The AI did not answer within 15 seconds |
+
+### Showing an AI failure at the defense
+
+Stop the website and start it with `Ai__SimulateFailure=true dotnet run`. Ask a question: the chat shows an error (503). Then buy a product: the shop still works. Start it normally again with `dotnet run`.
+
+### Questions a lecturer might ask
+
+**1. What if the AI invents a product or a price?**
+An invented product has an ID that we did not send, so it is dropped. Prices, stock and specifications on the screen always come from the database. If the AI writes a price or a value such as "512 GB" in its text, that sentence is removed. In our tests the real AI once mixed up the storage of two laptops, so this check is needed.
+
+**2. Can a visitor trick the AI into changing a price or an order?**
+No. The AI only returns text. It has no connection to the database and no tools, and our code never uses its reply to change anything. The worst result is a strange sentence, which is shown as plain text.
+
+**3. Why does the browser not call the AI directly?**
+The browser would need the API key, and anyone could read it in the Developer Tools. On the server the key stays in user-secrets, and the server can also choose the products and check the reply.
+
+### Known limits
+
+The server checks IDs, visibility, stock and price. It cannot check every feature or every word of the AI's text, such as "good for gaming": there it relies on the AI, and the customer sees the real specifications next to the answer. A price limit is recognized only in English.
