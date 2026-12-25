@@ -1,0 +1,52 @@
+@model List<ProductRowViewModel>
+@{
+    ViewData["Title"] = "Manage products";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Products (@Model.Count)</h1>
+    <a class="btn btn-primary" asp-action="Create">Add product</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td><img src="@product.ImagePath" alt="" class="admin-thumbnail rounded" loading="lazy" /></td>
+                    <td>@product.Name</td>
+                    <td>@product.CategoryName</td>
+                    <td><partial name="_Price" model="product" /></td>
+                    <td class="@(product.IsInStock ? "" : "text-danger fw-bold")">@product.Stock</td>
+                    <td>
+                        @if (product.IsHidden)
+                        {
+                            <span class="badge text-bg-secondary">Hidden</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-success">Visible</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@product.Id">Edit</a>
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Stock" asp-route-id="@product.Id">Stock</a>
+                            <form asp-action="SetHidden" asp-route-id="@product.Id" method="post">
+                                <input type="hidden" name="hidden" value="@(product.IsHidden ? "false" : "true")" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">@(product.IsHidden ? "Show" : "Hide")</button>
+                            </form>
+                            <form asp-action="Remove" asp-route-id="@product.Id" method="post" data-confirm="Remove @product.Name from the shop?">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

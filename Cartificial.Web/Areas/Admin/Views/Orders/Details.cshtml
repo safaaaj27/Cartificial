@@ -1,0 +1,46 @@
+@model Order
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+}
+
+<h1 class="h3">Order #@Model.Id</h1>
+<p>
+    @Model.CreatedAtUtc.ToLocalTime().ToString("MMMM d, yyyy, HH:mm")<br />
+    Customer: <a asp-controller="Customers" asp-action="Details" asp-route-id="@Model.UserId">@Model.User.FullName</a> (@Model.User.Email)
+</p>
+
+<form asp-action="SetStatus" asp-route-id="@Model.Id" method="post" class="d-flex flex-wrap align-items-center gap-2 mb-4">
+    <label for="status">Status:</label>
+    <select id="status" name="status" class="form-select w-auto">
+        @foreach (var status in Enum.GetValues<OrderStatus>())
+        {
+            <option value="@status" selected="@(status == Model.Status)">@status</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-primary">Update status</button>
+</form>
+
+@* Names and prices come from the order itself, so later product changes do not matter. *@
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr><th>Product</th><th>Quantity</th><th>Original price</th><th>Paid price</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.OriginalUnitPrice.ToString("C")</td>
+                    <td>@item.PaidUnitPrice.ToString("C")</td>
+                    <td>@((item.PaidUnitPrice * item.Quantity).ToString("C"))</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr><th colspan="4">Total</th><th>@Model.Total.ToString("C")</th></tr>
+        </tfoot>
+    </table>
+</div>
+<p><a asp-action="Index">Back to orders</a></p>

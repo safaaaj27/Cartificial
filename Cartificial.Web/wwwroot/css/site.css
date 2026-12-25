@@ -22,3 +22,13 @@
     aspect-ratio: 4 / 3;
     object-fit: cover;
 }
+
+.admin-form {
+    max-width: 640px;
+}
+
+.admin-thumbnail {
+    width: 64px;
+    height: 48px;
+    object-fit: cover;
+}

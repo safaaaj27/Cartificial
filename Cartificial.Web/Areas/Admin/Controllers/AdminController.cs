@@ -10,4 +10,9 @@ namespace Cartificial.Web.Areas.Admin.Controllers;
 [Authorize(Roles = Roles.Administrator)]
 public abstract class AdminController : Controller
 {
+    // For small forms that show one message at the top of the page.
+    protected string FirstError()
+    {
+        return ModelState.Values.SelectMany(v => v.Errors).First().ErrorMessage;
+    }
 }

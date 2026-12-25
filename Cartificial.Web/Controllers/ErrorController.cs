@@ -17,6 +17,7 @@ public class ErrorController : Controller
             400 => ("The form could not be sent", "The page may have been open for too long. Go back, refresh it and try again."),
             403 => ("Access denied", "Your account does not have permission to open this page."),
             404 => ("Page not found", "This page does not exist or is no longer available."),
+            413 => ("The file is too large", "Go back and choose an image of at most 2 MB."),
             >= 500 => ("Something went wrong", "The problem is on our side. Please try again in a moment."),
             _ => ("The request could not be completed", "Go back to the home page and try again.")
         };

@@ -4,6 +4,19 @@ document.addEventListener("submit", function (event) {
     if (event.defaultPrevented || event.target.method !== "post") {
         return; // the form was not sent, or it only searches
     }
+    // Do not send a huge file only to have it refused.
+    var input = event.target.querySelector("input[type=file][data-max-bytes]");
+    if (input && input.files.length > 0 && input.files[0].size > Number(input.dataset.maxBytes)) {
+        event.preventDefault();
+        alert("The image is too large. Choose a smaller file.");
+        return;
+    }
+    // A form with data-confirm="question" asks before it is sent.
+    var question = event.target.dataset.confirm;
+    if (question && !confirm(question)) {
+        event.preventDefault();
+        return;
+    }
     var button = event.target.querySelector("button[type=submit]");
     if (button) {
         button.disabled = true;

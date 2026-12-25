@@ -1,0 +1,17 @@
+@model List<OrderRowViewModel>
+@{
+    ViewData["Title"] = "Manage orders";
+    var current = (OrderStatus?)ViewData["Status"];
+}
+
+<h1 class="h3 mb-3">Orders</h1>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a class="btn btn-sm @(current == null ? "btn-secondary" : "btn-outline-secondary")" asp-action="Index">All</a>
+    @foreach (var status in Enum.GetValues<OrderStatus>())
+    {
+        <a class="btn btn-sm @(current == status ? "btn-secondary" : "btn-outline-secondary")" asp-action="Index" asp-route-status="@status">@status</a>
+    }
+</div>
+
+<partial name="_OrderTable" model="Model" />

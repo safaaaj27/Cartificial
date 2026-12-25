@@ -116,3 +116,37 @@ Yes. Filters and sorting use the current price from `PricingService`, not the or
 
 **3. What happens if someone types the address of a hidden product, or SQL in the search box?**
 Hidden and removed products are excluded in the query, so the result is a 404. Search text is sent to SQL Server as a parameter, never joined into the SQL, so it is only text (no SQL injection). Razor also encodes it on the page, so it cannot run as HTML.
+
+## Phase 4: Admin area
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Areas/Admin/Controllers/` | One controller for each subject: products, categories, discounts, orders, customers. All inherit from `AdminController`, which checks the role |
+| `Services/ProductAdminService.cs` | Add, edit, hide, remove, restock and correct stock |
+| `Services/ImageService.cs` | Checks and saves uploaded pictures |
+| `Services/DiscountService.cs` | Discount rules that need the database: lower than the original price, no overlap |
+| `Services/CategoryService.cs`, `OrderService.cs` | Categories; orders and customers |
+| `ViewModels/Admin/` | The forms and their validation messages |
+| `Areas/Admin/Views/Shared/_AdminLayout.cshtml` | The admin menu, inside the normal page layout |
+
+### How a request flows: adding a discount
+
+1. The admin sends `POST /Admin/Discounts/Create`. `[Authorize]` checks the role, and the antiforgery token is checked.
+2. `DiscountCreateViewModel` checks the form: price above 0, end after start, at most 7 days.
+3. `DiscountService` opens a transaction, locks the product row, and checks that the price is lower than the original and no other discount overlaps.
+4. If a rule is broken, the form returns with a message and nothing is saved.
+5. Otherwise the discount is saved, and the browser is redirected to the list (Post/Redirect/Get).
+6. The shop shows the new price at once, because `PricingService` reads discounts from the database on every request.
+
+### Questions a lecturer might ask
+
+**1. Why can't the stock be changed in the product edit form?**
+Imagine the form is open with stock 10, and a customer buys one. Saving the form would write 10 again and lose the sale. Restocking therefore lets the database add: `Stock = Stock + quantity`. A correction works only if the stock is still the number the admin saw.
+
+**2. How do you check an uploaded image?**
+The server checks the size (2 MB) and the first bytes of the file, because a file name and content type can be faked. It creates a random file name itself, so an upload cannot overwrite another file or be saved in a different folder.
+
+**3. What happens to old orders when a product is removed?**
+Nothing. Removing only sets `IsDeleted`, and the order has its own copy of the name and price. For the same reason a category with products, even removed ones, cannot be deleted. The foreign key in the database also prevents it.

@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 
 # macOS
 .DS_Store
+
+# Pictures uploaded by the admin
+Cartificial.Web/wwwroot/images/uploads/

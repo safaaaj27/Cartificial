@@ -52,6 +52,11 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped<PricingService>();
 builder.Services.AddScoped<CatalogService>();
 builder.Services.AddScoped<AccountService>();
+builder.Services.AddScoped<ImageService>();
+builder.Services.AddScoped<ProductAdminService>();
+builder.Services.AddScoped<CategoryService>();
+builder.Services.AddScoped<DiscountService>();
+builder.Services.AddScoped<OrderService>();
 
 var app = builder.Build();
 
@@ -88,6 +93,7 @@ app.UseCookiePolicy(new CookiePolicyOptions
     MinimumSameSitePolicy = SameSiteMode.Lax   // not sent with POST requests from other sites
 });
 
+app.UseStaticFiles();    // pictures uploaded while the site is running
 app.UseRouting();
 app.UseAuthentication(); // Who are you?
 app.UseAuthorization();  // Are you allowed?

@@ -1,0 +1,28 @@
+@model StockPageViewModel
+@{
+    ViewData["Title"] = "Stock";
+}
+
+<h1 class="h3">Stock: @Model.ProductName</h1>
+<p>In stock now: <strong id="stock">@Model.Stock</strong></p>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <form asp-action="Restock" asp-route-id="@Model.ProductId" method="post" class="card card-body h-100">
+            <h2 class="h5">New units arrived</h2>
+            <label for="Quantity" class="form-label">Units to add</label>
+            <input id="Quantity" name="Quantity" inputmode="numeric" class="form-control mb-3" />
+            <button type="submit" class="btn btn-primary">Add to stock</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <form asp-action="CorrectStock" asp-route-id="@Model.ProductId" method="post" class="card card-body h-100">
+            <h2 class="h5">The number is wrong</h2>
+            <input type="hidden" name="ExpectedStock" value="@Model.Stock" />
+            <label for="NewStock" class="form-label">Correct quantity</label>
+            <input id="NewStock" name="NewStock" inputmode="numeric" class="form-control mb-3" />
+            <button type="submit" class="btn btn-outline-primary">Correct stock</button>
+        </form>
+    </div>
+</div>
+<p class="mt-3"><a asp-action="Index">Back to products</a></p>

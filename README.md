@@ -44,6 +44,8 @@ Demo discounts expire after 7 days, so reset on the day of the defense. Stop the
 dotnet run -- --reset-db
 ```
 
+Pictures uploaded in the admin area are saved in `Cartificial.Web/wwwroot/images/uploads`. They are not in git, and a reset does not delete them. After a reset you can delete that folder.
+
 ## Demo accounts
 
 Log in at https://localhost:7240/Account/Login. The admin area is at https://localhost:7240/Admin. Emails: `admin@cartificial.example` (Administrator) and `noa.levi@example.com`, `daniel.cohen@example.com`, `maya.haddad@example.com`, `omar.khalil@example.com` (Customers).

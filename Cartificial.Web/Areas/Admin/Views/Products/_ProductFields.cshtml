@@ -1,0 +1,43 @@
+@model ProductEditViewModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" asp-items='(SelectList)ViewData["Categories"]!' class="form-select">
+            <option value="">Choose...</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Price" class="form-label">Price ($)</label>
+        <input asp-for="Price" type="text" inputmode="decimal" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Specifications" class="form-label"></label>
+    <textarea asp-for="Specifications" class="form-control" rows="7" placeholder="RAM: 16 GB"></textarea>
+    <div class="form-text">One per line, written as Key: Value. The AI assistant uses these facts, so keep them accurate.</div>
+    <span asp-validation-for="Specifications" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Image" class="form-label"></label>
+    @if (Model.CurrentImagePath != null)
+    {
+        <img src="@Model.CurrentImagePath" alt="Current image" class="d-block admin-thumbnail rounded mb-2" />
+    }
+    <input asp-for="Image" class="form-control" accept=".jpg,.jpeg,.png,.webp" data-max-bytes="@Cartificial.Web.Services.ImageService.MaxBytes" />
+    <div class="form-text">JPG, PNG or WebP, at most 2 MB. @(Model.CurrentImagePath != null ? "Leave empty to keep the current image." : "")</div>
+    <span asp-validation-for="Image" class="text-danger"></span>
+</div>

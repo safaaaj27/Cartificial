@@ -1,0 +1,10 @@
+@model CustomerDetailsViewModel
+@{
+    ViewData["Title"] = Model.FullName;
+}
+
+<h1 class="h3">@Model.FullName</h1>
+<p>@Model.Email</p>
+<h2 class="h5">Order history</h2>
+<partial name="_OrderTable" model="Model.Orders" />
+<p><a asp-action="Index">Back to customers</a></p>

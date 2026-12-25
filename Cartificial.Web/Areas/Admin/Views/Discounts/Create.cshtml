@@ -1,0 +1,46 @@
+@model DiscountCreateViewModel
+@{
+    ViewData["Title"] = "Add discount";
+    var products = (List<ProductRowViewModel>)ViewData["Products"]!;
+}
+
+<h1 class="h3 mb-3">Add discount</h1>
+
+<form asp-action="Create" method="post" class="admin-form">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="mb-3">
+        <label asp-for="ProductId" class="form-label"></label>
+        <select asp-for="ProductId" class="form-select">
+            <option value="">Choose...</option>
+            @foreach (var product in products)
+            {
+                <option value="@product.Id">@product.Name (@product.OriginalPrice.ToString("C"))</option>
+            }
+        </select>
+        <span asp-validation-for="ProductId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DiscountedPrice" class="form-label"></label>
+        <input asp-for="DiscountedPrice" type="text" inputmode="decimal" class="form-control" />
+        <span asp-validation-for="DiscountedPrice" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-sm-6 mb-3">
+            <label asp-for="StartsAt" class="form-label"></label>
+            <input asp-for="StartsAt" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+            <span asp-validation-for="StartsAt" class="text-danger"></span>
+        </div>
+        <div class="col-sm-6 mb-3">
+            <label asp-for="EndsAt" class="form-label"></label>
+            <input asp-for="EndsAt" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+            <span asp-validation-for="EndsAt" class="text-danger"></span>
+        </div>
+    </div>
+    <p class="form-text">At most 7 days, and no two discounts on one product at the same time.</p>
+    <button type="submit" class="btn btn-primary">Add discount</button>
+    <a class="btn btn-link" asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
