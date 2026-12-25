@@ -1,19 +1,20 @@
 @{
-    // The admin menu sits inside the normal page layout.
+    // The side menu sits inside the normal page layout.
     Layout = "_Layout";
 }
 
-<ul class="nav nav-pills mb-4">
-    @foreach (var name in new[] { "Dashboard", "Products", "Categories", "Discounts", "Orders", "Customers" })
-    {
-        var isCurrent = ViewContext.RouteData.Values["controller"]?.ToString() == name;
-        <li class="nav-item">
-            <a class="nav-link @(isCurrent ? "active" : "")" asp-area="Admin" asp-controller="@name" asp-action="Index">@name</a>
-        </li>
-    }
-</ul>
-
-@RenderBody()
+<div class="admin-page">
+    <nav class="admin-menu" aria-label="Admin menu">
+        @foreach (var name in new[] { "Dashboard", "Products", "Categories", "Discounts", "Orders", "Customers" })
+        {
+            var isCurrent = ViewContext.RouteData.Values["controller"]?.ToString() == name;
+            <a class="@(isCurrent ? "active" : "")" asp-area="Admin" asp-controller="@name" asp-action="Index">@name</a>
+        }
+    </nav>
+    <div class="admin-content">
+        @RenderBody()
+    </div>
+</div>
 
 @section Scripts {
     @await RenderSectionAsync("Scripts", required: false)

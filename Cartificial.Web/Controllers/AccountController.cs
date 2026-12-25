@@ -76,6 +76,11 @@ public class AccountController : Controller
         var result = await _accounts.LoginAsync(model);
         if (result.Succeeded)
         {
+            // An administrator starts in the admin area, a customer in the shop.
+            if (!Url.IsLocalUrl(model.ReturnUrl) && await _accounts.IsAdministratorAsync(model.Email))
+            {
+                return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
+            }
             return RedirectToLocal(model.ReturnUrl);
         }
 

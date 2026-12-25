@@ -1,7 +1,8 @@
 @{
     // Carti is on every shop page, but not in the admin area.
     var route = ViewContext.RouteData.Values;
-    var showChat = route["area"]?.ToString() != "Admin";
+    var isAdminArea = route["area"]?.ToString() == "Admin";
+    var showChat = !isAdminArea;
     var isChatPage = route["controller"]?.ToString() == "Assistant";
 }
 <!DOCTYPE html>
@@ -14,12 +15,27 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="d-flex flex-column min-vh-100">
+    @if (User.IsInRole(Roles.Administrator) && !isAdminArea)
+    {
+        <div class="admin-bar">
+            You are looking at the shop as administrator.
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Back to the admin area</a>
+        </div>
+    }
     <header>
-        <nav class="site-header">
+        <nav class="site-header @(isAdminArea ? "admin-header" : "")">
             <div class="container-fluid px-3 px-lg-5 header-grid">
                 <div class="d-flex flex-wrap site-links">
-                    <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index">Products</a>
-                    <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index" asp-route-OnSale="true">Sale</a>
+                    @if (isAdminArea)
+                    {
+                        <span class="admin-label">Administrator</span>
+                        <a class="site-link" asp-area="" asp-controller="Home" asp-action="Index">View the shop</a>
+                    }
+                    else
+                    {
+                        <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index">Products</a>
+                        <a class="site-link" asp-area="" asp-controller="Products" asp-action="Index" asp-route-OnSale="true">Sale</a>
+                    }
                 </div>
                 <a class="site-logo" asp-area="" asp-controller="Home" asp-action="Index">Cartificial</a>
                 <div class="d-flex flex-wrap align-items-center site-links site-links-end">
@@ -35,7 +51,7 @@
                     @if (User.Identity?.IsAuthenticated == true)
                     {
                         <span class="site-user">@User.Identity.Name</span>
-                        @if (User.IsInRole(Roles.Administrator))
+                        @if (User.IsInRole(Roles.Administrator) && !isAdminArea)
                         {
                             <a class="site-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin</a>
                         }
@@ -65,6 +81,8 @@
         @RenderBody()
     </main>
 
+    @if (!isAdminArea)
+    {
     <footer class="site-footer">
         <div class="container-fluid px-3 px-lg-5">
             <p class="footer-logo">Cartificial</p>
@@ -77,6 +95,7 @@
             <p class="mb-0">Cartificial - university project, no real purchases</p>
         </div>
     </footer>
+    }
 
     @if (showChat && !isChatPage)
     {

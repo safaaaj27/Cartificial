@@ -311,3 +311,10 @@ The style is inspired by minimalist fashion shops: black on white, square corner
 1. *How does the row move without a visible jump?* The view writes the same list twice. The animation moves the row by exactly the width of one list and then starts again, so the second list stands where the first one was. The copy is hidden from screen readers and the keyboard.
 2. *What about visitors who do not like movement?* "Pause motion" stops everything. If the computer is set to "reduce motion", nothing moves from the start.
 3. *May you use these photos?* Yes. They come from Wikimedia Commons with free licenses, and the site names the author, the license and our changes. For some products the photo shows a very similar model, and the credits page says so.
+
+### The administrator sees a different site
+
+- After login, `AccountController.Login` sends an administrator to `/Admin` and a customer to the shop. If a page asked for the login first, the user goes back to that page.
+- The admin area has a black header and a side menu (`Areas/Admin/Views/Shared/_AdminLayout.cshtml`) and no chat.
+- In the shop, an administrator sees "Edit product" and "Change stock" instead of "Add to Cart" and "Buy Now" (`_BuyButtons.cshtml`), and a black bar that leads back.
+- This is only the look. The protection is `[Authorize(Roles = ...)]` on the controllers: a customer who types `/Admin` gets 403, and an administrator who opens the cart gets 403.

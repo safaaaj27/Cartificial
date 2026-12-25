@@ -60,6 +60,13 @@ public class AccountService
         return result;
     }
 
+    // Used right after login, to choose the first page.
+    public async Task<bool> IsAdministratorAsync(string email)
+    {
+        var user = await _userManager.FindByNameAsync(email.Trim());
+        return user != null && await _userManager.IsInRoleAsync(user, Roles.Administrator);
+    }
+
     // Checks the password and, if it is correct, sends the login cookie.
     public async Task<SignInResult> LoginAsync(LoginViewModel model)
     {

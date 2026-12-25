@@ -635,3 +635,96 @@ main > .hero:first-child {
         bottom: 3rem;
     }
 }
+
+/* The admin area looks different from the shop: a black header and a side menu. */
+.admin-header {
+    background: #111;
+    color: #fff;
+    margin-bottom: 0;
+}
+
+.admin-header .site-logo {
+    color: #fff;
+}
+
+.admin-header .site-user {
+    color: #bbb;
+}
+
+.admin-label {
+    border: 1px solid #fff;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.6rem;
+    text-transform: uppercase;
+}
+
+.admin-menu {
+    background: #efede9;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -1rem 1.5rem;
+    padding: 0.5rem;
+}
+
+.admin-menu a {
+    color: #111;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    padding: 0.8rem 1rem;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.admin-menu a:hover {
+    background: #fff;
+}
+
+.admin-menu a.active {
+    background: #111;
+    color: #fff;
+}
+
+.admin-content {
+    min-width: 0;
+}
+
+@media (min-width: 992px) {
+    .admin-page {
+        display: grid;
+        gap: 3rem;
+        grid-template-columns: 220px 1fr;
+        margin-left: -3rem;
+    }
+
+    .admin-menu {
+        align-content: flex-start;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        margin: 0;
+        min-height: calc(100vh - 75px);
+        padding: 2rem 0;
+    }
+
+    .admin-menu a {
+        padding: 1rem 3rem;
+    }
+
+    .admin-content {
+        padding-top: 2.5rem;
+    }
+}
+
+/* Shown to an administrator who looks at the shop */
+.admin-bar {
+    background: #111;
+    color: #fff;
+    font-size: 0.78rem;
+    padding: 0.6rem 1rem;
+    text-align: center;
+}
+
+.admin-bar a {
+    color: #fff;
+    margin-left: 0.75rem;
+}
