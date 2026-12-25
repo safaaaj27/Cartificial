@@ -38,7 +38,7 @@ h1, h2, h3 {
     font-weight: 400;
 }
 
-h1, .h3, .section-title, .hero-title, .carti-banner h2, .category-name, .site-logo, .footer-logo {
+h1, .h3, .section-title, .hero-title, .carti-banner h2, .category-name, .site-logo, .footer-logo, .error-code {
     font-family: "Cormorant Garamond", Georgia, serif;
     font-variant-numeric: lining-nums;
     letter-spacing: 0;
@@ -727,4 +727,55 @@ main > .hero:first-child {
 .admin-bar a {
     color: #fff;
     margin-left: 0.75rem;
+}
+
+/* On phones every table row becomes a small card, so nothing scrolls sideways.
+   The label comes from the attribute data-label in the view. */
+@media (max-width: 767.98px) {
+    .stack-table thead {
+        display: none;
+    }
+
+    .stack-table tr {
+        border-bottom: 1px solid #ddd;
+        display: block;
+        padding: 0.75rem 0;
+    }
+
+    .stack-table td, .stack-table th {
+        align-items: center;
+        border: 0;
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+        padding: 0.35rem 0;
+    }
+
+    .stack-table tfoot tr {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .stack-table [data-label] {
+        overflow-wrap: anywhere;
+        text-align: right;
+    }
+
+    .stack-table [data-label]::before {
+        color: #6b6b6b;
+        content: attr(data-label);
+        flex-shrink: 0;
+        font-size: 0.75rem;
+        font-weight: 400;
+    }
+
+    .chat-open {
+        height: 56px;
+        width: 56px;
+    }
+}
+
+.error-code {
+    font-size: 6rem;
+    line-height: 1;
 }

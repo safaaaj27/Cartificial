@@ -6,7 +6,7 @@
 <h1 class="h3 mb-3">Checkout</h1>
 
 <div class="table-responsive">
-    <table class="table align-middle">
+    <table class="table align-middle stack-table">
         <thead>
             <tr><th>Product</th><th>Unit price</th><th>Quantity</th><th>Discount</th><th>Total</th></tr>
         </thead>
@@ -15,10 +15,10 @@
             {
                 <tr>
                     <td>@line.Name</td>
-                    <td><partial name="_Price" model="line" /></td>
-                    <td>@line.Quantity</td>
-                    <td>@(line.IsOnSale ? "-" + line.LineDiscount.ToString("C") : "-")</td>
-                    <td class="fw-bold">@line.LineTotal.ToString("C")</td>
+                    <td data-label="Unit price"><partial name="_Price" model="line" /></td>
+                    <td data-label="Quantity">@line.Quantity</td>
+                    <td data-label="Discount">@(line.IsOnSale ? "-" + line.LineDiscount.ToString("C") : "-")</td>
+                    <td data-label="Total" class="fw-bold">@line.LineTotal.ToString("C")</td>
                 </tr>
             }
         </tbody>
@@ -51,6 +51,7 @@ else
             <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
             <input type="hidden" asp-for="CheckoutId" />
             <input type="hidden" asp-for="DisplayedTotal" />
+            <input type="hidden" asp-for="DisplayedItems" />
             <input type="hidden" asp-for="BuyNowProductId" />
             <input type="hidden" asp-for="BuyNowQuantity" />
 

@@ -13,7 +13,7 @@
 else
 {
     <div class="table-responsive">
-        <table class="table align-middle">
+        <table class="table align-middle stack-table">
             <thead>
                 <tr><th>Product</th><th>Unit price</th><th>Quantity</th><th>Discount</th><th>Total</th><th></th></tr>
             </thead>
@@ -42,8 +42,8 @@ else
                         </td>
                         @if (line.IsAvailable)
                         {
-                            <td><partial name="_Price" model="line" /></td>
-                            <td>
+                            <td data-label="Unit price"><partial name="_Price" model="line" /></td>
+                            <td data-label="Quantity">
                                 <form asp-action="Update" method="post" class="d-flex gap-1">
                                     <input type="hidden" name="productId" value="@line.Id" />
                                     <input type="number" name="quantity" value="@line.Quantity" min="1" max="@line.Stock"
@@ -51,8 +51,8 @@ else
                                     <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
                                 </form>
                             </td>
-                            <td>@(line.IsOnSale ? "-" + line.LineDiscount.ToString("C") : "-")</td>
-                            <td class="fw-bold">@line.LineTotal.ToString("C")</td>
+                            <td data-label="Discount">@(line.IsOnSale ? "-" + line.LineDiscount.ToString("C") : "-")</td>
+                            <td data-label="Total" class="fw-bold">@line.LineTotal.ToString("C")</td>
                         }
                         else
                         {

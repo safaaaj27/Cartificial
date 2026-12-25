@@ -15,7 +15,7 @@
 else
 {
     <div class="table-responsive">
-        <table class="table align-middle">
+        <table class="table align-middle stack-table">
             <thead>
                 <tr><th>Product</th><th>Original price</th><th>Discounted price</th><th>Starts</th><th>Ends</th><th>Status</th><th></th></tr>
             </thead>
@@ -24,11 +24,11 @@ else
                 {
                     <tr>
                         <td>@discount.ProductName</td>
-                        <td>@discount.OriginalPrice.ToString("C")</td>
-                        <td>@discount.DiscountedPrice.ToString("C")</td>
-                        <td>@discount.StartsAtUtc.ToLocalTime().ToString("MMM d, yyyy, HH:mm")</td>
-                        <td>@discount.EndsAtUtc.ToLocalTime().ToString("MMM d, yyyy, HH:mm")</td>
-                        <td>@discount.Status</td>
+                        <td data-label="Original price">@discount.OriginalPrice.ToString("C")</td>
+                        <td data-label="Discounted price">@discount.DiscountedPrice.ToString("C")</td>
+                        <td data-label="Starts">@discount.StartsAtUtc.ToLocalTime().ToString("MMM d, yyyy, HH:mm")</td>
+                        <td data-label="Ends">@discount.EndsAtUtc.ToLocalTime().ToString("MMM d, yyyy, HH:mm")</td>
+                        <td data-label="Status">@discount.Status</td>
                         <td>
                             <form asp-action="Delete" asp-route-id="@discount.Id" method="post" data-confirm="Delete this discount?">
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>

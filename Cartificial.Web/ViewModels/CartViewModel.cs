@@ -35,5 +35,8 @@ public class CartViewModel
     public decimal TotalDiscount => Lines.Where(l => l.IsAvailable).Sum(l => l.LineDiscount);
     public decimal Total => Lines.Where(l => l.IsAvailable).Sum(l => l.LineTotal);
 
+    // Products and quantities as a short text, for example "3x1,7x2" (product 3 once, product 7 twice).
+    public string Summary => string.Join(',', Lines.OrderBy(l => l.Id).Select(l => $"{l.Id}x{l.Quantity}"));
+
     public bool HasProblems => Lines.Any(l => l.Problem != null);
 }

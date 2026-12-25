@@ -1,3 +1,4 @@
+using Cartificial.Web.Data;
 using Cartificial.Web.Models;
 using Cartificial.Web.Services;
 using Cartificial.Web.ViewModels;
@@ -170,6 +171,40 @@ public class AssistantTests
         var answer = await AskAsync("Lamps", Reply("recommend", "Here.", ids.ToArray()));
 
         Assert.Equal(ids.Take(3), answer.Products.Select(p => p.Id));
+    }
+
+    // Every kind of product in the question must reach the AI, also with other words or a plural.
+    [Theory]
+    [InlineData("I need a smartwatch and headphones for running", "Smartwatches", "Headphones & Audio")]
+    [InlineData("a watch and a tablet", "Smartwatches", "Tablets & E-readers")]
+    [InlineData("earbuds and a camera", "Headphones & Audio", "Cameras")]
+    [InlineData("a notebook, a mouse and a game console", "Laptops", "Accessories", "Gaming")]
+    [InlineData("an accessory for my phone", "Accessories", "Smartphones")]
+    public async Task EveryMentionedCategory_IsSent(string question, params string[] categories)
+    {
+        var ai = new FakeAi { Reply = Reply("none", "") };
+        await using (var db = _database.NewContext())
+        {
+            foreach (var name in SeedProducts.CreateCategories().Select(c => c.Name))
+            {
+                if (!await db.Categories.AnyAsync(c => c.Name == name))
+                {
+                    db.Products.Add(new Product
+                    {
+                        Name = $"Item {Guid.NewGuid():N}", Description = "x", ImagePath = "/x.jpg",
+                        Specifications = "Color: White", Price = 30, Stock = 5, Category = new Category { Name = name }
+                    });
+                }
+            }
+            await db.SaveChangesAsync();
+        }
+
+        await AskAsync(question, ai);
+
+        using var input = System.Text.Json.JsonDocument.Parse(ai.LastInput);
+        var sent = input.RootElement.GetProperty("products").EnumerateArray()
+            .Select(p => p.GetProperty("category").GetString()).Distinct().Order();
+        Assert.Equal(categories.Order(), sent);
     }
 
     [Fact]

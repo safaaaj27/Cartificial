@@ -16,6 +16,9 @@ public class CheckoutViewModel : IValidatableObject
     // The total the customer saw. It is only compared with the real total, never charged.
     public decimal DisplayedTotal { get; set; }
 
+    // The products and quantities the customer saw, also only compared.
+    public string? DisplayedItems { get; set; }
+
     // Filled only for Buy Now. Empty means the whole cart.
     public int? BuyNowProductId { get; set; }
     public int BuyNowQuantity { get; set; } = 1;

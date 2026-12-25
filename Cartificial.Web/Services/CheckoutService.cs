@@ -10,6 +10,7 @@ public enum CheckoutOutcome
     OrderCreated,
     AlreadyOrdered, // the same checkout was confirmed before
     CannotBuy,      // the cart is empty, or a product is unavailable
+    CartChanged,    // the cart is different from what the page showed
     TotalChanged,   // the customer must confirm the new total
     PaymentFailed
 }
@@ -71,7 +72,15 @@ public class CheckoutService
             return Failed(CheckoutOutcome.CannotBuy, problem);
         }
 
-        if (cart!.Total != form.DisplayedTotal)
+        // For example, the cart was changed in another tab. The total alone could be the same by chance.
+        if (cart!.Summary != form.DisplayedItems)
+        {
+            return Failed(CheckoutOutcome.CartChanged,
+                "Your cart has changed since this page was opened. "
+                + "You were not charged. Check the products and confirm again.");
+        }
+
+        if (cart.Total != form.DisplayedTotal)
         {
             return Failed(CheckoutOutcome.TotalChanged,
                 $"The total has changed from {form.DisplayedTotal:C} to {cart.Total:C}. "

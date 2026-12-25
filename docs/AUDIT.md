@@ -81,3 +81,20 @@ Date: December 25, 2026. Brief: "Introduction to Computer Communications - Proje
 - Safari, Firefox and a real phone. Phone size was tested only in Chrome.
 - The whole README on a really different computer. A fresh copy from git was built without errors on this one.
 - Submission to Moodle. The changes are saved in git on this computer.
+
+# Phase 10: what was fixed
+
+| # | Problem | Result after the fix | How it was tested again |
+|---|---|---|---|
+| 1 | Carti said the shop has no smartwatches | **Fixed.** Category words are matched in the singular, a short list adds other words ("earbuds", "notebook"), and the AI is told that it sees only a part of the shop. | 5 new automated cases; the same question to the real AI |
+| 2 | Checkout compared only the total | **Fixed.** The page also sends the products and quantities it showed (`DisplayedItems`). If the cart is different, nothing is charged. | New automated test; the same steps on the running site |
+| 3 | HTTPS certificate not trusted on this Mac | **Open: needs the owner's computer password.** Run `dotnet dev-certs https --trust`. | - |
+| 4 | Specifications not compared with other sources | **Mostly fixed.** Key numbers (weight, battery, screen or sensor) of 18 products were compared with makers' pages or known review sites. No wrong value was found. The other products, and some values, were not compared. 20 photos still show a similar model, because no free photo of the exact one was found. | Web search; list below |
+| 5 | Demo script; discounts end on December 31, 2026 | **Open: phase 11**, and reset the database on the day of the defense | - |
+| 6 | .NET 10 instead of 6/7/8 | **Open: a question for the lecturer** | - |
+
+**Design:** on phones, table rows are now small cards, so no table is cut off. The order filter buttons and the error pages now use the same style as the rest. 21 pages were checked at a width of 390 pixels in Chrome.
+
+One browser check reported a JavaScript error once and passed in six repeats. The cause was not found. It may be Chrome cancelling the fade between two pages.
+
+**Specifications compared:** Galaxy Watch6, Galaxy Z Flip5 (samsung.com, gsmarena.com); Apple Watch Ultra 2, AirPods Max (apple.com); Canon EOS R50 and R8 (apotelyt.com, photographylife.com); Nikon Z fc and Sony Alpha 7 IV (imaging-resource.com, apotelyt.com: 659 g for the Sony, the shop says 658 g); Fujifilm X-T5 (fujifilm-dsc.com); PlayStation 5 Slim (blog.playstation.com); DualSense (psu.com); Xbox Series X and S (xbox.com, techradar.com); Switch Lite and Pro Controller (nintendo.com); ThinkPad X1 Carbon Gen 11 (lenovo.com); Keychron K2 (keychron.com). Fairphone 4 was compared too (gsmarena.com).

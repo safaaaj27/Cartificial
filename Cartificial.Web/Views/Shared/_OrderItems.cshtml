@@ -2,7 +2,7 @@
 
 @* Names and prices come from the order itself, so later product changes do not matter. *@
 <div class="table-responsive">
-    <table class="table">
+    <table class="table stack-table">
         <thead>
             <tr><th>Product</th><th>Quantity</th><th>Original price</th><th>Paid price</th><th>Total</th></tr>
         </thead>
@@ -11,10 +11,10 @@
             {
                 <tr>
                     <td>@item.ProductName</td>
-                    <td>@item.Quantity</td>
-                    <td>@item.OriginalUnitPrice.ToString("C")</td>
-                    <td>@item.PaidUnitPrice.ToString("C")</td>
-                    <td>@((item.PaidUnitPrice * item.Quantity).ToString("C"))</td>
+                    <td data-label="Quantity">@item.Quantity</td>
+                    <td data-label="Original price">@item.OriginalUnitPrice.ToString("C")</td>
+                    <td data-label="Paid price">@item.PaidUnitPrice.ToString("C")</td>
+                    <td data-label="Total">@((item.PaidUnitPrice * item.Quantity).ToString("C"))</td>
                 </tr>
             }
         </tbody>

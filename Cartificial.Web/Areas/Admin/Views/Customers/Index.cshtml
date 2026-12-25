@@ -6,7 +6,7 @@
 <h1 class="h3 mb-3">Customers (@Model.Count)</h1>
 
 <div class="table-responsive">
-    <table class="table align-middle">
+    <table class="table align-middle stack-table">
         <thead>
             <tr><th>Name</th><th>Email</th><th>Orders</th><th>Total spent</th></tr>
         </thead>
@@ -15,9 +15,9 @@
             {
                 <tr>
                     <td><a asp-action="Details" asp-route-id="@customer.Id">@customer.FullName</a></td>
-                    <td>@customer.Email</td>
-                    <td>@customer.OrderCount</td>
-                    <td>@customer.TotalSpent.ToString("C")</td>
+                    <td data-label="Email">@customer.Email</td>
+                    <td data-label="Orders">@customer.OrderCount</td>
+                    <td data-label="Total spent">@customer.TotalSpent.ToString("C")</td>
                 </tr>
             }
         </tbody>

@@ -37,7 +37,10 @@ public class CheckoutTests
         return Task.Run(async () =>
         {
             await using var db = _database.NewContext();
-            return await _database.NewCheckout(db, userId).ConfirmAsync(form);
+            var checkout = _database.NewCheckout(db, userId);
+            // Like opening the checkout page first: the form remembers which products were shown.
+            form.DisplayedItems ??= (await checkout.LoadAsync(form.BuyNowProductId, form.BuyNowQuantity))?.Summary;
+            return await checkout.ConfirmAsync(form);
         });
     }
 
@@ -195,6 +198,24 @@ public class CheckoutTests
         Assert.Equal(CheckoutOutcome.TotalChanged, result.Outcome);
         Assert.Equal(0, await _database.OrderCountAsync(user));
         Assert.Equal(5, await _database.StockOfAsync(lamp));
+    }
+
+    // The cart was changed in another tab, and the new total is the same by chance.
+    [Fact]
+    public async Task ChangedCart_IsNotCharged_EvenIfTheTotalIsTheSame()
+    {
+        var chair = await _database.AddProductAsync(price: 40, stock: 5);
+        var lamp = await _database.AddProductAsync(price: 40, stock: 5);
+        var user = await _database.AddCustomerAsync(lamp);
+        var form = Form(total: 40);
+        form.DisplayedItems = $"{chair.Id}x1"; // the page showed the chair
+
+        var result = await ConfirmAsync(user, form);
+
+        Assert.Equal(CheckoutOutcome.CartChanged, result.Outcome);
+        Assert.Equal(0, await _database.OrderCountAsync(user));
+        Assert.Equal(5, await _database.StockOfAsync(lamp));
+        Assert.Equal(1, await _database.CartItemCountAsync(user));
     }
 
     [Fact]

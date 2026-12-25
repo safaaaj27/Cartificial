@@ -9,7 +9,7 @@
 </div>
 
 <div class="table-responsive">
-    <table class="table align-middle">
+    <table class="table align-middle stack-table">
         <thead>
             <tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
         </thead>
@@ -19,10 +19,10 @@
                 <tr>
                     <td><img src="@product.ImagePath" alt="" class="admin-thumbnail rounded" loading="lazy" /></td>
                     <td>@product.Name</td>
-                    <td>@product.CategoryName</td>
-                    <td><partial name="_Price" model="product" /></td>
-                    <td class="@(product.IsInStock ? "" : "text-danger fw-bold")">@product.Stock</td>
-                    <td>
+                    <td data-label="Category">@product.CategoryName</td>
+                    <td data-label="Price"><partial name="_Price" model="product" /></td>
+                    <td data-label="Stock" class="@(product.IsInStock ? "" : "text-danger fw-bold")">@product.Stock</td>
+                    <td data-label="Status">
                         @if (product.IsHidden)
                         {
                             <span class="badge text-bg-secondary">Hidden</span>

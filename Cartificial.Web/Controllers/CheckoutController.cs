@@ -52,6 +52,7 @@ public class CheckoutController : Controller
             Cart = cart,
             CheckoutId = Guid.NewGuid(),
             DisplayedTotal = cart.Total,
+            DisplayedItems = cart.Summary,
             BuyNowProductId = productId,
             BuyNowQuantity = quantity
         });
@@ -91,7 +92,7 @@ public class CheckoutController : Controller
             case CheckoutOutcome.CannotBuy:
                 return CannotBuy(form, result.Message);
 
-            default: // TotalChanged or PaymentFailed: stay on the page and allow another try
+            default: // CartChanged, TotalChanged or PaymentFailed: stay on the page and allow another try
                 ModelState.AddModelError(string.Empty, result.Message);
                 return await ShowAgain(form);
         }
@@ -119,9 +120,11 @@ public class CheckoutController : Controller
         }
         form.Cart = cart;
 
-        // Show the new total, not the one that was sent.
+        // Show the new total and products, not the ones that were sent.
         ModelState.Remove(nameof(form.DisplayedTotal));
         form.DisplayedTotal = cart.Total;
+        ModelState.Remove(nameof(form.DisplayedItems));
+        form.DisplayedItems = cart.Summary;
 
         // Never send the card number back to the page. (A password field is always empty.)
         ModelState.SetModelValue(nameof(form.CardNumber), string.Empty, string.Empty);

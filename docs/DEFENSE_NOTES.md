@@ -322,3 +322,20 @@ The style is inspired by minimalist fashion shops: black on white, square corner
 ### The name in the header
 
 `Services/UserClaimsFactory.cs` adds the full name to the login cookie as a claim. The cookie is encrypted by the server, so nobody can change the name in the browser. The header reads the claim, so no database query is needed on every page. Someone who logged in before this change sees the email until the next login.
+
+## Phase 10: fixes after the audit
+
+**Files that matter**
+
+- `Services/AiAssistantService.cs`: `SelectRelevant` chooses which products the AI sees. `Singular` turns "smartwatches" into "smartwatch", and `OtherWords` knows that "earbuds" are headphones.
+- `Services/CheckoutService.cs`: `ConfirmAsync` compares the products and quantities the customer saw with the cart now, and then the total.
+- `ViewModels`: `CartViewModel.Summary` is the short text, for example `3x1,7x2`. `CheckoutViewModel.DisplayedItems` brings it back from the page.
+- `wwwroot/css/site.css`: `.stack-table` turns table rows into cards on phones.
+
+**How a request flows (`POST /Checkout/Confirm` after the cart changed in another tab)**: the form sends the old `DisplayedItems`. The service loads the current cart, sees a different summary, and returns `CartChanged`. No payment is tried. The page opens again with the current products and a message.
+
+**Questions a lecturer might ask**
+
+1. *Can a customer cheat by changing `DisplayedItems` or `DisplayedTotal`?* No. They are only compared. What is bought and charged always comes from the database.
+2. *Why did the AI say something false, and how did you fix it?* It saw only headphones, because our code had not recognized the word "smartwatch". It could not know about the watches. Now the server sends every category in the question.
+3. *Why not send all products every time?* The request stays smaller and the AI has fewer products to mix up. If the server recognizes nothing in the question, it does send all of them.
