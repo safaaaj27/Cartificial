@@ -90,7 +90,7 @@ public class AssistantTests
         var answer = await AskAsync("A lamp", Reply("recommend", "Buy this!", 999999));
 
         Assert.Equal("none", answer.Type);
-        Assert.Equal("No suitable products were found.", answer.Message);
+        Assert.Equal("Oops, no suitable products were found this time!", answer.Message);
         Assert.Empty(answer.Products);
     }
 
@@ -233,7 +233,7 @@ public class AssistantTests
     {
         var error = await Assert.ThrowsAsync<AiException>(() => AskAsync("A lamp", reply));
 
-        Assert.Contains("try again", error.Message);
+        Assert.Contains("ask me again", error.Message);
     }
 
     [Fact]

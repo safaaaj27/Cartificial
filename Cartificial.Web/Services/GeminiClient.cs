@@ -6,7 +6,7 @@ namespace Cartificial.Web.Services;
 // Documentation: https://ai.google.dev/gemini-api/docs/structured-output
 public class GeminiClient : IAiClient
 {
-    private const string Unavailable = "Carti is not available right now. Please try again later. "
+    private const string Unavailable = "Sorry, I can't answer right now. Please try again a bit later. "
         + "You can keep shopping as usual.";
 
     private readonly HttpClient _http;
@@ -49,7 +49,7 @@ public class GeminiClient : IAiClient
             {
                 _logger.LogError("The AI API answered with status {Status}.", (int)response.StatusCode);
                 throw new AiException((int)response.StatusCode == 429
-                    ? "Carti is getting too many questions. Please wait a minute and try again."
+                    ? "Phew, so many questions! Give me a minute and ask me again."
                     : Unavailable);
             }
 
@@ -59,7 +59,7 @@ public class GeminiClient : IAiClient
         catch (OperationCanceledException)
         {
             _logger.LogError("The AI API did not answer in time.");
-            throw new AiException("Carti took too long to answer. Please try again.", isTimeout: true);
+            throw new AiException("Sorry, that took me too long. Please ask me again!", isTimeout: true);
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException)
         {

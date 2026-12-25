@@ -69,7 +69,7 @@ form.addEventListener("submit", async function (event) {
     save({ question: question });
     questionBox.value = "";
     sendButton.disabled = true;
-    const waiting = addMessage("Carti is thinking...", "text-muted");
+    const waiting = addMessage("Carti is looking around the shop...", "text-muted");
 
     try {
         const response = await fetch("/Assistant/Ask", {

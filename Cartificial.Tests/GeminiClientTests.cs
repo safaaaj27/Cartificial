@@ -82,9 +82,9 @@ public class GeminiClientTests
     }
 
     [Theory]
-    [InlineData(HttpStatusCode.InternalServerError, "not available")]
-    [InlineData(HttpStatusCode.BadRequest, "not available")]
-    [InlineData(HttpStatusCode.TooManyRequests, "wait a minute")]
+    [InlineData(HttpStatusCode.InternalServerError, "can't answer right now")]
+    [InlineData(HttpStatusCode.BadRequest, "can't answer right now")]
+    [InlineData(HttpStatusCode.TooManyRequests, "Give me a minute")]
     public async Task ErrorStatus_GivesAReadableMessage(HttpStatusCode status, string expected)
     {
         var error = await Assert.ThrowsAsync<AiException>(() => AskAsync(Server(status)));
