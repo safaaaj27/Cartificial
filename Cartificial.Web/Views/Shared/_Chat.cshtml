@@ -1,0 +1,15 @@
+@* The chat with Carti. Used at the side of every page and on the page /Assistant, never twice on one page. *@
+<p class="text-muted small">
+    Your question is sent to an external AI service, so do not write personal details.
+</p>
+
+<div id="chat-messages" aria-live="polite">
+    <div class="chat-message">Hi, I'm Carti! What are you looking for? For example: "Laptop under $800 with 16 GB RAM".</div>
+</div>
+
+@* assistant.js sends this form as JSON. *@
+<form id="chat-form" method="post" class="d-flex gap-2">
+    @Html.AntiForgeryToken()
+    <input id="chat-question" class="form-control" maxlength="500" autocomplete="off" placeholder="Write a question" aria-label="Your question" />
+    <button type="submit" class="btn btn-primary">Send</button>
+</form>

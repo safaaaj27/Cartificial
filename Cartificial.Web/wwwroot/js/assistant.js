@@ -5,6 +5,59 @@ const form = document.getElementById("chat-form");
 const questionBox = document.getElementById("chat-question");
 const sendButton = form.querySelector("button");
 
+// The conversation is kept in this browser tab, so it stays when the visitor opens another page.
+// It contains questions and answers, for example { question: "..." } or { answer: { ... } }.
+const saved = JSON.parse(sessionStorage.getItem("chat") || "[]");
+for (const item of saved) {
+    if (item.question) {
+        addMessage(item.question, "chat-question-text");
+    } else {
+        showAnswer(item.answer);
+    }
+}
+
+function save(item) {
+    saved.push(item);
+    sessionStorage.setItem("chat", JSON.stringify(saved.slice(-20))); // only the newest messages
+}
+
+// The next person on this computer should not see the conversation.
+document.querySelector("form[action$='/Account/Logout']")?.addEventListener("submit", function () {
+    sessionStorage.removeItem("chat");
+    sessionStorage.removeItem("chat-open");
+});
+
+// The button at the side. It does not exist on the page /Assistant.
+const panel = document.getElementById("chat-panel");
+const openButton = document.getElementById("chat-open");
+if (panel) {
+    openButton.addEventListener("click", () => showPanel(panel.hidden));
+    document.getElementById("chat-close").addEventListener("click", () => showPanel(false));
+    panel.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            showPanel(false);
+        }
+    });
+    if (sessionStorage.getItem("chat-open") && window.innerWidth >= 768) {
+        panel.hidden = false; // it was open on the previous page; on a phone it would cover the new page
+        openButton.setAttribute("aria-expanded", "true");
+        messages.scrollTop = messages.scrollHeight;
+    }
+}
+
+function showPanel(open) {
+    panel.hidden = !open;
+    openButton.setAttribute("aria-expanded", String(open));
+    if (open) {
+        sessionStorage.setItem("chat-open", "yes");
+        messages.scrollTop = messages.scrollHeight;
+        questionBox.focus();
+    } else {
+        sessionStorage.removeItem("chat-open");
+        openButton.focus();
+    }
+}
+
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
     const question = questionBox.value.trim();
@@ -13,6 +66,7 @@ form.addEventListener("submit", async function (event) {
     }
 
     addMessage(question, "chat-question-text");
+    save({ question: question });
     questionBox.value = "";
     sendButton.disabled = true;
     const waiting = addMessage("Carti is thinking...", "text-muted");
@@ -30,6 +84,7 @@ form.addEventListener("submit", async function (event) {
         waiting.remove();
         if (response.ok) {
             showAnswer(answer);
+            save({ answer: answer });
         } else {
             addMessage(answer.message, "text-danger");
         }
@@ -51,13 +106,13 @@ function showAnswer(answer) {
             box.append(createProduct(product));
         }
     }
-    box.scrollIntoView({ block: "nearest" });
+    messages.scrollTop = box.offsetTop - messages.offsetTop;
 }
 
 function addMessage(text, className) {
     const box = create("div", text, "chat-message " + className);
     messages.append(box);
-    box.scrollIntoView({ block: "nearest" });
+    messages.scrollTop = messages.scrollHeight;
     return box;
 }
 

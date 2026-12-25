@@ -285,3 +285,10 @@ The style is inspired by minimalist fashion shops: black on white, square corner
 - `Views/Shared/_Layout.cshtml` has the header and footer of every page.
 - Each category picture on the home page is the picture of its first visible product, from `CatalogService.GetHomePageAsync`.
 - The filters use the HTML element `<details>`, which opens and closes without JavaScript.
+
+### Carti at the side of the page
+
+- `Views/Shared/_ChatButton.cshtml` is the round button and the panel. `_Layout.cshtml` adds it to every shop page, but not to the admin area.
+- `Views/Shared/_Chat.cshtml` is the chat itself. The page `/Assistant` uses the same file.
+- `wwwroot/js/assistant.js` opens and closes the panel. It keeps the conversation in `sessionStorage`: only in this browser tab, and it is deleted at logout. An old answer keeps the price it had when it was given. The cart and checkout always use the current price.
+- The icon `wwwroot/images/carti.svg` was drawn for this project.

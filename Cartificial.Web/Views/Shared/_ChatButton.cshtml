@@ -1,0 +1,13 @@
+@* The round button at the side of the page. It opens and closes the chat. *@
+<section id="chat-panel" class="chat-panel" aria-label="Chat with Carti" hidden>
+    <div class="d-flex align-items-center gap-2 mb-2">
+        <img src="~/images/carti.svg" alt="" width="32" height="32" />
+        <h2 class="h6 mb-0">Carti</h2>
+        <button type="button" id="chat-close" class="btn-close ms-auto" aria-label="Close the chat"></button>
+    </div>
+    <partial name="_Chat" />
+</section>
+
+<button type="button" id="chat-open" class="chat-open" aria-label="Ask Carti, the AI assistant" aria-controls="chat-panel" aria-expanded="false" title="Ask Carti">
+    <img src="~/images/carti.svg" alt="" width="44" height="44" />
+</button>
