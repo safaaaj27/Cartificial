@@ -501,6 +501,33 @@ main > .hero:first-child {
     max-width: 420px;
 }
 
+/* Order status: four steps, with a thick black line for the steps already reached. */
+.order-steps {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0 0 2rem;
+    max-width: 640px;
+    padding: 0;
+}
+
+.order-steps li {
+    border-top: 3px solid #ddd;
+    color: #6b6b6b;
+    flex: 1;
+    font-size: 0.8rem;
+    padding-top: 0.5rem;
+}
+
+.order-steps .done {
+    border-color: #111;
+    color: #111;
+}
+
+.order-steps [aria-current="step"] {
+    font-weight: 700;
+}
+
 /* The eye icon sits inside the password field, at its end (left in Hebrew and Arabic). */
 .password-field {
     position: relative;

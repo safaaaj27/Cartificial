@@ -56,6 +56,23 @@ public class CheckoutService
             .FirstOrDefaultAsync();
     }
 
+    // Fills in the address of the customer's last order, so they do not type it every time.
+    public async Task FillLastAddressAsync(CheckoutViewModel form)
+    {
+        var last = await _db.Orders.AsNoTracking()
+            .Where(o => o.UserId == _cart.UserId && o.ShippingStreet != "")
+            .OrderByDescending(o => o.CreatedAtUtc)
+            .FirstOrDefaultAsync();
+        if (last != null)
+        {
+            form.ShippingName = last.ShippingName;
+            form.ShippingPhone = last.ShippingPhone;
+            form.ShippingStreet = last.ShippingStreet;
+            form.ShippingCity = last.ShippingCity;
+            form.ShippingPostalCode = last.ShippingPostalCode;
+        }
+    }
+
     public async Task<CheckoutResult> ConfirmAsync(CheckoutViewModel form)
     {
         // Load prices, discounts, visibility and stock again. The browser is not trusted.
@@ -115,6 +132,11 @@ public class CheckoutService
             CreatedAtUtc = DateTime.UtcNow,
             Status = OrderStatus.Pending,
             Total = cart.Total,
+            ShippingName = form.ShippingName.Trim(),
+            ShippingPhone = form.ShippingPhone.Trim(),
+            ShippingStreet = form.ShippingStreet.Trim(),
+            ShippingCity = form.ShippingCity.Trim(),
+            ShippingPostalCode = form.ShippingPostalCode?.Trim(),
             Items = lines.Select(l => new OrderItem
             {
                 ProductId = l.Id,

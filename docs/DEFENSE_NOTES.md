@@ -595,3 +595,34 @@ It changes only what is on the user's own screen. The password is sent over HTTP
 The link is built from the address of the request. Without this setting, an attacker could send a request with a false Host header, and our email would contain a link to the attacker's site. Now such a request gets 400. A real website would put its own domain there.
 
 **Limit:** the link starts with `https://localhost`, so it opens only on the computer that runs the shop, not on a phone.
+
+## Bonus: shipping address and order status steps
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `ViewModels/CheckoutViewModel.cs` | The address fields and their rules. The postal code is optional |
+| `Models/Order.cs` | Five `Shipping...` columns. Migration: `ShippingAddress` |
+| `Services/CheckoutService.cs` | Saves the address with the order. `FillLastAddressAsync` suggests the address of the last order |
+| `Views/Shared/_ShippingAddress.cshtml` | Shows the address to the customer and to the administrator |
+| `Views/Orders/_OrderStatus.cshtml` | The four steps: Pending, Processing, Shipped, Delivered |
+
+### How a request flows
+
+1. `GET /Checkout` shows the form. If the customer ordered before, the last address is already filled in.
+2. `POST /Checkout/Confirm` checks the address together with the card. A mistake shows a message next to the field, and nothing is charged.
+3. After the payment, the address is saved in the same `INSERT` as the order, inside the checkout transaction.
+4. The administrator sees the address in `/Admin/Orders/Details/5` and changes the status there.
+5. The customer opens the order again and sees the new step in black.
+
+### Questions a lecturer might ask
+
+**1. Why is the address in the order, and not only in the user's profile?**
+It is a snapshot, like the product name and price. If the customer moves, old orders must still show where they were really sent.
+
+**2. Who can see an address?**
+The customer who made the order, and the administrator. Order queries filter by the current user's ID, so another customer gets 404. The address is never sent to the AI.
+
+**3. What happened to orders from before this feature?**
+The migration gave them an empty address, and the page says "No address was saved with this order."

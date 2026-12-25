@@ -50,7 +50,7 @@ public class CheckoutController : Controller
             return RedirectToAction("Index", "Cart");
         }
 
-        return View(new CheckoutViewModel
+        var form = new CheckoutViewModel
         {
             Cart = cart,
             CheckoutId = Guid.NewGuid(),
@@ -58,7 +58,9 @@ public class CheckoutController : Controller
             DisplayedItems = cart.Summary,
             BuyNowProductId = productId,
             BuyNowQuantity = quantity
-        });
+        };
+        await _checkout.FillLastAddressAsync(form);
+        return View(form);
     }
 
     // POST: /Checkout/Confirm

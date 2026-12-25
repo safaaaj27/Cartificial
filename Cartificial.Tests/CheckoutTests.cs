@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using Cartificial.Web.Controllers;
 using Cartificial.Web.Models;
@@ -27,7 +28,13 @@ public class CheckoutTests
         {
             CheckoutId = checkoutId ?? Guid.NewGuid(),
             DisplayedTotal = total,
-            CardNumber = card
+            CardNumber = card,
+            ExpiryDate = "12/40",
+            SecurityCode = "123",
+            ShippingName = "Tamar Katz",
+            ShippingPhone = "050-555-0199",
+            ShippingStreet = "1 Test Street",
+            ShippingCity = "Haifa"
         };
     }
 
@@ -56,6 +63,45 @@ public class CheckoutTests
         Assert.Equal(4, await _database.StockOfAsync(lamp));
         Assert.Equal(1, await _database.OrderCountAsync(user));
         Assert.Equal(0, await _database.CartItemCountAsync(user));
+    }
+
+    [Fact]
+    public async Task Address_IsSavedWithTheOrder_AndSuggestedOnlyToTheSameCustomer()
+    {
+        var lamp = await _database.AddProductAsync(price: 40, stock: 5);
+        var user = await _database.AddCustomerAsync(lamp);
+        var other = await _database.AddCustomerAsync(lamp);
+        var result = await ConfirmAsync(user, Form(total: 40));
+
+        await using var db = _database.NewContext();
+        var order = await db.Orders.SingleAsync(o => o.Id == result.OrderId);
+        Assert.Equal("1 Test Street", order.ShippingStreet);
+        Assert.Equal("Haifa", order.ShippingCity);
+
+        var next = new CheckoutViewModel();
+        await _database.NewCheckout(db, user).FillLastAddressAsync(next);
+        Assert.Equal("1 Test Street", next.ShippingStreet);
+
+        var stranger = new CheckoutViewModel();
+        await _database.NewCheckout(db, other).FillLastAddressAsync(stranger);
+        Assert.Equal("", stranger.ShippingStreet);
+    }
+
+    [Theory]
+    [InlineData("050-123-4567", "Haifa", null, true)]
+    [InlineData("+972 50 123 4567", "Haifa", "3303139", true)]
+    [InlineData("call me", "Haifa", null, false)]
+    [InlineData("123", "Haifa", null, false)]
+    [InlineData("050-123-4567", "", null, false)]
+    [InlineData("050-123-4567", "Haifa", "!!", false)]
+    public void Address_IsValidated(string phone, string city, string? postalCode, bool isValid)
+    {
+        var form = Form(total: 40);
+        form.ShippingPhone = phone;
+        form.ShippingCity = city;
+        form.ShippingPostalCode = postalCode;
+
+        Assert.Equal(isValid, Validator.TryValidateObject(form, new ValidationContext(form), null, validateAllProperties: true));
     }
 
     // (a) Repeated 20 times, because a race may not show itself the first time.

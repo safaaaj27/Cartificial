@@ -4,10 +4,9 @@
 }
 
 <h1 class="h3">@T("Order {0}", $"#{Model.Id}")</h1>
-<p>
-    @ShowDate(Model.CreatedAtUtc)<br />
-    @T("Status"): <strong id="order-status">@T(Model.Status.ToString())</strong>
-</p>
+<p>@ShowDate(Model.CreatedAtUtc)</p>
+<partial name="_OrderStatus" model="Model" />
+<partial name="_ShippingAddress" model="Model" />
 
 <partial name="_OrderItems" model="Model" />
 @if (Currency.IsShekel)

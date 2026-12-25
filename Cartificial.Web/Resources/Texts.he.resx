@@ -315,4 +315,19 @@
   <data name="If this email has an account, a link to choose a new password is on its way. Check the spam folder too. You can request one link per minute." xml:space="preserve"><value>אם יש חשבון עם האימייל הזה, קישור לבחירת סיסמה חדשה בדרך אליו. כדאי לבדוק גם בתיקיית הספאם. אפשר לבקש קישור אחד בדקה.</value></data>
   <data name="Your password is changed. Log in with the new password." xml:space="preserve"><value>הסיסמה שונתה. אפשר להתחבר עם הסיסמה החדשה.</value></data>
   <data name="This link is not valid or has expired. Request a new one." xml:space="preserve"><value>הקישור אינו תקין או שתוקפו פג. יש לבקש קישור חדש.</value></data>
+  <data name="Shipping address" xml:space="preserve"><value>כתובת למשלוח</value></data>
+  <data name="No address was saved with this order." xml:space="preserve"><value>לא נשמרה כתובת בהזמנה הזאת.</value></data>
+  <data name="Phone" xml:space="preserve"><value>טלפון</value></data>
+  <data name="Recipient name" xml:space="preserve"><value>שם המקבל</value></data>
+  <data name="Street and house number" xml:space="preserve"><value>רחוב ומספר בית</value></data>
+  <data name="City" xml:space="preserve"><value>עיר</value></data>
+  <data name="Postal code (optional)" xml:space="preserve"><value>מיקוד (לא חובה)</value></data>
+  <data name="Enter the name of the person who receives the order." xml:space="preserve"><value>יש להזין את שם מקבל ההזמנה.</value></data>
+  <data name="Enter a phone number for the delivery." xml:space="preserve"><value>יש להזין מספר טלפון למשלוח.</value></data>
+  <data name="The phone number must have 7 to 15 digits, for example 050-123-4567." xml:space="preserve"><value>מספר הטלפון חייב להכיל 7 עד 15 ספרות, לדוגמה ⁦050-123-4567⁩.</value></data>
+  <data name="Enter the street and house number." xml:space="preserve"><value>יש להזין רחוב ומספר בית.</value></data>
+  <data name="The street can have at most 200 characters." xml:space="preserve"><value>הרחוב יכול להכיל עד 200 תווים.</value></data>
+  <data name="Enter the city." xml:space="preserve"><value>יש להזין עיר.</value></data>
+  <data name="The city can have at most 100 characters." xml:space="preserve"><value>שם העיר יכול להכיל עד 100 תווים.</value></data>
+  <data name="The postal code must have 3 to 10 letters or digits." xml:space="preserve"><value>המיקוד חייב להכיל 3 עד 10 אותיות באנגלית או ספרות.</value></data>
 </root>

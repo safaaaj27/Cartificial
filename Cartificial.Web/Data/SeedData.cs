@@ -107,6 +107,15 @@ public static class SeedData
     private static async Task AddOrdersAsync(ApplicationDbContext db, List<Product> products,
         List<ApplicationUser> customers)
     {
+        // Invented addresses, in the same order as the customers.
+        var addresses = new[]
+        {
+            (Phone: "050-555-0101", Street: "12 Herzl Street", City: "Haifa"),
+            (Phone: "050-555-0102", Street: "8 Dizengoff Street", City: "Tel Aviv"),
+            (Phone: "050-555-0103", Street: "25 Ben Gurion Avenue", City: "Haifa"),
+            (Phone: "050-555-0104", Street: "3 Paulus HaShishi Street", City: "Nazareth")
+        };
+
         void Add(int customer, int daysAgo, OrderStatus status, params (string Name, int Quantity)[] lines)
         {
             var items = lines.Select(line =>
@@ -128,6 +137,10 @@ public static class SeedData
                 CheckoutId = Guid.NewGuid(),
                 CreatedAtUtc = DateTime.UtcNow.AddDays(-daysAgo),
                 Status = status,
+                ShippingName = customers[customer].FullName,
+                ShippingPhone = addresses[customer].Phone,
+                ShippingStreet = addresses[customer].Street,
+                ShippingCity = addresses[customer].City,
                 Items = items,
                 Total = items.Sum(i => i.PaidUnitPrice * i.Quantity)
             });

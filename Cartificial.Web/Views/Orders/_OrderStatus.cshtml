@@ -1,0 +1,14 @@
+@model Order
+
+<p>@T("Status"): <strong id="order-status">@T(Model.Status.ToString())</strong></p>
+
+@* A cancelled order goes nowhere, so it has no steps. *@
+@if (Model.Status != OrderStatus.Cancelled)
+{
+    <ol class="order-steps">
+        @foreach (var step in Enum.GetValues<OrderStatus>().Where(s => s != OrderStatus.Cancelled))
+        {
+            <li class="@(step <= Model.Status ? "done" : "")" aria-current="@(step == Model.Status ? "step" : null)">@T(step.ToString())</li>
+        }
+    </ol>
+}

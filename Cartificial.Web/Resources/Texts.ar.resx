@@ -315,4 +315,19 @@
   <data name="If this email has an account, a link to choose a new password is on its way. Check the spam folder too. You can request one link per minute." xml:space="preserve"><value>إذا كان لهذا البريد حساب، فسيصله قريبًا رابط لاختيار كلمة مرور جديدة. يرجى التحقق من مجلد الرسائل غير المرغوب فيها أيضًا. يمكن طلب رابط واحد كل دقيقة.</value></data>
   <data name="Your password is changed. Log in with the new password." xml:space="preserve"><value>تم تغيير كلمة المرور. يمكنك تسجيل الدخول بكلمة المرور الجديدة.</value></data>
   <data name="This link is not valid or has expired. Request a new one." xml:space="preserve"><value>الرابط غير صالح أو انتهت صلاحيته. يرجى طلب رابط جديد.</value></data>
+  <data name="Shipping address" xml:space="preserve"><value>عنوان الشحن</value></data>
+  <data name="No address was saved with this order." xml:space="preserve"><value>لم يتم حفظ عنوان مع هذا الطلب.</value></data>
+  <data name="Phone" xml:space="preserve"><value>الهاتف</value></data>
+  <data name="Recipient name" xml:space="preserve"><value>اسم المستلم</value></data>
+  <data name="Street and house number" xml:space="preserve"><value>الشارع ورقم المنزل</value></data>
+  <data name="City" xml:space="preserve"><value>المدينة</value></data>
+  <data name="Postal code (optional)" xml:space="preserve"><value>الرمز البريدي (اختياري)</value></data>
+  <data name="Enter the name of the person who receives the order." xml:space="preserve"><value>يرجى إدخال اسم مستلم الطلب.</value></data>
+  <data name="Enter a phone number for the delivery." xml:space="preserve"><value>يرجى إدخال رقم هاتف للتوصيل.</value></data>
+  <data name="The phone number must have 7 to 15 digits, for example 050-123-4567." xml:space="preserve"><value>يجب أن يتكون رقم الهاتف من 7 إلى 15 رقمًا، مثل ⁦050-123-4567⁩.</value></data>
+  <data name="Enter the street and house number." xml:space="preserve"><value>يرجى إدخال الشارع ورقم المنزل.</value></data>
+  <data name="The street can have at most 200 characters." xml:space="preserve"><value>يمكن أن يحتوي الشارع على 200 حرف كحد أقصى.</value></data>
+  <data name="Enter the city." xml:space="preserve"><value>يرجى إدخال المدينة.</value></data>
+  <data name="The city can have at most 100 characters." xml:space="preserve"><value>يمكن أن يحتوي اسم المدينة على 100 حرف كحد أقصى.</value></data>
+  <data name="The postal code must have 3 to 10 letters or digits." xml:space="preserve"><value>يجب أن يتكون الرمز البريدي من 3 إلى 10 أحرف إنجليزية أو أرقام.</value></data>
 </root>

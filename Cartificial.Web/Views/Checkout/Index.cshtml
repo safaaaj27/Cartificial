@@ -52,7 +52,6 @@ else
 
 <div class="row g-4">
     <div class="col-md-6">
-        <h2 class="h5">@T("Payment")</h2>
         <form asp-action="Confirm" method="post" autocomplete="off">
             <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
             <input type="hidden" asp-for="CheckoutId" />
@@ -61,6 +60,36 @@ else
             <input type="hidden" asp-for="BuyNowProductId" />
             <input type="hidden" asp-for="BuyNowQuantity" />
 
+            <h2 class="h5">@T("Shipping address")</h2>
+            <div class="mb-3">
+                <label asp-for="ShippingName" class="form-label"></label>
+                <input asp-for="ShippingName" class="form-control" autocomplete="shipping name" />
+                <span asp-validation-for="ShippingName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ShippingPhone" class="form-label"></label>
+                <input asp-for="ShippingPhone" class="form-control" autocomplete="shipping tel" type="tel" dir="ltr" maxlength="30" />
+                <span asp-validation-for="ShippingPhone" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ShippingStreet" class="form-label"></label>
+                <input asp-for="ShippingStreet" class="form-control" autocomplete="shipping street-address" />
+                <span asp-validation-for="ShippingStreet" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label asp-for="ShippingCity" class="form-label"></label>
+                    <input asp-for="ShippingCity" class="form-control" autocomplete="shipping address-level2" />
+                    <span asp-validation-for="ShippingCity" class="text-danger"></span>
+                </div>
+                <div class="col-6 mb-3">
+                    <label asp-for="ShippingPostalCode" class="form-label"></label>
+                    <input asp-for="ShippingPostalCode" class="form-control" autocomplete="shipping postal-code" dir="ltr" maxlength="10" />
+                    <span asp-validation-for="ShippingPostalCode" class="text-danger"></span>
+                </div>
+            </div>
+
+            <h2 class="h5 mt-3">@T("Payment")</h2>
             <div class="mb-3">
                 <label asp-for="CardNumber" class="form-label"></label>
                 <input asp-for="CardNumber" class="form-control" dir="ltr" inputmode="numeric" maxlength="19" autocomplete="off" />

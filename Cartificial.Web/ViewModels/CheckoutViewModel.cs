@@ -24,6 +24,31 @@ public class CheckoutViewModel : IValidatableObject
     public int? BuyNowProductId { get; set; }
     public int BuyNowQuantity { get; set; } = 1;
 
+    [Required(ErrorMessage = "Enter the name of the person who receives the order.")]
+    [StringLength(100, ErrorMessage = "The name can have at most 100 characters.")]
+    [Display(Name = "Recipient name")]
+    public string ShippingName { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Enter a phone number for the delivery.")]
+    [RegularExpression(@"^\+?([0-9][ \-]?){7,15}$", ErrorMessage = "The phone number must have 7 to 15 digits, for example 050-123-4567.")]
+    [StringLength(30, ErrorMessage = "The phone number must have 7 to 15 digits, for example 050-123-4567.")]
+    [Display(Name = "Phone")]
+    public string ShippingPhone { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Enter the street and house number.")]
+    [StringLength(200, ErrorMessage = "The street can have at most 200 characters.")]
+    [Display(Name = "Street and house number")]
+    public string ShippingStreet { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Enter the city.")]
+    [StringLength(100, ErrorMessage = "The city can have at most 100 characters.")]
+    [Display(Name = "City")]
+    public string ShippingCity { get; set; } = string.Empty;
+
+    [RegularExpression(@"^[A-Za-z0-9 \-]{3,10}$", ErrorMessage = "The postal code must have 3 to 10 letters or digits.")]
+    [Display(Name = "Postal code (optional)")]
+    public string? ShippingPostalCode { get; set; }
+
     [Required(ErrorMessage = "Enter the card number.")]
     [RegularExpression(@"^([0-9]{4}[ \-]?){3}[0-9]{4}$", ErrorMessage = "The card number must have 16 digits.")]
     [Display(Name = "Card number")]

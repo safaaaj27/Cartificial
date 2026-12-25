@@ -45,6 +45,14 @@ public class OrderEmailService
             text.AppendLine($"{item.Quantity} x {item.ProductName}: {CurrencyService.ShowDollars(item.PaidUnitPrice * item.Quantity)}");
         }
         text.AppendLine().AppendLine(T("Total") + ": " + KeepTogether(CurrencyService.ShowDollars(order.Total))).AppendLine();
+        if (order.Status != OrderStatus.Cancelled)
+        {
+            text.AppendLine(T("Shipping address") + ":");
+            text.AppendLine(order.ShippingName);
+            text.AppendLine(order.ShippingStreet);
+            text.AppendLine($"{order.ShippingCity} {order.ShippingPostalCode}".Trim());
+            text.AppendLine(T("Phone") + ": " + KeepTogether(order.ShippingPhone)).AppendLine();
+        }
         text.AppendLine(T("Cartificial is a university project. The payment was simulated and no real money was used."));
 
         return await _email.SendAsync(order.User.Email!, T(subject, $"#{order.Id}"), text.ToString());

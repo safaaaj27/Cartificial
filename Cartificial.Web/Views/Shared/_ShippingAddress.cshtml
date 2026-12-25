@@ -1,0 +1,17 @@
+@model Order
+
+@* The address saved in the order itself. Orders from before this feature have none. *@
+<h2 class="h5">@T("Shipping address")</h2>
+@if (Model.ShippingStreet == "")
+{
+    <p class="text-muted">@T("No address was saved with this order.")</p>
+}
+else
+{
+    <address id="shipping-address">
+        <bdi>@Model.ShippingName</bdi><br />
+        <bdi>@Model.ShippingStreet</bdi><br />
+        <bdi>@Model.ShippingCity</bdi> <bdi>@Model.ShippingPostalCode</bdi><br />
+        @T("Phone"): <bdi dir="ltr">@Model.ShippingPhone</bdi>
+    </address>
+}

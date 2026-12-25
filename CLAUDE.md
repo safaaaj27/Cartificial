@@ -43,7 +43,7 @@ The official brief is the project .docx in this folder. If this file and the bri
 - **Product**: name, description, image path, category, price, stock quantity, specifications (plain text, one `Key: Value` per line), IsHidden, IsDeleted
 - **Discount**: product, discounted price, start, end
 - **Cart / CartItem**: owner is a user ID, or a random guest ID stored in a cookie
-- **Order**: user, unique CheckoutId, created date, status (Pending, Processing, Shipped, Delivered), total
+- **Order**: user, unique CheckoutId, created date, status (Pending, Processing, Shipped, Delivered), total, shipping address (name, phone, street, city, postal code)
 - **OrderItem**: order, product ID, quantity, plus a **snapshot** of product name, original unit price and paid unit price
 
 Database constraints: `Stock >= 0`, `Price > 0`, unique index on `Order.CheckoutId`, unique index on cart + product.

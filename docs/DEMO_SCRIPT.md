@@ -48,7 +48,7 @@ Google's free plan allows only a few questions a minute. Wait about 15 seconds b
 
 ## 4. Both payment results and double confirmation
 
-Stay logged in as Maya, with the MacBook in the cart. Use expiry `12/30` and code `123`.
+Stay logged in as Maya, with the MacBook in the cart. Use expiry `12/30` and code `123`. After a database reset, Maya's shipping address is already filled in.
 
 1. **Declined.** Open Checkout and pay with `4000 0000 0000 0002`.
    - **See:** "The card was declined. You were not charged and nothing was ordered." The cart is still full.

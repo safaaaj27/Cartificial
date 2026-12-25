@@ -18,6 +18,18 @@ public class Order
     public OrderStatus Status { get; set; } = OrderStatus.Pending;
     public decimal Total { get; set; }
 
+    // Snapshot: where this order goes. A later order can have another address.
+    [StringLength(100)]
+    public string ShippingName { get; set; } = string.Empty;
+    [StringLength(30)]
+    public string ShippingPhone { get; set; } = string.Empty;
+    [StringLength(200)]
+    public string ShippingStreet { get; set; } = string.Empty;
+    [StringLength(100)]
+    public string ShippingCity { get; set; } = string.Empty;
+    [StringLength(10)]
+    public string? ShippingPostalCode { get; set; }
+
     // Too late once the parcel is on its way.
     public bool CanBeCancelled => Status == OrderStatus.Pending || Status == OrderStatus.Processing;
 
