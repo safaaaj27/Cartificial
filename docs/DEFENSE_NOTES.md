@@ -290,7 +290,7 @@ The style is inspired by minimalist fashion shops: black on white, square corner
 
 - `Views/Shared/_ChatButton.cshtml` is the round button and the panel. `_Layout.cshtml` adds it to every shop page, but not to the admin area.
 - `Views/Shared/_Chat.cshtml` is the chat itself. The page `/Assistant` uses the same file.
-- `wwwroot/js/assistant.js` opens and closes the panel. It keeps the conversation in `sessionStorage`: only in this browser tab, and it is deleted at logout. An old answer keeps the price it had when it was given. The cart and checkout always use the current price.
+- `wwwroot/js/assistant.js` opens and closes the panel. The conversation comes from our database (see "Bonus: Carti in three languages" below). The cart and checkout always use the current price.
 - The icon `wwwroot/images/carti.svg` was drawn for this project.
 
 ### Moving pictures, real photos and the admin dashboard
@@ -460,3 +460,38 @@ It saves something (a cookie), and in this project GET never changes anything. T
 .NET has two settings: `CurrentUICulture` for texts and `CurrentCulture` for numbers. We change only the first one, so numbers in forms are read the same way in every language.
 
 **What is not translated:** product names, descriptions and specifications, and the admin area.
+
+## Bonus: Carti in three languages, with conversation history
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Models/ChatMessage.cs` | One question and its answer. Table `ChatMessages` |
+| `Services/ChatHistoryService.cs` | Finds, saves and deletes the messages of the current visitor |
+| `Services/AiAssistantService.cs` | Sends the last 5 messages with a new question, and recognizes Hebrew and Arabic product words |
+| `Services/PriceLimit.cs` | Finds "עד 3000 שקל" or "أقل من 800 دولار" in a question |
+| `Services/CurrencyService.cs` | Decides if a question is about shekels or dollars |
+| `wwwroot/js/assistant.js` | Loads the conversation when the chat opens |
+
+### How a request flows: "ומה הכי קל מביניהם?" (and which is the lightest?)
+
+1. The browser sends `POST /Assistant/Ask` with only this question. It does not send the old messages, so nobody can invent them.
+2. The server loads the visitor's last 5 messages from the database: by user ID, or by the random ID in the guest cookie.
+3. The products shown in those messages are sent to the AI again, together with the messages and the new question. It is still one AI call.
+4. The AI answers in the language of the question. The server checks the reply as before: known IDs, stock, budget, no figures in the text.
+5. The question, the answer text and the product **IDs** are saved, and the JSON goes to the browser.
+6. On another page the chat asks `GET /Assistant/History`. Prices and stock are read again, so an old answer shows today's price.
+
+### Questions a lecturer might ask
+
+**1. Does the AI itself remember the conversation?**
+No. Every call to the AI starts from zero, like every HTTP request. Our server sends the last messages again each time. We also ask Google not to store the conversation (`store = false`).
+
+**2. Can someone read another customer's conversation?**
+No. There is no ID in the address. The server uses the login cookie, or a random 32-character ID in an HttpOnly cookie. After login the guest's messages move to the account, and after logout the chat is empty.
+
+**3. How does the server check a budget in shekels?**
+It converts the product price to shekels and compares it with the limit in the question. If the question names no currency, the currency the visitor chose is used.
+
+**A bug we fixed:** choosing English or $ a second time gave status 400. Our script disabled the first button of a form while it was being sent, and a disabled button does not send its value. Now the clicked button is disabled a moment later.

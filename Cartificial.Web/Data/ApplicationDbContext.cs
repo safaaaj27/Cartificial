@@ -18,6 +18,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<CartItem> CartItems => Set<CartItem>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder builder)
     {
@@ -82,6 +83,15 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             item.ToTable(t => t.HasCheckConstraint("CK_OrderItems_Quantity", "[Quantity] > 0"));
             item.HasOne(i => i.Product).WithMany()
                 .HasForeignKey(i => i.ProductId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<ChatMessage>(message =>
+        {
+            message.ToTable(t => t.HasCheckConstraint("CK_ChatMessages_Owner",
+                "([UserId] IS NULL AND [GuestId] IS NOT NULL) OR ([UserId] IS NOT NULL AND [GuestId] IS NULL)"));
+            message.HasIndex(m => m.GuestId);
+            message.HasOne(m => m.User).WithMany()
+                .HasForeignKey(m => m.UserId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

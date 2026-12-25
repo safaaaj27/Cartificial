@@ -46,19 +46,26 @@ public class TestDatabase : IAsyncLifetime
         return new ApplicationDbContext(_options);
     }
 
-    public CheckoutService NewCheckout(ApplicationDbContext db, string userId)
+    // A request sent by this logged-in user.
+    public static IHttpContextAccessor NewVisitor(string userId)
     {
         var identity = new ClaimsIdentity(new[] { new Claim(ClaimTypes.NameIdentifier, userId) }, "Test");
-        var request = new FakeRequest { HttpContext = new DefaultHttpContext { User = new ClaimsPrincipal(identity) } };
+        return new FakeRequest { HttpContext = new DefaultHttpContext { User = new ClaimsPrincipal(identity) } };
+    }
+
+    public CheckoutService NewCheckout(ApplicationDbContext db, string userId)
+    {
+        var request = NewVisitor(userId);
         var pricing = new PricingService();
         var cart = new CartService(db, pricing, new CatalogService(db, pricing), request);
         return new CheckoutService(db, cart, new PaymentService(), NewCurrency());
     }
 
-    public AiAssistantService NewAssistant(ApplicationDbContext db, IAiClient ai)
+    public AiAssistantService NewAssistant(ApplicationDbContext db, IAiClient ai,
+        IHttpContextAccessor? visitor = null, string currency = CurrencyService.Dollar)
     {
         var pricing = new PricingService();
-        return new AiAssistantService(new CatalogService(db, pricing), pricing, ai, NewCurrency());
+        return new AiAssistantService(new CatalogService(db, pricing), pricing, ai, NewCurrency(currency), new ChatHistoryService(db, visitor ?? new FakeRequest { HttpContext = new DefaultHttpContext() }));
     }
 
     // Prices for a visitor who chose this currency, at 3.31 shekels per dollar.

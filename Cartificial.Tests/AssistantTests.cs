@@ -312,4 +312,112 @@ public class AssistantTests
         Assert.Null(limit.Min);
         Assert.Null(limit.Max);
     }
+
+    // The numbers are in the currency of the question.
+    [Theory]
+    [InlineData("מחשב נייד עד 3000 שקל", 3000, 3001)]
+    [InlineData("מחשב מתחת ל-800$", 799, 800)]
+    [InlineData("אוזניות פחות מ-500 ש\"ח", 499, 500)]
+    [InlineData("טלפון בין 1000 ל-2000 שקל", 1000, 999)]
+    [InlineData("עד 3 אלף שקל", 3000, 3001)]
+    [InlineData("לא יותר מ-500 שקל", 500, 501)]
+    [InlineData("שעון מעל 700 ₪", 700, 699)]
+    [InlineData("لابتوب أقل من 3000 شيكل", 2999, 3000)]
+    [InlineData("هاتف حتى 800 دولار", 800, 801)]
+    [InlineData("سماعات تحت ٥٠٠ شيكل", 499, 500)]
+    [InlineData("بين 300 و 600 دولار", 600, 601)]
+    [InlineData("under 3000 shekels", 2999, 3000)]
+    public void PriceLimit_IsUnderstood_InHebrewAndArabic(string question, decimal allowed, decimal refused)
+    {
+        PriceLimit_IsUnderstood(question, allowed, refused);
+    }
+
+    [Theory]
+    [InlineData("מחשב עד 2 קילו")]
+    [InlineData("לפחות 16 GB RAM")]
+    [InlineData("سماعات أكثر من 20 ساعة")]
+    [InlineData("لابتوب أقل من 2 كيلو")]
+    public void OtherNumbers_AreNotAPriceLimit_InHebrewAndArabic(string question)
+    {
+        OtherNumbers_AreNotAPriceLimit(question);
+    }
+
+    [Theory]
+    [InlineData("אני מחפש מחשב נייד ואוזניות", "Laptops", "Headphones & Audio")]
+    [InlineData("שעונים חכמים", "Smartwatches")]
+    [InlineData("مصور يحتاج كاميرا ولابتوب", "Cameras", "Laptops")]
+    [InlineData("أريد هاتف", "Smartphones")]
+    public Task EveryMentionedCategory_IsSent_InHebrewAndArabic(string question, params string[] categories)
+    {
+        return EveryMentionedCategory_IsSent(question, categories);
+    }
+
+    // $1000 is 3310 shekels at 3.31.
+    [Theory]
+    [InlineData("A lamp under 3000 shekels", CurrencyService.Dollar, false)]
+    [InlineData("A lamp under 3400 shekels", CurrencyService.Dollar, true)]
+    [InlineData("A lamp under 3000", CurrencyService.Dollar, true)]
+    [InlineData("A lamp under 3000", CurrencyService.Shekel, false)] // the visitor chose shekels
+    [InlineData("A lamp under $3000", CurrencyService.Shekel, true)]
+    public async Task Budget_UsesTheCurrencyOfTheQuestion(string question, string visitorCurrency, bool isFound)
+    {
+        var lamp = await _database.AddProductAsync(price: 1000, stock: 5);
+        await using var db = _database.NewContext();
+        var assistant = _database.NewAssistant(db, new FakeAi { Reply = Reply("recommend", "Here.", lamp.Id) }, currency: visitorCurrency);
+
+        Assert.Equal(isFound ? 1 : 0, (await assistant.AskAsync(question)).Products.Count);
+    }
+
+    [Theory]
+    [InlineData("זה מחשב קל. הוא עולה 3000 שקל.", "זה מחשב קל.")]
+    [InlineData("הסוללה טובה. היא מחזיקה 20 שעות!", "הסוללה טובה.")]
+    [InlineData("هذا خفيف. سعره 900 دولار.", "هذا خفيف.")]
+    public async Task FiguresWrittenByTheAi_AreRemoved_InHebrewAndArabic(string message, string expected)
+    {
+        var lamp = await _database.AddProductAsync(price: 40, stock: 5);
+
+        Assert.Equal(expected, (await AskAsync("Lamp", Reply("answer", message, lamp.Id))).Message);
+    }
+
+    [Fact]
+    public async Task Conversation_IsSaved_AndSentWithTheNextQuestion()
+    {
+        var lamp = await _database.AddProductAsync(price: 5000, stock: 5);
+        var user = TestDatabase.NewVisitor(await _database.AddCustomerAsync());
+        var ai = new FakeAi { Reply = Reply("answer", "A bright lamp.", lamp.Id) };
+        await using var db = _database.NewContext();
+        var assistant = _database.NewAssistant(db, ai, user);
+
+        await assistant.AskAsync("Tell me about " + lamp.Name);
+        await assistant.AskAsync("A gift under $50"); // the lamp does not fit, but it was shown a moment ago
+
+        using var input = System.Text.Json.JsonDocument.Parse(ai.LastInput);
+        var previous = Assert.Single(input.RootElement.GetProperty("previousMessages").EnumerateArray());
+        Assert.Equal("A bright lamp.", previous.GetProperty("answer").GetString());
+        Assert.Contains(lamp.Name, ai.LastInput);
+
+        await ChangeAsync(lamp, p => p.Price = 4000);
+        var history = await assistant.GetHistoryAsync();
+        Assert.Equal(new[] { "Tell me about " + lamp.Name, "A gift under $50" }, history.Select(m => m.Question));
+        Assert.Contains("4,000.00", history[0].Answer.Products.Single().Price); // today's price
+
+        await ChangeAsync(lamp, p => p.IsHidden = true);
+        Assert.Empty((await assistant.GetHistoryAsync())[0].Answer.Products);
+    }
+
+    [Fact]
+    public async Task Conversation_BelongsToOneVisitor()
+    {
+        var first = TestDatabase.NewVisitor(await _database.AddCustomerAsync());
+        var second = TestDatabase.NewVisitor(await _database.AddCustomerAsync());
+        await using var db = _database.NewContext();
+        var ai = new FakeAi { Reply = Reply("none", "Hello.") };
+        await _database.NewAssistant(db, ai, first).AskAsync("My secret question");
+
+        Assert.Empty(await _database.NewAssistant(db, ai, second).GetHistoryAsync());
+        await _database.NewAssistant(db, ai, second).ClearHistoryAsync();
+        Assert.Single(await _database.NewAssistant(db, ai, first).GetHistoryAsync());
+        await _database.NewAssistant(db, ai, first).ClearHistoryAsync();
+        Assert.Empty(await _database.NewAssistant(db, ai, first).GetHistoryAsync());
+    }
 }

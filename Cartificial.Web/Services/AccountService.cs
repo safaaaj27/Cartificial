@@ -19,15 +19,17 @@ public class AccountService
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly CartService _cart;
+    private readonly ChatHistoryService _chat;
     private readonly EmailService _email;
 
     public AccountService(ApplicationDbContext db, UserManager<ApplicationUser> userManager,
-        SignInManager<ApplicationUser> signInManager, CartService cart, EmailService email)
+        SignInManager<ApplicationUser> signInManager, CartService cart, ChatHistoryService chat, EmailService email)
     {
         _db = db;
         _userManager = userManager;
         _signInManager = signInManager;
         _cart = cart;
+        _chat = chat;
         _email = email;
     }
 
@@ -137,6 +139,7 @@ public class AccountService
 
         await _signInManager.SignInAsync(user, isPersistent: false);
         await _cart.MergeGuestCartAsync(user.Id); // what the visitor chose before must not get lost
+        await _chat.MoveGuestChatAsync(user.Id);
         return null;
     }
 
@@ -211,6 +214,7 @@ public class AccountService
             if (user != null && await _userManager.IsInRoleAsync(user, Roles.Customer))
             {
                 await _cart.MergeGuestCartAsync(user.Id);
+                await _chat.MoveGuestChatAsync(user.Id);
             }
         }
         return result;

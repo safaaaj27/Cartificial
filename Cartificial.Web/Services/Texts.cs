@@ -24,6 +24,20 @@ public static class Texts
         return string.Format(T(english), values.Select(v => v is string text ? KeepTogether(text) : v).ToArray());
     }
 
+    // Carti answers in the language of the question, also when the page is in another language.
+    // English letters say nothing: "iPhone 15" can be part of any language, so then the page decides.
+    public static void UseLanguageOf(string text)
+    {
+        if (text.Any(c => c is >= '\u05D0' and <= '\u05EA'))
+        {
+            CultureInfo.CurrentUICulture = new CultureInfo("he");
+        }
+        else if (text.Any(c => c is >= '\u0621' and <= '\u064A'))
+        {
+            CultureInfo.CurrentUICulture = new CultureInfo("ar");
+        }
+    }
+
     // Order dates are stored in UTC and shown in local time, with the month in the visitor's language.
     public static string ShowDate(DateTime utc)
     {

@@ -17,9 +17,17 @@ document.addEventListener("submit", function (event) {
         event.preventDefault();
         return;
     }
-    var button = event.target.querySelector("button[type=submit]");
+    // The clicked button, a moment later: a disabled button would not send its own value (language, currency).
+    var button = event.submitter || event.target.querySelector("button[type=submit]");
     if (button) {
-        button.disabled = true;
+        setTimeout(function () { button.disabled = true; });
+    }
+});
+
+// The Back button can show the old page again, with its button still disabled.
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        document.querySelectorAll("button:disabled").forEach(button => button.disabled = false);
     }
 });
 

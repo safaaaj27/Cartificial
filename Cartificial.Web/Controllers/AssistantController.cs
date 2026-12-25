@@ -22,6 +22,23 @@ public class AssistantController : Controller
         return View();
     }
 
+    // GET: /Assistant/History
+    // The saved conversation of this visitor, as JSON.
+    [HttpGet]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> History()
+    {
+        return Json(await _assistant.GetHistoryAsync());
+    }
+
+    // POST: /Assistant/Clear
+    [HttpPost]
+    public async Task<IActionResult> Clear()
+    {
+        await _assistant.ClearHistoryAsync();
+        return NoContent();
+    }
+
     // POST: /Assistant/Ask
     // JSON in, JSON out. Status codes: 200, 400 (invalid question), 503 (AI unavailable), 504 (AI too slow).
     [HttpPost]
@@ -37,6 +54,7 @@ public class AssistantController : Controller
             return BadRequest(new { message = error });
         }
 
+        UseLanguageOf(model.Question);
         try
         {
             return Json(await _assistant.AskAsync(model.Question.Trim()));

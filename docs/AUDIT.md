@@ -106,3 +106,5 @@ One browser check reported a JavaScript error once and passed in six repeats. Th
 # Bonus: languages and currency
 
 All shop pages, error messages and emails were opened in Hebrew and Arabic by a test that searches for English text left over, at three screen widths, in Chrome. **Not checked:** the quality of the Hebrew and Arabic by a native speaker, and other browsers.
+
+**Carti:** five questions in Hebrew, Arabic and English were asked to the real AI, including follow-up questions, and the answers agreed with the database. Everything else was tested with a fake AI. The free AI can still give a weak answer sometimes.

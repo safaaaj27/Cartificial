@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace Cartificial.Web.Services;
 
@@ -32,6 +33,21 @@ public class CurrencyService
     public bool IsShekel { get; }
     public string Symbol => IsShekel ? "₪" : "$";
     public decimal Rate => IsShekel ? _shekelsPerDollar : 1;
+
+    // The currency of the prices in a question to Carti: the one that is named, or else the visitor's choice.
+    public bool IsShekelQuestion(string question)
+    {
+        if (Regex.IsMatch(question, @"₪|shekel|\b(nis|ils)\b|שקל|ש[""״]?ח(?!\p{L})|شيكل|شيقل|شواكل", RegexOptions.IgnoreCase))
+        {
+            return true;
+        }
+        return IsShekel && !Regex.IsMatch(question, @"\$|dollar|\busd\b|דולר|دولار", RegexOptions.IgnoreCase);
+    }
+
+    public decimal ToShekels(decimal dollars)
+    {
+        return Math.Round(dollars * _shekelsPerDollar, 2, MidpointRounding.AwayFromZero);
+    }
 
     // 100 becomes "$100.00" or "₪331.00".
     public string Show(decimal dollars)

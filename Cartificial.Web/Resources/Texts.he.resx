@@ -59,6 +59,7 @@
   <data name="Create an account" xml:space="preserve"><value>יצירת חשבון</value></data>
   <data name="Currency" xml:space="preserve"><value>מטבע</value></data>
   <data name="Date" xml:space="preserve"><value>תאריך</value></data>
+  <data name="Delete this conversation" xml:space="preserve"><value>מחיקת השיחה</value></data>
   <data name="Delivered" xml:space="preserve"><value>נמסרה</value></data>
   <data name="Discount" xml:space="preserve"><value>הנחה</value></data>
   <data name="Discover" xml:space="preserve"><value>לגלות עוד</value></data>
@@ -86,7 +87,7 @@
   <data name="Headphones &amp; Audio" xml:space="preserve"><value>אוזניות ושמע</value></data>
   <data name="Hello {0}," xml:space="preserve"><value>שלום {0},</value></data>
   <data name="Here's what I found for you:" xml:space="preserve"><value>הנה מה שמצאתי בשבילך:</value></data>
-  <data name="Hey, I'm Carti, your shopping buddy! 👋 Tell me what you need, like &quot;a laptop under $800 with 16 GB RAM&quot;, and I'll go look for it." xml:space="preserve"><value>היי, אני Carti, החבר שלך לקניות! 👋 אפשר לכתוב לי מה מחפשים, ואני אלך לחפש. כרגע אני מבין הכי טוב אנגלית.</value></data>
+  <data name="Hey, I'm Carti, your shopping buddy! 👋 Tell me what you need, like &quot;a laptop under $800 with 16 GB RAM&quot;, and I'll go look for it." xml:space="preserve"><value>היי, אני Carti, החבר שלכם לקניות! 👋 ספרו לי מה אתם צריכים, למשל "מחשב נייד עד 3000 ש&quot;ח עם 16 GB RAM", ואני אלך לחפש.</value></data>
   <data name="Home" xml:space="preserve"><value>דף הבית</value></data>
   <data name="I compare two products at a time. Tell me both names and I'm on it!" xml:space="preserve"><value>אני משווה בין שני מוצרים בכל פעם. כתבו לי את שני השמות ואני על זה!</value></data>
   <data name="If this email is waiting for confirmation, a new code is on its way. You can request one code per minute." xml:space="preserve"><value>אם כתובת זו ממתינה לאישור, קוד חדש בדרך אליה. אפשר לבקש קוד אחד בדקה.</value></data>
@@ -216,6 +217,7 @@
   <data name="The shop could not be reached. Check your connection and try again." xml:space="preserve"><value>אין חיבור לחנות. יש לבדוק את החיבור לאינטרנט ולנסות שוב.</value></data>
   <data name="The total has changed from {0} to {1}. You were not charged. Check the new total and confirm again." xml:space="preserve"><value>הסכום השתנה מ-{0} ל-{1}. לא חויבת. יש לבדוק את הסכום החדש ולאשר שוב.</value></data>
   <data name="The two passwords do not match." xml:space="preserve"><value>שתי הסיסמאות אינן זהות.</value></data>
+  <data name="The shop saves the conversation, so you can continue it later." xml:space="preserve"><value>החנות שומרת את השיחה כדי שאפשר יהיה להמשיך אותה אחר כך.</value></data>
   <data name="This card has expired." xml:space="preserve"><value>תוקף הכרטיס פג.</value></data>
   <data name="This code has expired. Request a new one." xml:space="preserve"><value>תוקף הקוד פג. יש לבקש קוד חדש.</value></data>
   <data name="This code is not correct. Check the email and try again." xml:space="preserve"><value>הקוד שגוי. יש לבדוק את האימייל ולנסות שוב.</value></data>

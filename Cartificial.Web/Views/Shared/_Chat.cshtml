@@ -1,6 +1,8 @@
 @* The chat with Carti. Used at the side of every page and on the page /Assistant, never twice on one page. *@
 <p class="text-muted small">
     @T("Your question is sent to an external AI service, so do not write personal details.")
+    @T("The shop saves the conversation, so you can continue it later.")
+    <button type="button" id="chat-clear" class="btn btn-link btn-sm p-0" hidden>@T("Delete this conversation")</button>
 </p>
 
 <div id="chat-messages" aria-live="polite">

@@ -59,6 +59,7 @@
   <data name="Create an account" xml:space="preserve"><value>إنشاء حساب</value></data>
   <data name="Currency" xml:space="preserve"><value>العملة</value></data>
   <data name="Date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Delete this conversation" xml:space="preserve"><value>حذف المحادثة</value></data>
   <data name="Delivered" xml:space="preserve"><value>تم التسليم</value></data>
   <data name="Discount" xml:space="preserve"><value>الخصم</value></data>
   <data name="Discover" xml:space="preserve"><value>اكتشف المزيد</value></data>
@@ -86,7 +87,7 @@
   <data name="Headphones &amp; Audio" xml:space="preserve"><value>سماعات وصوتيات</value></data>
   <data name="Hello {0}," xml:space="preserve"><value>مرحبًا {0}،</value></data>
   <data name="Here's what I found for you:" xml:space="preserve"><value>إليك ما وجدته لك:</value></data>
-  <data name="Hey, I'm Carti, your shopping buddy! 👋 Tell me what you need, like &quot;a laptop under $800 with 16 GB RAM&quot;, and I'll go look for it." xml:space="preserve"><value>مرحبًا، أنا Carti، رفيقك في التسوق! 👋 اكتب لي ما تبحث عنه وسأبحث عنه. حاليًا أفهم الإنجليزية أكثر من غيرها.</value></data>
+  <data name="Hey, I'm Carti, your shopping buddy! 👋 Tell me what you need, like &quot;a laptop under $800 with 16 GB RAM&quot;, and I'll go look for it." xml:space="preserve"><value>مرحبًا، أنا Carti، رفيقكم في التسوق! 👋 أخبروني بما تحتاجون، مثل "لابتوب أقل من 3000 شيكل مع 16 GB RAM"، وسأبحث لكم عنه.</value></data>
   <data name="Home" xml:space="preserve"><value>الرئيسية</value></data>
   <data name="I compare two products at a time. Tell me both names and I'm on it!" xml:space="preserve"><value>أقارن بين منتجين في كل مرة. اكتبوا لي الاسمين وسأبدأ فورًا!</value></data>
   <data name="If this email is waiting for confirmation, a new code is on its way. You can request one code per minute." xml:space="preserve"><value>إذا كان هذا البريد بانتظار التأكيد، فسيصله رمز جديد قريبًا. يمكن طلب رمز واحد كل دقيقة.</value></data>
@@ -216,6 +217,7 @@
   <data name="The shop could not be reached. Check your connection and try again." xml:space="preserve"><value>تعذر الاتصال بالمتجر. يرجى التحقق من الاتصال والمحاولة مرة أخرى.</value></data>
   <data name="The total has changed from {0} to {1}. You were not charged. Check the new total and confirm again." xml:space="preserve"><value>تغير المجموع من {0} إلى {1}. لم يتم خصم أي مبلغ. يرجى مراجعة المجموع الجديد والتأكيد مرة أخرى.</value></data>
   <data name="The two passwords do not match." xml:space="preserve"><value>كلمتا المرور غير متطابقتين.</value></data>
+  <data name="The shop saves the conversation, so you can continue it later." xml:space="preserve"><value>يحفظ المتجر المحادثة لكي يمكن متابعتها لاحقًا.</value></data>
   <data name="This card has expired." xml:space="preserve"><value>انتهت صلاحية هذه البطاقة.</value></data>
   <data name="This code has expired. Request a new one." xml:space="preserve"><value>انتهت صلاحية الرمز. يرجى طلب رمز جديد.</value></data>
   <data name="This code is not correct. Check the email and try again." xml:space="preserve"><value>الرمز غير صحيح. يرجى مراجعة البريد الإلكتروني والمحاولة مرة أخرى.</value></data>

@@ -18,6 +18,13 @@ public class AssistantAnswerViewModel
     public List<AssistantProductViewModel> Products { get; set; } = new();
 }
 
+// One question and answer of the saved conversation.
+public class ChatMessageViewModel
+{
+    public string Question { get; set; } = string.Empty;
+    public AssistantAnswerViewModel Answer { get; set; } = new();
+}
+
 // Every value here comes from the database, never from the AI.
 public class AssistantProductViewModel
 {

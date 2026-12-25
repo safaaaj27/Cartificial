@@ -6,25 +6,42 @@ const questionBox = document.getElementById("chat-question");
 const sendButton = form.querySelector("button");
 const texts = form.dataset; // translated by the server
 
-// The conversation is kept in this browser tab, so it stays when the visitor opens another page.
-// It contains questions and answers, for example { question: "..." } or { answer: { ... } }.
-const saved = JSON.parse(sessionStorage.getItem("chat") || "[]");
-for (const item of saved) {
-    if (item.question) {
-        addMessage(item.question, "chat-question-text");
-    } else {
-        showAnswer(item.answer);
+// The conversation is saved on our server. It is loaded once, when the chat is opened.
+const clearButton = document.getElementById("chat-clear");
+let historyLoading = null;
+
+function loadHistory() {
+    historyLoading ??= fetch("/Assistant/History")
+        .then(response => response.json())
+        .then(function (items) {
+            for (const item of items) {
+                addMessage(item.question, "chat-question-text");
+                showAnswer(item.answer);
+            }
+            clearButton.hidden = items.length === 0;
+            messages.scrollTop = messages.scrollHeight;
+        })
+        .catch(function () { }); // without the old messages the chat still works
+    return historyLoading;
+}
+
+clearButton.addEventListener("click", async function () {
+    const response = await fetch("/Assistant/Clear", { method: "POST", headers: { "RequestVerificationToken": token() } });
+    if (response.ok) {
+        // The first message is the greeting.
+        while (messages.children.length > 1) {
+            messages.lastElementChild.remove();
+        }
+        clearButton.hidden = true;
     }
+});
+
+function token() {
+    return form.querySelector("[name=__RequestVerificationToken]").value;
 }
 
-function save(item) {
-    saved.push(item);
-    sessionStorage.setItem("chat", JSON.stringify(saved.slice(-20))); // only the newest messages
-}
-
-// The next person on this computer should not see the conversation.
+// After logging out, the chat starts closed.
 document.querySelector("form[action$='/Account/Logout']")?.addEventListener("submit", function () {
-    sessionStorage.removeItem("chat");
     sessionStorage.removeItem("chat-open");
 });
 
@@ -42,8 +59,10 @@ if (panel) {
     if (sessionStorage.getItem("chat-open") && window.innerWidth >= 768) {
         panel.hidden = false; // it was open on the previous page; on a phone it would cover the new page
         openButton.setAttribute("aria-expanded", "true");
-        messages.scrollTop = messages.scrollHeight;
+        loadHistory();
     }
+} else {
+    loadHistory();
 }
 
 function showPanel(open) {
@@ -52,6 +71,7 @@ function showPanel(open) {
     if (open) {
         sessionStorage.setItem("chat-open", "yes");
         messages.scrollTop = messages.scrollHeight;
+        loadHistory();
         questionBox.focus();
     } else {
         sessionStorage.removeItem("chat-open");
@@ -66,10 +86,10 @@ form.addEventListener("submit", async function (event) {
         return;
     }
 
-    addMessage(question, "chat-question-text");
-    save({ question: question });
-    questionBox.value = "";
     sendButton.disabled = true;
+    await loadHistory(); // the old messages come first
+    addMessage(question, "chat-question-text");
+    questionBox.value = "";
     const waiting = addMessage(texts.waiting, "text-muted");
 
     try {
@@ -77,7 +97,7 @@ form.addEventListener("submit", async function (event) {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "RequestVerificationToken": form.querySelector("[name=__RequestVerificationToken]").value
+                "RequestVerificationToken": token()
             },
             body: JSON.stringify({ question: question })
         });
@@ -85,7 +105,7 @@ form.addEventListener("submit", async function (event) {
         waiting.remove();
         if (response.ok) {
             showAnswer(answer);
-            save({ answer: answer });
+            clearButton.hidden = false;
         } else {
             addMessage(answer.message, "text-danger");
         }
