@@ -568,7 +568,7 @@ It can contain the characters, but Razor shows them as text (`&lt;script&gt;`), 
 | `Controllers/AccountController.cs` | `ForgotPassword` (asks for the email) and `ResetPassword` (the page that the link opens) |
 | `Services/AccountService.cs` | `CreateResetTokenAsync`, `SendResetLinkAsync`, `ResetPasswordAsync` |
 | `Program.cs` | `AddDefaultTokenProviders` lets Identity create reset tokens; they work for one hour |
-| `Views/Account/_ShowPasswordButton.cshtml` | The eye icon, used in login, registration and the new password page |
+| `Views/Shared/_ShowPasswordButton.cshtml` | The eye icon, used in every form with a password |
 | `wwwroot/js/site.js` | A click on the eye changes the field between `type="password"` and `type="text"` |
 
 ### How a request flows: a customer forgot the password
@@ -693,3 +693,34 @@ The login cookie contains a security stamp. The server compares it with the data
 
 **3. Can the same email register again?**
 Yes. It becomes a new account and does not see the old orders.
+
+## Bonus: settings page
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Controllers/SettingsController.cs` | One GET for the page and one POST for each form: name, password, delete |
+| `ViewModels/SettingsViewModels.cs` | One small ViewModel for each form |
+| `Views/Settings/Index.cshtml` | The page. Language and currency use the existing `PreferencesController` |
+| `Services/AccountService.cs` | `ChangeNameAsync`, `ChangePasswordAsync`, `IsPasswordCorrectAsync` |
+| `Services/CustomerService.cs` | Deletes the account, the same code as for the administrator |
+
+### How a request flows: changing the password
+
+1. The user clicks their name in the header. `GET /Settings` shows the page. A guest is sent to login.
+2. The form is sent to `POST /Settings/Password`. The user ID comes from the login cookie, not from the form.
+3. Identity checks the current password and the rules for the new one. A mistake is shown next to the right field.
+4. Identity saves the new hash and a new security stamp. `RefreshSignInAsync` gives this browser a new cookie.
+5. Redirect to the page with a message. Other devices still have the old stamp and are logged out within a minute.
+
+### Questions a lecturer might ask
+
+**1. Why ask for the current password if the user is already logged in?**
+Someone may leave the computer open. Without the current password, a stranger could take over or delete the account.
+
+**2. Can a user change someone else's account by editing the form?**
+No. The form contains no user ID. The server uses the ID in the encrypted login cookie.
+
+**3. Why can the email not be changed here?**
+The email is the login name, and it was confirmed with a code. A new address would need a new confirmation first.

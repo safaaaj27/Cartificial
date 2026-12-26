@@ -335,4 +335,21 @@
   <data name="The shop saves your chats, so you can continue them later." xml:space="preserve"><value>החנות שומרת את השיחות כדי שאפשר יהיה להמשיך אותן אחר כך.</value></data>
   <data name="News about your Cartificial order {0}" xml:space="preserve"><value>עדכון על הזמנה {0} ב-Cartificial</value></data>
   <data name="The status of your order has changed. These are the products in it:" xml:space="preserve"><value>סטטוס ההזמנה השתנה. אלה המוצרים שבה:</value></data>
+  <data name="Settings" xml:space="preserve"><value>הגדרות</value></data>
+  <data name="Your details" xml:space="preserve"><value>הפרטים שלך</value></data>
+  <data name="Save the name" xml:space="preserve"><value>שמירת השם</value></data>
+  <data name="Your name is changed." xml:space="preserve"><value>השם שונה.</value></data>
+  <data name="Your name could not be changed. Please try again." xml:space="preserve"><value>לא הצלחנו לשנות את השם. אפשר לנסות שוב.</value></data>
+  <data name="Change password" xml:space="preserve"><value>שינוי סיסמה</value></data>
+  <data name="Current password" xml:space="preserve"><value>הסיסמה הנוכחית</value></data>
+  <data name="Enter your current password." xml:space="preserve"><value>יש להזין את הסיסמה הנוכחית.</value></data>
+  <data name="The current password is not correct." xml:space="preserve"><value>הסיסמה הנוכחית שגויה.</value></data>
+  <data name="Your password is changed." xml:space="preserve"><value>הסיסמה שונתה.</value></data>
+  <data name='Forgot your password? Log out, and choose "Forgot your password?" on the login page.' xml:space="preserve"><value>שכחת את הסיסמה? יש להתנתק ולבחור "שכחת את הסיסמה?" בדף ההתחברות.</value></data>
+  <data name="Language and currency" xml:space="preserve"><value>שפה ומטבע</value></data>
+  <data name="Delete my account" xml:space="preserve"><value>מחיקת החשבון שלי</value></data>
+  <data name="Your name, email, addresses, cart, chats and reviews are deleted. Finished orders stay in the shop without your details. You cannot undo this." xml:space="preserve"><value>השם, האימייל, הכתובות, הסל, השיחות והביקורות שלך יימחקו. הזמנות שהסתיימו יישארו בחנות בלי הפרטים שלך. אי אפשר לבטל את הפעולה.</value></data>
+  <data name="Delete your account? You cannot undo this." xml:space="preserve"><value>למחוק את החשבון? אי אפשר לבטל את הפעולה.</value></data>
+  <data name="You have an order that is not delivered yet. You can delete your account after it arrives, or cancel the order first." xml:space="preserve"><value>יש לך הזמנה שעדיין לא נמסרה. אפשר למחוק את החשבון אחרי שהיא תגיע, או לבטל קודם את ההזמנה.</value></data>
+  <data name="Your account is deleted." xml:space="preserve"><value>החשבון נמחק.</value></data>
 </root>

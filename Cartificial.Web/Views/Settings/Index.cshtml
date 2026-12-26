@@ -1,0 +1,113 @@
+@using System.Globalization
+@model SettingsViewModel
+@{
+    ViewData["Title"] = T("Settings");
+    ViewData["PageUrl"] = Url.Action("Index");
+    var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+}
+
+<div class="account-form mx-auto">
+    <h1 class="h3 mb-4">@T("Settings")</h1>
+
+    <section class="settings-part">
+        <h2 class="h5">@T("Your details")</h2>
+        <p class="mb-1 form-label">@T("Email")</p>
+        <p id="settings-email"><bdi>@Model.Email</bdi></p>
+        <form asp-action="Name" method="post">
+            <div class="mb-3">
+                <label asp-for="Name.FullName" class="form-label"></label>
+                <input asp-for="Name.FullName" class="form-control" autocomplete="name" />
+                <span asp-validation-for="Name.FullName" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">@T("Save the name")</button>
+        </form>
+        @if (User.IsInRole(Roles.Customer))
+        {
+            <p class="mt-3 mb-0"><a asp-controller="Orders" asp-action="Index">@T("My orders")</a></p>
+        }
+    </section>
+
+    <section class="settings-part">
+        <h2 class="h5">@T("Change password")</h2>
+        <form asp-action="Password" method="post">
+            <div class="mb-3">
+                <label asp-for="Password.CurrentPassword" class="form-label"></label>
+                <div class="password-field">
+                    <input asp-for="Password.CurrentPassword" class="form-control" autocomplete="current-password" />
+                    <partial name="_ShowPasswordButton" />
+                </div>
+                <span asp-validation-for="Password.CurrentPassword" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password.NewPassword" class="form-label"></label>
+                <div class="password-field">
+                    <input asp-for="Password.NewPassword" class="form-control" autocomplete="new-password" />
+                    <partial name="_ShowPasswordButton" />
+                </div>
+                <div class="form-text">@T("At least 8 characters, with an uppercase letter, a lowercase letter, a digit and a symbol.")</div>
+                <span asp-validation-for="Password.NewPassword" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password.ConfirmPassword" class="form-label"></label>
+                <div class="password-field">
+                    <input asp-for="Password.ConfirmPassword" class="form-control" autocomplete="new-password" />
+                    <partial name="_ShowPasswordButton" />
+                </div>
+                <span asp-validation-for="Password.ConfirmPassword" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">@T("Save the new password")</button>
+        </form>
+        <p class="mt-3 mb-0 text-muted small">@T("Forgot your password? Log out, and choose \"Forgot your password?\" on the login page.")</p>
+    </section>
+
+    @* The same two choices as the icons in the header. *@
+    <section class="settings-part">
+        <h2 class="h5">@T("Language and currency")</h2>
+        <form asp-controller="Preferences" asp-action="Language" method="post" class="d-flex align-items-end gap-2 mb-3">
+            <input type="hidden" name="returnUrl" value="@Url.Action("Index")" />
+            <div class="flex-grow-1">
+                <label for="settings-language" class="form-label">@T("Language")</label>
+                <select id="settings-language" name="language" class="form-select">
+                    <option value="en" selected="@(language == "en")">English</option>
+                    <option value="he" selected="@(language == "he")">עברית</option>
+                    <option value="ar" selected="@(language == "ar")">العربية</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-outline-primary">@T("Update")</button>
+        </form>
+        <form asp-controller="Preferences" asp-action="Currency" method="post" class="d-flex align-items-end gap-2">
+            <input type="hidden" name="returnUrl" value="@Url.Action("Index")" />
+            <div class="flex-grow-1">
+                <label for="settings-currency" class="form-label">@T("Currency")</label>
+                <select id="settings-currency" name="currency" class="form-select">
+                    <option value="@CurrencyService.Dollar" selected="@(!Currency.IsShekel)">$ @T("US dollar")</option>
+                    <option value="@CurrencyService.Shekel" selected="@Currency.IsShekel">₪ @T("Israeli shekel")</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-outline-primary">@T("Update")</button>
+        </form>
+    </section>
+
+    @if (User.IsInRole(Roles.Customer))
+    {
+    <section class="settings-part">
+        <h2 class="h5">@T("Delete my account")</h2>
+        <p>@T("Your name, email, addresses, cart, chats and reviews are deleted. Finished orders stay in the shop without your details. You cannot undo this.")</p>
+        <form asp-action="Delete" method="post" data-confirm="@T("Delete your account? You cannot undo this.")">
+            <div class="mb-3">
+                <label asp-for="Delete.CurrentPassword" class="form-label"></label>
+                <div class="password-field">
+                    <input asp-for="Delete.CurrentPassword" class="form-control" autocomplete="current-password" />
+                    <partial name="_ShowPasswordButton" />
+                </div>
+                <span asp-validation-for="Delete.CurrentPassword" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-outline-danger">@T("Delete my account")</button>
+        </form>
+    </section>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

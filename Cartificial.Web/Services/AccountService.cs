@@ -271,6 +271,50 @@ public class AccountService
         return result;
     }
 
+    public Task<ApplicationUser?> FindAsync(string userId)
+    {
+        return _userManager.FindByIdAsync(userId);
+    }
+
+    public async Task<bool> IsPasswordCorrectAsync(string userId, string password)
+    {
+        var user = await FindAsync(userId);
+        return user != null && await _userManager.CheckPasswordAsync(user, password);
+    }
+
+    public async Task<bool> ChangeNameAsync(string userId, string fullName)
+    {
+        var user = await FindAsync(userId);
+        if (user == null)
+        {
+            return false;
+        }
+        user.FullName = fullName.Trim();
+        var result = await _userManager.UpdateAsync(user);
+        if (result.Succeeded)
+        {
+            await _signInManager.RefreshSignInAsync(user); // the name in the header comes from the login cookie
+        }
+        return result.Succeeded;
+    }
+
+    // Identity checks the current password and the rules for the new one.
+    public async Task<IdentityResult> ChangePasswordAsync(string userId, ChangePasswordViewModel model)
+    {
+        var user = await FindAsync(userId);
+        if (user == null)
+        {
+            return IdentityResult.Failed(_userManager.ErrorDescriber.PasswordMismatch());
+        }
+        var result = await _userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
+        if (result.Succeeded)
+        {
+            // Other devices are logged out within a minute. This browser gets a new cookie and stays logged in.
+            await _signInManager.RefreshSignInAsync(user);
+        }
+        return result;
+    }
+
     public Task LogoutAsync()
     {
         return _signInManager.SignOutAsync();

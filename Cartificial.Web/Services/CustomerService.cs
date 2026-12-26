@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Cartificial.Web.Services;
 
-// Deletes a customer's account for the administrator.
+// Deletes a customer's account, for the administrator or for the customer.
 public class CustomerService
 {
     public const string DeletedName = "Deleted customer";
@@ -16,15 +16,15 @@ public class CustomerService
         _db = db;
     }
 
-    // Returns an error message, or null if the account is deleted. Everything happens completely or not at all.
-    public async Task<string?> DeleteAsync(string userId)
+    // Returns false if an order is not finished yet. Everything happens completely or not at all.
+    public async Task<bool> DeleteAsync(string userId)
     {
         await using var transaction = await _db.Database.BeginTransactionAsync();
 
         var orders = _db.Orders.Where(o => o.UserId == userId);
         if (await orders.AnyAsync(o => o.Status != OrderStatus.Delivered && o.Status != OrderStatus.Cancelled))
         {
-            return "This customer has an order that is not delivered yet. Finish the order first.";
+            return false;
         }
 
         if (await orders.AnyAsync())
@@ -38,7 +38,7 @@ public class CustomerService
         }
 
         await transaction.CommitAsync();
-        return null;
+        return true;
     }
 
     // Old orders must stay correct, so the user row stays too, but nothing in it says who it was.

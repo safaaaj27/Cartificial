@@ -35,7 +35,7 @@ public class DeleteCustomerTests
         return userId;
     }
 
-    private async Task<string?> DeleteAsync(string userId)
+    private async Task<bool> DeleteAsync(string userId)
     {
         await using var db = _database.NewContext();
         return await new CustomerService(db).DeleteAsync(userId);
@@ -54,7 +54,7 @@ public class DeleteCustomerTests
     {
         var userId = await AddCustomerAsync(status: null);
 
-        Assert.Null(await DeleteAsync(userId));
+        Assert.True(await DeleteAsync(userId));
 
         await using var db = _database.NewContext();
         Assert.False(await db.Users.AnyAsync(u => u.Id == userId));
@@ -68,7 +68,7 @@ public class DeleteCustomerTests
     {
         var userId = await AddCustomerAsync(status);
 
-        Assert.Null(await DeleteAsync(userId));
+        Assert.True(await DeleteAsync(userId));
 
         await using var db = _database.NewContext();
         var order = await db.Orders.Include(o => o.User).Include(o => o.Items).SingleAsync(o => o.UserId == userId);
@@ -89,7 +89,7 @@ public class DeleteCustomerTests
     {
         var userId = await AddCustomerAsync(status);
 
-        Assert.NotNull(await DeleteAsync(userId));
+        Assert.False(await DeleteAsync(userId));
 
         await using var db = _database.NewContext();
         Assert.NotNull((await db.Users.SingleAsync(u => u.Id == userId)).Email);

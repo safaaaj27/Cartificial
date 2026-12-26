@@ -58,7 +58,7 @@
                     @* This only hides links. The real protection is [Authorize] on the server. *@
                     @if (User.Identity?.IsAuthenticated == true)
                     {
-                        <span class="site-user">@(User.FindFirst(UserClaimsFactory.FullName)?.Value ?? User.Identity.Name)</span>
+                        <a class="site-user" asp-area="" asp-controller="Settings" asp-action="Index" title="@T("Settings")"><bdi>@(User.FindFirst(UserClaimsFactory.FullName)?.Value ?? User.Identity.Name)</bdi></a>
                         @if (User.IsInRole(Roles.Administrator) && !isAdminArea)
                         {
                             <a class="site-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@T("Admin")</a>

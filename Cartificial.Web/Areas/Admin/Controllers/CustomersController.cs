@@ -40,14 +40,13 @@ public class CustomersController : AdminController
             return NotFound();
         }
 
-        var error = await _customers.DeleteAsync(id);
-        if (error == null)
+        if (await _customers.DeleteAsync(id))
         {
             TempData["Message"] = $"The account of {customer.FullName} was deleted.";
         }
         else
         {
-            TempData["Error"] = error;
+            TempData["Error"] = "This customer has an order that is not delivered yet. Finish the order first.";
         }
         return RedirectToAction(nameof(Index));
     }

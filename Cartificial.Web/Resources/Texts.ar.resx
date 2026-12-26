@@ -335,4 +335,21 @@
   <data name="The shop saves your chats, so you can continue them later." xml:space="preserve"><value>يحفظ المتجر محادثاتكم لتتمكنوا من متابعتها لاحقًا.</value></data>
   <data name="News about your Cartificial order {0}" xml:space="preserve"><value>تحديث بشأن طلبك {0} من Cartificial</value></data>
   <data name="The status of your order has changed. These are the products in it:" xml:space="preserve"><value>تغيرت حالة طلبك. هذه هي المنتجات التي يتضمنها:</value></data>
+  <data name="Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Your details" xml:space="preserve"><value>بياناتك</value></data>
+  <data name="Save the name" xml:space="preserve"><value>حفظ الاسم</value></data>
+  <data name="Your name is changed." xml:space="preserve"><value>تم تغيير الاسم.</value></data>
+  <data name="Your name could not be changed. Please try again." xml:space="preserve"><value>تعذر تغيير الاسم. يرجى المحاولة مرة أخرى.</value></data>
+  <data name="Change password" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
+  <data name="Current password" xml:space="preserve"><value>كلمة المرور الحالية</value></data>
+  <data name="Enter your current password." xml:space="preserve"><value>يرجى إدخال كلمة المرور الحالية.</value></data>
+  <data name="The current password is not correct." xml:space="preserve"><value>كلمة المرور الحالية غير صحيحة.</value></data>
+  <data name="Your password is changed." xml:space="preserve"><value>تم تغيير كلمة المرور.</value></data>
+  <data name='Forgot your password? Log out, and choose "Forgot your password?" on the login page.' xml:space="preserve"><value>هل نسيت كلمة المرور؟ يرجى تسجيل الخروج واختيار "هل نسيت كلمة المرور؟" في صفحة تسجيل الدخول.</value></data>
+  <data name="Language and currency" xml:space="preserve"><value>اللغة والعملة</value></data>
+  <data name="Delete my account" xml:space="preserve"><value>حذف حسابي</value></data>
+  <data name="Your name, email, addresses, cart, chats and reviews are deleted. Finished orders stay in the shop without your details. You cannot undo this." xml:space="preserve"><value>سيتم حذف الاسم والبريد الإلكتروني والعناوين والسلة والمحادثات والمراجعات. تبقى الطلبات المنتهية في المتجر بدون بياناتك. لا يمكن التراجع عن ذلك.</value></data>
+  <data name="Delete your account? You cannot undo this." xml:space="preserve"><value>هل تريد حذف حسابك؟ لا يمكن التراجع عن ذلك.</value></data>
+  <data name="You have an order that is not delivered yet. You can delete your account after it arrives, or cancel the order first." xml:space="preserve"><value>لديك طلب لم يتم تسليمه بعد. يمكنك حذف حسابك بعد وصوله، أو إلغاء الطلب أولًا.</value></data>
+  <data name="Your account is deleted." xml:space="preserve"><value>تم حذف حسابك.</value></data>
 </root>
