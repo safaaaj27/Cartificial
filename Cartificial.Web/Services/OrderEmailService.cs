@@ -44,6 +44,10 @@ public class OrderEmailService
             .Include(o => o.User)
             .Include(o => o.Items)
             .FirstAsync(o => o.Id == orderId);
+        if (order.User.Email == null)
+        {
+            return false; // the account was deleted
+        }
 
         var text = new StringBuilder();
         text.AppendLine(T("Hello {0},", order.User.FullName)).AppendLine();
@@ -64,6 +68,6 @@ public class OrderEmailService
         }
         text.AppendLine(T("Cartificial is a university project. The payment was simulated and no real money was used."));
 
-        return await _email.SendAsync(order.User.Email!, T(subject, $"#{order.Id}"), text.ToString());
+        return await _email.SendAsync(order.User.Email, T(subject, $"#{order.Id}"), text.ToString());
     }
 }

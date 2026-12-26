@@ -664,3 +664,32 @@ A chat has no data of its own: its title is its first question and its date is i
 
 **3. Why does the order store a language?**
 The administrator changes the status, and the admin area is in English. Without the saved language, a customer who shops in Hebrew would get an English email.
+
+## Bonus: the administrator can delete a customer's account
+
+### Files that matter
+
+| File | What it does |
+|---|---|
+| `Areas/Admin/Controllers/CustomersController.cs` | `Delete`: POST, only for the Administrator role |
+| `Services/CustomerService.cs` | Decides how the account is deleted, in one transaction |
+| `Program.cs` | `ValidationInterval`: an open login is checked again every minute |
+
+### How a request flows
+
+1. The administrator clicks Delete and confirms. The browser sends `POST /Admin/Customers/Delete/{id}` with the antiforgery token.
+2. The controller looks for a user with the Customer role. An administrator or an unknown ID gives 404.
+3. If an order is Pending, Processing or Shipped, nothing is deleted and a message explains why.
+4. A customer without orders is deleted completely. The cart, chats and reviews go too.
+5. A customer with finished orders loses the name, email, password, addresses, cart, chats and reviews. The orders stay.
+
+### Questions a lecturer might ask
+
+**1. Why does the row of a customer with orders stay in the database?**
+Orders point to it with a foreign key, and old orders must still display correctly. Sales and popularity also need them. The row contains no personal data any more, only "Deleted customer".
+
+**2. What if the customer is logged in at that moment?**
+The login cookie contains a security stamp. The server compares it with the database every minute. After the deletion it does not match, so the customer is logged out.
+
+**3. Can the same email register again?**
+Yes. It becomes a new account and does not see the old orders.

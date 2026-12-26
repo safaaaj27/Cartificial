@@ -6,10 +6,12 @@ namespace Cartificial.Web.Areas.Admin.Controllers;
 public class CustomersController : AdminController
 {
     private readonly OrderService _orders;
+    private readonly CustomerService _customers;
 
-    public CustomersController(OrderService orders)
+    public CustomersController(OrderService orders, CustomerService customers)
     {
         _orders = orders;
+        _customers = customers;
     }
 
     // GET: /Admin/Customers
@@ -25,5 +27,28 @@ public class CustomersController : AdminController
     {
         var customer = await _orders.GetCustomerAsync(id);
         return customer == null ? NotFound() : View(customer);
+    }
+
+    // POST: /Admin/Customers/Delete/{id}
+    [HttpPost]
+    public async Task<IActionResult> Delete(string id)
+    {
+        // Finds only users with the Customer role, so an administrator can never be deleted here.
+        var customer = await _orders.GetCustomerAsync(id);
+        if (customer == null)
+        {
+            return NotFound();
+        }
+
+        var error = await _customers.DeleteAsync(id);
+        if (error == null)
+        {
+            TempData["Message"] = $"The account of {customer.FullName} was deleted.";
+        }
+        else
+        {
+            TempData["Error"] = error;
+        }
+        return RedirectToAction(nameof(Index));
     }
 }
