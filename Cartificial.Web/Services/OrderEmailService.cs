@@ -44,7 +44,7 @@ public class OrderEmailService
             .Include(o => o.User)
             .Include(o => o.Items)
             .FirstAsync(o => o.Id == orderId);
-        if (order.User.Email == null)
+        if (order.User?.Email == null)
         {
             return false; // the account was deleted
         }

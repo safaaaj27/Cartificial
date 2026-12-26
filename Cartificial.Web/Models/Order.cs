@@ -7,9 +7,9 @@ public class Order
 {
     public int Id { get; set; }
 
-    [Required]
-    public string UserId { get; set; } = string.Empty;
-    public ApplicationUser User { get; set; } = null!;
+    // Empty after the customer's account was deleted. The order itself stays.
+    public string? UserId { get; set; }
+    public ApplicationUser? User { get; set; }
 
     // Unique in the database: the same checkout can never create two orders.
     public Guid CheckoutId { get; set; }

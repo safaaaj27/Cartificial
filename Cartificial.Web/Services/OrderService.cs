@@ -136,7 +136,7 @@ public class OrderService
             {
                 Id = o.Id,
                 CreatedAtUtc = o.CreatedAtUtc,
-                CustomerName = o.User.FullName,
+                CustomerName = o.User == null ? CustomerService.DeletedName : o.User.FullName,
                 ItemCount = o.Items.Sum(i => i.Quantity),
                 Total = o.Total,
                 Status = o.Status

@@ -7,6 +7,7 @@ namespace Cartificial.Web.Services;
 // Deletes a customer's account, for the administrator or for the customer.
 public class CustomerService
 {
+    // Shown for an order without a customer.
     public const string DeletedName = "Deleted customer";
 
     private readonly ApplicationDbContext _db;
@@ -27,43 +28,19 @@ public class CustomerService
             return false;
         }
 
-        if (await orders.AnyAsync())
-        {
-            await RemovePersonalDataAsync(userId);
-        }
-        else
-        {
-            // The database also deletes the cart, chats, reviews and role of this user (cascade).
-            await _db.Users.Where(u => u.Id == userId).ExecuteDeleteAsync();
-        }
-
-        await transaction.CommitAsync();
-        return true;
-    }
-
-    // Old orders must stay correct, so the user row stays too, but nothing in it says who it was.
-    private async Task RemovePersonalDataAsync(string userId)
-    {
-        await _db.Carts.Where(c => c.UserId == userId).ExecuteDeleteAsync();
-        await _db.ChatMessages.Where(m => m.UserId == userId).ExecuteDeleteAsync();
-        await _db.Reviews.Where(r => r.UserId == userId).ExecuteDeleteAsync();
-        await _db.UserRoles.Where(r => r.UserId == userId).ExecuteDeleteAsync(); // no longer in the list of customers
-
-        await _db.Orders.Where(o => o.UserId == userId).ExecuteUpdateAsync(set => set
+        // Finished orders stay, because sales and popularity need them, but not the address.
+        await orders.ExecuteUpdateAsync(set => set
             .SetProperty(o => o.ShippingName, "")
             .SetProperty(o => o.ShippingPhone, "")
             .SetProperty(o => o.ShippingStreet, "")
             .SetProperty(o => o.ShippingCity, "")
             .SetProperty(o => o.ShippingPostalCode, (string?)null));
 
-        // Without an email and a password nobody can log in. The email can be registered again.
-        await _db.Users.Where(u => u.Id == userId).ExecuteUpdateAsync(set => set
-            .SetProperty(u => u.FullName, DeletedName)
-            .SetProperty(u => u.Email, (string?)null)
-            .SetProperty(u => u.NormalizedEmail, (string?)null)
-            .SetProperty(u => u.UserName, (string?)null)
-            .SetProperty(u => u.NormalizedUserName, (string?)null)
-            .SetProperty(u => u.PasswordHash, (string?)null)
-            .SetProperty(u => u.SecurityStamp, Guid.NewGuid().ToString())); // ends a login that is still open
+        // The database also deletes the cart, chats, reviews and role of this user (cascade),
+        // and empties UserId in the orders (set null).
+        await _db.Users.Where(u => u.Id == userId).ExecuteDeleteAsync();
+
+        await transaction.CommitAsync();
+        return true;
     }
 }

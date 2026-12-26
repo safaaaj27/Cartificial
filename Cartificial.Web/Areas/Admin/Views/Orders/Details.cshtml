@@ -6,9 +6,9 @@
 <h1 class="h3">Order #@Model.Id</h1>
 <p>
     @Model.CreatedAtUtc.ToLocalTime().ToString("MMMM d, yyyy, HH:mm")<br />
-    @if (Model.User.Email == null)
+    @if (Model.User == null)
     {
-        <text>Customer: @Model.User.FullName</text>
+        <text>Customer: @CustomerService.DeletedName</text>
     }
     else
     {

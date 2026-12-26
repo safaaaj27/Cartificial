@@ -76,7 +76,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             // Store "Shipped" instead of 2, so the table is easy to read.
             order.Property(o => o.Status).HasConversion<string>().HasMaxLength(20);
             order.HasOne(o => o.User).WithMany(u => u.Orders)
-                .HasForeignKey(o => o.UserId).OnDelete(DeleteBehavior.Restrict);
+                .HasForeignKey(o => o.UserId).OnDelete(DeleteBehavior.SetNull); // deleting a user keeps the orders
         });
 
         builder.Entity<OrderItem>(item =>

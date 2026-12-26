@@ -681,12 +681,12 @@ The administrator changes the status, and the admin area is in English. Without 
 2. The controller looks for a user with the Customer role. An administrator or an unknown ID gives 404.
 3. If an order is Pending, Processing or Shipped, nothing is deleted and a message explains why.
 4. A customer without orders is deleted completely. The cart, chats and reviews go too.
-5. A customer with finished orders loses the name, email, password, addresses, cart, chats and reviews. The orders stay.
+5. For a customer with finished orders, the address in the orders is erased first. Then the account is deleted in the same way. The orders stay, with an empty `UserId`.
 
 ### Questions a lecturer might ask
 
-**1. Why does the row of a customer with orders stay in the database?**
-Orders point to it with a foreign key, and old orders must still display correctly. Sales and popularity also need them. The row contains no personal data any more, only "Deleted customer".
+**1. Is the account really deleted from the database, and what happens to its orders?**
+Yes, the row in `AspNetUsers` is gone. Orders point to it with a foreign key that has `ON DELETE SET NULL`, so the database empties `UserId` and keeps the order. Sales and popularity still need it. The page shows "Deleted customer".
 
 **2. What if the customer is logged in at that moment?**
 The login cookie contains a security stamp. The server compares it with the database every minute. After the deletion it does not match, so the customer is logged out.

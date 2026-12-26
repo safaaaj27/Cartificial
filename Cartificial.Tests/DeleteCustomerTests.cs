@@ -67,17 +67,18 @@ public class DeleteCustomerTests
     public async Task WithFinishedOrders_TheOrderStays_WithoutPersonalData(OrderStatus status)
     {
         var userId = await AddCustomerAsync(status);
+        await using var db = _database.NewContext();
+        var orderId = await db.Orders.Where(o => o.UserId == userId).Select(o => o.Id).SingleAsync();
 
         Assert.True(await DeleteAsync(userId));
 
-        await using var db = _database.NewContext();
-        var order = await db.Orders.Include(o => o.User).Include(o => o.Items).SingleAsync(o => o.UserId == userId);
+        Assert.False(await db.Users.AnyAsync(u => u.Id == userId));
+        var order = await db.Orders.Include(o => o.Items).SingleAsync(o => o.Id == orderId);
         Assert.Equal(40, order.Total);
         Assert.Single(order.Items);
         Assert.Equal("", order.ShippingName + order.ShippingStreet + order.ShippingCity + order.ShippingPhone);
-        Assert.Equal(CustomerService.DeletedName, order.User.FullName);
-        Assert.Null(order.User.Email);
-        Assert.Null(order.User.PasswordHash);
+        Assert.Null(order.UserId);
+        Assert.Equal(CustomerService.DeletedName, (await new OrderService(db).GetAllAsync(null)).Single(o => o.Id == orderId).CustomerName);
         await AssertNothingPersonalIsLeftAsync(userId);
     }
 
