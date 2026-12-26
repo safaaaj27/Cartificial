@@ -100,7 +100,7 @@ fetch("/Assistant/Ask", { method: "POST", headers: { "Content-Type": "applicatio
 
 ## 8. Administrator (if there is time)
 
-- Log in as `admin@cartificial.example`. Show the dashboard, then **Hide** a product. In the incognito window it is gone from the shop, and its address gives **404**. Show it again afterwards.
+- Log in as the administrator (`admin@cartificial.example`, or the address in the user-secret `DemoAccounts:AdminEmail`). Show the dashboard, then **Hide** a product. In the incognito window it is gone from the shop, and its address gives **404**. Show it again afterwards.
 - Try a discount of 8 days. **See:** a clear error next to the form.
 
 ## 9. Bonus features (if there is time)

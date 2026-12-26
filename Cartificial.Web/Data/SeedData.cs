@@ -59,7 +59,9 @@ public static class SeedData
             return user;
         }
 
-        await AddUser("Yael Mizrahi", "admin@cartificial.example", Roles.Administrator, "DemoAccounts:AdminPassword");
+        // A real address can be set in user-secrets, so it is not in git.
+        var adminEmail = configuration["DemoAccounts:AdminEmail"] ?? "admin@cartificial.example";
+        await AddUser("Yael Mizrahi", adminEmail, Roles.Administrator, "DemoAccounts:AdminPassword");
 
         const string customerPassword = "DemoAccounts:CustomerPassword";
         return new List<ApplicationUser>

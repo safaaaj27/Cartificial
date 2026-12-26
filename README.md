@@ -116,4 +116,10 @@ The tests use a separate database and delete it afterwards. They do not touch th
 
 Log in at https://localhost:7240/Account/Login. The admin area is at https://localhost:7240/Admin. Emails: `admin@cartificial.example` (Administrator) and `noa.levi@example.com`, `daniel.cohen@example.com`, `maya.haddad@example.com`, `omar.khalil@example.com` (Customers).
 
+To use a real address for the administrator, run this in `Cartificial.Web` **before** the first start or a database reset:
+
+```bash
+dotnet user-secrets set "DemoAccounts:AdminEmail" "YOUR_ADDRESS@gmail.com"
+```
+
 Their passwords are in `appsettings.Development.json`. They are for this localhost demo only. Never use them anywhere else.
