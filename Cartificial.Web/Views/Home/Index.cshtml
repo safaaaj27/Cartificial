@@ -45,22 +45,30 @@
 @* The moving row. The list is written twice, so the movement can repeat without a visible jump. *@
 <section class="reveal mb-section">
     <h2 class="section-title">@T("Most wanted")</h2>
-    <div class="strip full-bleed">
-        <div class="strip-track">
-            @foreach (var isCopy in new[] { false, true })
-            {
-                <div class="strip-list" aria-hidden="@(isCopy ? "true" : "false")">
-                    @foreach (var product in Model.Popular)
-                    {
-                        <a class="strip-item" tabindex="@(isCopy ? -1 : 0)" asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">
-                            <span class="zoom"><img src="@product.ImagePath" alt="" class="product-image w-100" /></span>
-                            <span class="strip-name"><bdi>@product.Name</bdi></span>
-                            <span>@Currency.Show(product.CurrentPrice)</span>
-                        </a>
-                    }
-                </div>
-            }
+    <div class="strip-box full-bleed">
+        <div class="strip">
+            <div class="strip-track">
+                @foreach (var isCopy in new[] { false, true })
+                {
+                    <div class="strip-list" aria-hidden="@(isCopy ? "true" : "false")">
+                        @foreach (var product in Model.Popular)
+                        {
+                            <a class="strip-item" tabindex="@(isCopy ? -1 : 0)" asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">
+                                <span class="zoom"><img src="@product.ImagePath" alt="" class="product-image w-100" /></span>
+                                <span class="strip-name"><bdi>@product.Name</bdi></span>
+                                <span>@Currency.Show(product.CurrentPrice)</span>
+                            </a>
+                        }
+                    </div>
+                }
+            </div>
         </div>
+        <button type="button" class="strip-button strip-left" data-strip-move="-1" aria-label="@T("Previous products")" title="@T("Previous products")">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button type="button" class="strip-button strip-right" data-strip-move="1" aria-label="@T("Next products")" title="@T("Next products")">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
     </div>
 </section>
 

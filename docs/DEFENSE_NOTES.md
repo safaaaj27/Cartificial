@@ -724,3 +724,19 @@ No. The form contains no user ID. The server uses the ID in the encrypted login 
 
 **3. Why can the email not be changed here?**
 The email is the login name, and it was confirmed with a code. A new address would need a new confirmation first.
+
+## Design: arrows on the moving row "Most wanted"
+
+| File | What it does |
+|---|---|
+| `Views/Home/Index.cshtml` | One button at each end of the row |
+| `wwwroot/js/site.js` | A click moves the CSS animation forward or back in time |
+| `wwwroot/css/site.css` | `.strip-button`: the round arrows |
+
+No request is sent to the server: all the products of the row are already on the page.
+
+**1. Why does the row never reach an end?** The list is on the page twice. When the first copy has passed, the animation starts again and looks the same.
+
+**2. Why move the animation in time, and not the row itself?** The row already moves by a CSS animation. A second movement would fight with it. Changing its time keeps one movement, and it continues from the new place.
+
+**3. What if a visitor turned off animations on their computer?** Then the row does not move by itself, and the arrows scroll it instead.

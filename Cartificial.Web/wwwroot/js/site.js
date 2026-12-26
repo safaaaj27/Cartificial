@@ -68,6 +68,41 @@ if (hero) {
     }
 }
 
+// The arrows at the ends of the moving row. They move the CSS animation forward or back in time,
+// so the row never reaches an end.
+for (const button of document.querySelectorAll("[data-strip-move]")) {
+    button.addEventListener("click", function () {
+        const strip = button.parentElement.querySelector(".strip");
+        const itemWidth = strip.querySelector(".strip-item").offsetWidth + 8; // 8 = the space between two items
+        const itemsToMove = Math.max(1, Math.floor(strip.clientWidth / itemWidth) - 1);
+        const distance = itemsToMove * itemWidth * Number(button.dataset.stripMove);
+
+        const animation = strip.querySelector(".strip-track").getAnimations()[0];
+        if (!animation) {
+            strip.scrollBy({ left: distance }); // this visitor asked for less movement
+            return;
+        }
+        // One round of the animation moves the row by the width of one list.
+        const round = animation.effect.getTiming().duration;
+        moveInTime(animation, round, distance / strip.querySelector(".strip-list").offsetWidth * round);
+    });
+}
+
+function moveInTime(animation, round, change) {
+    const start = performance.now();
+    let done = 0;
+    requestAnimationFrame(function step(now) {
+        const part = Math.min(1, Math.max(0, (now - start) / 500)); // half a second
+        const target = change * (1 - (1 - part) ** 3); // fast at first, then slower
+        // "+ round" because the time before the start would show an empty place.
+        animation.currentTime = (animation.currentTime + target - done + round) % round;
+        done = target;
+        if (part < 1) {
+            requestAnimationFrame(step);
+        }
+    });
+}
+
 // Sections below the screen fade in when the visitor scrolls to them.
 if (!wantsLessMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(function (entries) {

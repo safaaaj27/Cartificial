@@ -352,4 +352,6 @@
   <data name="Delete your account? You cannot undo this." xml:space="preserve"><value>هل تريد حذف حسابك؟ لا يمكن التراجع عن ذلك.</value></data>
   <data name="You have an order that is not delivered yet. You can delete your account after it arrives, or cancel the order first." xml:space="preserve"><value>لديك طلب لم يتم تسليمه بعد. يمكنك حذف حسابك بعد وصوله، أو إلغاء الطلب أولًا.</value></data>
   <data name="Your account is deleted." xml:space="preserve"><value>تم حذف حسابك.</value></data>
+  <data name="Previous products" xml:space="preserve"><value>المنتجات السابقة</value></data>
+  <data name="Next products" xml:space="preserve"><value>المنتجات التالية</value></data>
 </root>
