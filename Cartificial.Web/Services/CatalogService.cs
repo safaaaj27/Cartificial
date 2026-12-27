@@ -120,6 +120,39 @@ public class CatalogService
         }).ToListAsync();
     }
 
+    // "samsong galxy" becomes "Samsung Galaxy". Returns null if there is nothing to fix.
+    // The known words come from the visible products, so a new product is included automatically.
+    public async Task<string?> CorrectSearchAsync(string? search)
+    {
+        var typedWords = (search ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var products = await VisibleProducts()
+            .Select(p => new { p.Name, Category = p.Category.Name, p.Specifications, p.Description })
+            .ToListAsync();
+
+        // Names come first: when two words are equally close, the first one is chosen.
+        var names = products.Select(p => SplitWords(p.Name)).ToList();
+        var knownWords = names.SelectMany(words => words)
+            .Concat(names.SelectMany(words => words.Zip(words.Skip(1), (first, second) => first + " " + second))) // "iphone15"
+            .Concat(products.SelectMany(p => SplitWords(p.Category)))
+            .Concat(products.SelectMany(p => SplitWords(p.Specifications)))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        var allTexts = products.SelectMany(p => new[] { p.Name, p.Category, p.Specifications, p.Description }).ToList();
+
+        var fixedWords = typedWords.Select(typed =>
+            allTexts.Any(text => text.Contains(typed, StringComparison.OrdinalIgnoreCase))
+                ? typed // the shop knows this word, so it is not a mistake
+                : Spelling.FindClosest(typed, knownWords) ?? typed);
+
+        var corrected = string.Join(' ', fixedWords);
+        return corrected == string.Join(' ', typedWords) ? null : corrected;
+    }
+
+    private static string[] SplitWords(string text)
+    {
+        return text.Split([' ', ',', '.', ':', ';', '/', '(', ')', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
+    }
+
     // Returns null if the product does not exist, is hidden or was removed.
     public Task<ProductDetailsViewModel?> GetDetailsAsync(int id)
     {

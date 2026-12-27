@@ -51,6 +51,12 @@ public class CatalogFilterViewModel : IValidatableObject
     [Display(Name = "Sort by")]
     public CatalogSort Sort { get; set; }
 
+    // Shown on the Filters button, so a closed bar does not hide that filters are on.
+    public int ActiveFilters => new[]
+    {
+        CategoryId != null, MinPrice != null, MaxPrice != null, Availability != AvailabilityFilter.All, OnSale
+    }.Count(isOn => isOn);
+
     // A rule that needs two fields together.
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

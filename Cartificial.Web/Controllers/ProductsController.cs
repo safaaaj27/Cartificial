@@ -37,6 +37,16 @@ public class ProductsController : Controller
         if (ModelState.IsValid)
         {
             model.Products = await _catalog.SearchAsync(filter);
+            if (model.Products.Count == 0)
+            {
+                // Perhaps a word is misspelled. Fix it and search once more.
+                model.CorrectedSearch = await _catalog.CorrectSearchAsync(filter.Search);
+                if (model.CorrectedSearch != null)
+                {
+                    filter.Search = model.CorrectedSearch;
+                    model.Products = await _catalog.SearchAsync(filter);
+                }
+            }
         }
         return View(model);
     }

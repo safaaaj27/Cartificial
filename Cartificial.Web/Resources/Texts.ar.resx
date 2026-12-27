@@ -354,4 +354,6 @@
   <data name="Your account is deleted." xml:space="preserve"><value>تم حذف حسابك.</value></data>
   <data name="Previous products" xml:space="preserve"><value>المنتجات السابقة</value></data>
   <data name="Next products" xml:space="preserve"><value>المنتجات التالية</value></data>
+  <data name="Filters" xml:space="preserve"><value>عوامل التصفية</value></data>
+  <data name="Showing results for {0}." xml:space="preserve"><value>عرض النتائج لـ {0}.</value></data>
 </root>

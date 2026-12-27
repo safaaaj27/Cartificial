@@ -1,5 +1,10 @@
 @model CatalogFilterViewModel
 
+@{
+    // Closed until the shopper clicks the button, but a filter with a mistake must be visible.
+    var isOpen = !ViewData.ModelState.IsValid;
+}
+
 @* The search and filter bar, on the products page and on the home page.
    GET, because searching changes nothing. The filters stay in the address, so it can be shared or refreshed. *@
 <form asp-controller="Products" asp-action="Index" method="get" class="filters mb-4 py-3" role="search" aria-label="@T("Search and filter")">
@@ -7,8 +12,11 @@
     <div class="d-flex gap-2">
         <input asp-for="Search" type="search" class="form-control" placeholder="@T("Name, category or keyword")" aria-label="@T("Search")" />
         <button type="submit" class="btn btn-primary text-nowrap">@T("Search")</button>
+        <button type="button" class="btn btn-outline-primary text-nowrap" data-bs-toggle="collapse" data-bs-target="#filter-fields"
+                aria-controls="filter-fields" aria-expanded="@(isOpen ? "true" : "false")">@T("Filters")@(Model.ActiveFilters > 0 ? $" ({Model.ActiveFilters})" : "")</button>
     </div>
     <span asp-validation-for="Search" class="text-danger"></span>
+    <div id="filter-fields" class="collapse @(isOpen ? "show" : "")">
     <div class="row g-3 mt-0">
         <div class="col-6 col-md-4 col-xl-2">
             <label asp-for="CategoryId" class="form-label"></label>
@@ -45,5 +53,6 @@
             </div>
             <a asp-controller="Products" asp-action="Index" class="small">@T("Clear filters")</a>
         </div>
+    </div>
     </div>
 </form>

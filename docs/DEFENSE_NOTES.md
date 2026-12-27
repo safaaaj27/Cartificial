@@ -745,7 +745,7 @@ No request is sent to the server: all the products of the row are already on the
 
 | File | What it does |
 |---|---|
-| `Views/Products/_Filters.cshtml` | The bar. It is always visible now, and the products page and the home page use the same file |
+| `Views/Products/_Filters.cshtml` | The bar. The search box is always visible, the Filters button opens the rest, and the products page and the home page use the same file |
 | `Views/Home/Index.cshtml` | Shows the bar with an empty `CatalogFilterViewModel` |
 | `Services/OrderEmailService.cs` | Writes each order email twice: plain text, and HTML with the pictures |
 | `Services/EmailService.cs` | Puts both versions and the picture files in one email |
@@ -766,3 +766,30 @@ No. `ToHtml` encodes every text, so `<b>` is shown as text and never runs as HTM
 
 **3. What if a picture is missing, or was changed after the order?**
 If the file is missing, the row is sent without a picture. If the administrator changed the picture, a later email shows the new one: the order keeps a snapshot of the name and prices, not of the picture.
+
+## Search that forgives spelling mistakes, and the Filters button
+
+| File | What it does |
+|---|---|
+| `Services/Spelling.cs` | Counts the mistakes between two words and finds the closest known word |
+| `Services/CatalogService.cs` | `CorrectSearchAsync` collects the words of the visible products and fixes the search |
+| `Controllers/ProductsController.cs` | Searches again with the fixed words, only when the first search found nothing |
+| `Views/Products/_Filters.cshtml` | The Filters button (Bootstrap collapse). It shows how many filters are on |
+
+### How a request flows: searching for "labtop"
+
+1. `GET /Products?Search=labtop`. The normal search finds nothing.
+2. `CorrectSearchAsync` checks each word. A word that appears in any visible product stays as it is.
+3. An unknown word is compared with the words of the shop. "Laptop" needs only one changed letter, so it is chosen.
+4. The controller searches again with "Laptop" and the same filters. The page says "Showing results for Laptop."
+
+### Questions a lecturer might ask
+
+**1. How do you decide that two words are similar?**
+Levenshtein distance: how many letters must be added, removed or replaced. Swapping two neighbours also counts as one mistake. Up to 3 letters no mistake is allowed, with 4 or 5 letters one, with 6 to 8 two, and from 9 letters three.
+
+**2. Can it show a wrong product?**
+It can guess wrong, so the page always says which word it used. Numbers are never changed: "Galaxy S99" does not become "Galaxy S24", because that is another model.
+
+**3. Is this slow, or does it use the AI?**
+It does not use the AI. It runs only when the normal search found nothing, and compares a few words with about 100 products in memory. For a very large shop, a search engine or full-text index would be better.

@@ -16,6 +16,11 @@
 
 <partial name="_Filters" model="Model.Filter" />
 
+@if (Model.CorrectedSearch != null && Model.Products?.Count > 0)
+{
+    <p id="corrected-search">@T("Showing results for {0}.", Model.CorrectedSearch)</p>
+}
+
 @if (Model.Products == null)
 {
     <p class="text-muted">@T("Correct the filters above to see products.")</p>
