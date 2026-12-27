@@ -513,13 +513,6 @@ main > .hero:first-child {
     border-top: 1px solid #d9d9d9;
 }
 
-.filters summary {
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    padding: 0.75rem 0;
-    text-transform: uppercase;
-}
-
 .product-card {
     border: 0;
 }
@@ -945,7 +938,7 @@ main > .hero:first-child {
     font-family: "Cormorant Garamond", "Times New Roman", serif;
 }
 
-[dir="rtl"] :is(.site-link, .site-user, .btn, .form-label, .eyebrow, .category-links a, .filters summary, .motion-button) {
+[dir="rtl"] :is(.site-link, .site-user, .btn, .form-label, .eyebrow, .category-links a, .motion-button) {
     font-size: 0.85rem;
 }
 

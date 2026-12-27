@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text;
 using Cartificial.Web.Data;
 using Cartificial.Web.Models;
@@ -12,11 +13,13 @@ public class OrderEmailService
 {
     private readonly ApplicationDbContext _db;
     private readonly EmailService _email;
+    private readonly IWebHostEnvironment _environment;
 
-    public OrderEmailService(ApplicationDbContext db, EmailService email)
+    public OrderEmailService(ApplicationDbContext db, EmailService email, IWebHostEnvironment environment)
     {
         _db = db;
         _email = email;
+        _environment = environment;
     }
 
     public Task<bool> SendConfirmationAsync(int orderId)
@@ -42,32 +45,60 @@ public class OrderEmailService
     {
         var order = await _db.Orders.AsNoTracking()
             .Include(o => o.User)
-            .Include(o => o.Items)
+            .Include(o => o.Items).ThenInclude(i => i.Product)
             .FirstAsync(o => o.Id == orderId);
         if (order.User?.Email == null)
         {
             return false; // the account was deleted
         }
 
-        var text = new StringBuilder();
-        text.AppendLine(T("Hello {0},", order.User.FullName)).AppendLine();
-        text.AppendLine(T(introduction)).AppendLine();
-        text.AppendLine(T("Status") + ": " + T(order.Status.ToString())).AppendLine();
+        var start = new StringBuilder();
+        start.AppendLine(T("Hello {0},", order.User.FullName)).AppendLine();
+        start.AppendLine(T(introduction)).AppendLine();
+        start.AppendLine(T("Status") + ": " + T(order.Status.ToString())).AppendLine();
+
+        // The products are written twice: as plain text, and as table rows with pictures.
+        var lines = new StringBuilder();
+        var rows = new StringBuilder();
+        var pictures = new List<EmailPicture>();
         foreach (var item in order.Items)
         {
-            text.AppendLine($"{item.Quantity} x {item.ProductName}: {CurrencyService.ShowDollars(item.PaidUnitPrice * item.Quantity)}");
+            var line = KeepTogether($"{item.Quantity} x {item.ProductName}: {CurrencyService.ShowDollars(item.PaidUnitPrice * item.Quantity)}");
+            lines.AppendLine(line);
+
+            var image = "";
+            var file = Path.Combine(_environment.WebRootPath, item.Product.ImagePath.TrimStart('/'));
+            if (File.Exists(file))
+            {
+                var id = $"product{item.ProductId}";
+                pictures.Add(new EmailPicture(id, file));
+                image = $"<img src=\"cid:{id}\" width=\"120\" alt=\"\">";
+            }
+            rows.Append($"<tr><td style=\"padding:8px\">{image}</td><td style=\"padding:8px\">{ToHtml(line)}</td></tr>");
         }
-        text.AppendLine().AppendLine(T("Total") + ": " + KeepTogether(CurrencyService.ShowDollars(order.Total))).AppendLine();
+
+        var end = new StringBuilder();
+        end.AppendLine(T("Total") + ": " + KeepTogether(CurrencyService.ShowDollars(order.Total))).AppendLine();
         if (order.Status != OrderStatus.Cancelled)
         {
-            text.AppendLine(T("Shipping address") + ":");
-            text.AppendLine(order.ShippingName);
-            text.AppendLine(order.ShippingStreet);
-            text.AppendLine($"{order.ShippingCity} {order.ShippingPostalCode}".Trim());
-            text.AppendLine(T("Phone") + ": " + KeepTogether(order.ShippingPhone)).AppendLine();
+            end.AppendLine(T("Shipping address") + ":");
+            end.AppendLine(order.ShippingName);
+            end.AppendLine(KeepTogether(order.ShippingStreet));
+            end.AppendLine($"{order.ShippingCity} {order.ShippingPostalCode}".Trim());
+            end.AppendLine(T("Phone") + ": " + KeepTogether(order.ShippingPhone)).AppendLine();
         }
-        text.AppendLine(T("Cartificial is a university project. The payment was simulated and no real money was used."));
+        end.AppendLine(T("Cartificial is a university project. The payment was simulated and no real money was used."));
 
-        return await _email.SendAsync(order.User.Email, T(subject, $"#{order.Id}"), text.ToString());
+        var text = $"{start}{lines}{Environment.NewLine}{end}";
+        var direction = IsRightToLeft ? "rtl" : "ltr";
+        var html = $"<div dir=\"{direction}\" style=\"font-family:Arial,sans-serif\">{ToHtml(start.ToString())}<table>{rows}</table><br>{ToHtml(end.ToString())}</div>";
+
+        return await _email.SendAsync(order.User.Email, T(subject, $"#{order.Id}"), text, html, pictures);
+    }
+
+    // Names and addresses are typed by people, so they are encoded: "<b>" is shown as text and never runs as HTML.
+    private static string ToHtml(string text)
+    {
+        return WebUtility.HtmlEncode(text).ReplaceLineEndings("<br>");
     }
 }

@@ -740,3 +740,29 @@ No request is sent to the server: all the products of the row are already on the
 **2. Why move the animation in time, and not the row itself?** The row already moves by a CSS animation. A second movement would fight with it. Changing its time keeps one movement, and it continues from the new place.
 
 **3. What if a visitor turned off animations on their computer?** Then the row does not move by itself, and the arrows scroll it instead.
+
+## Search and filter bar, and product pictures in the order emails
+
+| File | What it does |
+|---|---|
+| `Views/Products/_Filters.cshtml` | The bar. It is always visible now, and the products page and the home page use the same file |
+| `Views/Home/Index.cshtml` | Shows the bar with an empty `CatalogFilterViewModel` |
+| `Services/OrderEmailService.cs` | Writes each order email twice: plain text, and HTML with the pictures |
+| `Services/EmailService.cs` | Puts both versions and the picture files in one email |
+
+### How a request flows
+
+**Search from the home page:** the form sends `GET /Products?Search=laptop&MaxPrice=800`. `ProductsController.Index` validates the filters and `CatalogService.SearchAsync` builds one database query, exactly as on the products page.
+
+**Email after a purchase:** `CheckoutController` saves the order first, then calls `SendConfirmationAsync`. The service loads the order with its products, finds each picture file in `wwwroot`, and writes `<img src="cid:product72">`. `EmailService` attaches the file with the ID `product72`, so the email program knows which picture belongs there. The status and cancellation emails use the same method, so they have pictures too.
+
+### Questions a lecturer might ask
+
+**1. Why are the pictures inside the email, and not links to the site?**
+The shop runs on localhost. On the customer's phone, `localhost` is the phone itself, so a link would show a broken picture.
+
+**2. Could a customer put HTML in the email through their name or address?**
+No. `ToHtml` encodes every text, so `<b>` is shown as text and never runs as HTML.
+
+**3. What if a picture is missing, or was changed after the order?**
+If the file is missing, the row is sent without a picture. If the administrator changed the picture, a later email shows the new one: the order keeps a snapshot of the name and prices, not of the picture.
