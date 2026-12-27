@@ -16,9 +16,9 @@
 
 <partial name="_Filters" model="Model.Filter" />
 
-@if (Model.CorrectedSearch != null && Model.Products?.Count > 0)
+@if (!string.IsNullOrWhiteSpace(Model.Filter.Search) && Model.Products?.Count > 0)
 {
-    <p id="corrected-search">@T("Showing results for {0}.", Model.CorrectedSearch)</p>
+    <p id="search-words">@T("Showing results for {0}.", Model.Filter.Search)</p>
 }
 
 @if (Model.Products == null)

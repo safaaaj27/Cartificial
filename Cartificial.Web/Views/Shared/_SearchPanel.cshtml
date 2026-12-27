@@ -1,0 +1,9 @@
+@* Opens under the header when the visitor clicks the search symbol.
+   GET, because searching changes nothing. *@
+<div id="search-panel" class="collapse">
+    <form asp-area="" asp-controller="Products" asp-action="Index" method="get" role="search" class="container-fluid px-3 px-lg-5 pt-3 d-flex gap-2">
+        <input type="search" name="Search" value="@Context.Request.Query["Search"]" maxlength="100" class="form-control"
+               placeholder="@T("Name, category or keyword")" aria-label="@T("Search")" />
+        <button type="submit" class="btn btn-primary text-nowrap">@T("Search")</button>
+    </form>
+</div>

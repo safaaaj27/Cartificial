@@ -741,18 +741,18 @@ No request is sent to the server: all the products of the row are already on the
 
 **3. What if a visitor turned off animations on their computer?** Then the row does not move by itself, and the arrows scroll it instead.
 
-## Search and filter bar, and product pictures in the order emails
+## Search and filters, and product pictures in the order emails
 
 | File | What it does |
 |---|---|
-| `Views/Products/_Filters.cshtml` | The bar. The search box is always visible, the Filters button opens the rest, and the products page and the home page use the same file |
-| `Views/Home/Index.cshtml` | Shows the bar with an empty `CatalogFilterViewModel` |
+| `Views/Products/_Filters.cshtml` | The filters on the products page, opened with the Filters button |
+| `Views/Shared/_SearchPanel.cshtml` | The search box under the header. The search symbol in `_Layout.cshtml` opens it on every shop page |
 | `Services/OrderEmailService.cs` | Writes each order email twice: plain text, and HTML with the pictures |
 | `Services/EmailService.cs` | Puts both versions and the picture files in one email |
 
 ### How a request flows
 
-**Search from the home page:** the form sends `GET /Products?Search=laptop&MaxPrice=800`. `ProductsController.Index` validates the filters and `CatalogService.SearchAsync` builds one database query, exactly as on the products page.
+**Search from any page:** the form sends `GET /Products?Search=laptop&MaxPrice=800`. `ProductsController.Index` validates the filters and `CatalogService.SearchAsync` builds one database query. The filter form keeps the search in a hidden field, so filtering does not lose it.
 
 **Email after a purchase:** `CheckoutController` saves the order first, then calls `SendConfirmationAsync`. The service loads the order with its products, finds each picture file in `wwwroot`, and writes `<img src="cid:product72">`. `EmailService` attaches the file with the ID `product72`, so the email program knows which picture belongs there. The status and cancellation emails use the same method, so they have pictures too.
 

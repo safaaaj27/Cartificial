@@ -157,7 +157,6 @@
   <data name="Sale" xml:space="preserve"><value>מבצע</value></data>
   <data name="Sale ends {0}" xml:space="preserve"><value>המבצע מסתיים ב-{0}</value></data>
   <data name="Search" xml:space="preserve"><value>חיפוש</value></data>
-  <data name="Search and filter" xml:space="preserve"><value>חיפוש וסינון</value></data>
   <data name="Security code" xml:space="preserve"><value>קוד אבטחה</value></data>
   <data name="See all products" xml:space="preserve"><value>לכל המוצרים</value></data>
   <data name="See products" xml:space="preserve"><value>לצפייה במוצרים</value></data>

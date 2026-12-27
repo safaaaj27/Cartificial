@@ -1,7 +1,6 @@
 @model HomeViewModel
 @{
     ViewData["Title"] = T("Home");
-    ViewData["Categories"] = Model.Categories.Select(c => new SelectListItem(T(c.Name), c.Id.ToString()));
 }
 
 @* The slideshow. Bootstrap changes the slides, the CSS adds the slow zoom. All products come from the database. *@
@@ -41,10 +40,6 @@
         @T("We currently have") <strong id="product-count">@Model.ProductCount</strong> @T("products in our shop.")
     </p>
     <a class="btn btn-outline-primary" asp-controller="Products" asp-action="Index">@T("See all products")</a>
-</section>
-
-<section class="mb-section">
-    <partial name="~/Views/Products/_Filters.cshtml" model="new CatalogFilterViewModel()" />
 </section>
 
 @* The moving row. The list is written twice, so the movement can repeat without a visible jump. *@

@@ -5,16 +5,13 @@
     var isOpen = !ViewData.ModelState.IsValid;
 }
 
-@* The search and filter bar, on the products page and on the home page.
-   GET, because searching changes nothing. The filters stay in the address, so it can be shared or refreshed. *@
-<form asp-controller="Products" asp-action="Index" method="get" class="filters mb-4 py-3" role="search" aria-label="@T("Search and filter")">
+@* GET, because filtering changes nothing. The filters stay in the address, so it can be shared or refreshed. *@
+<form asp-controller="Products" asp-action="Index" method="get" class="filters mb-4 py-3">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
-    <div class="d-flex gap-2">
-        <input asp-for="Search" type="search" class="form-control" placeholder="@T("Name, category or keyword")" aria-label="@T("Search")" />
-        <button type="submit" class="btn btn-primary text-nowrap">@T("Search")</button>
-        <button type="button" class="btn btn-outline-primary text-nowrap" data-bs-toggle="collapse" data-bs-target="#filter-fields"
-                aria-controls="filter-fields" aria-expanded="@(isOpen ? "true" : "false")">@T("Filters")@(Model.ActiveFilters > 0 ? $" ({Model.ActiveFilters})" : "")</button>
-    </div>
+    @* The search itself is typed in the header. It is kept here, so filtering does not lose it. *@
+    <input asp-for="Search" type="hidden" />
+    <button type="button" class="btn btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#filter-fields"
+            aria-controls="filter-fields" aria-expanded="@(isOpen ? "true" : "false")">@T("Filters")@(Model.ActiveFilters > 0 ? $" ({Model.ActiveFilters})" : "")</button>
     <span asp-validation-for="Search" class="text-danger"></span>
     <div id="filter-fields" class="collapse @(isOpen ? "show" : "")">
     <div class="row g-3 mt-0">
@@ -54,5 +51,6 @@
             <a asp-controller="Products" asp-action="Index" class="small">@T("Clear filters")</a>
         </div>
     </div>
+    <button type="submit" class="btn btn-primary mt-3">@T("Show products")</button>
     </div>
 </form>

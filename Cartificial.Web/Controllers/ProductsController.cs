@@ -40,10 +40,10 @@ public class ProductsController : Controller
             if (model.Products.Count == 0)
             {
                 // Perhaps a word is misspelled. Fix it and search once more.
-                model.CorrectedSearch = await _catalog.CorrectSearchAsync(filter.Search);
-                if (model.CorrectedSearch != null)
+                var corrected = await _catalog.CorrectSearchAsync(filter.Search);
+                if (corrected != null)
                 {
-                    filter.Search = model.CorrectedSearch;
+                    filter.Search = corrected; // the page shows this word: "Showing results for Laptop."
                     model.Products = await _catalog.SearchAsync(filter);
                 }
             }

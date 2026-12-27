@@ -157,7 +157,6 @@
   <data name="Sale" xml:space="preserve"><value>تخفيضات</value></data>
   <data name="Sale ends {0}" xml:space="preserve"><value>ينتهي العرض في {0}</value></data>
   <data name="Search" xml:space="preserve"><value>بحث</value></data>
-  <data name="Search and filter" xml:space="preserve"><value>البحث والتصفية</value></data>
   <data name="Security code" xml:space="preserve"><value>رمز الأمان</value></data>
   <data name="See all products" xml:space="preserve"><value>عرض كل المنتجات</value></data>
   <data name="See products" xml:space="preserve"><value>عرض المنتجات</value></data>

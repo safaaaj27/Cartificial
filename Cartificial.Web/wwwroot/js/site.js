@@ -103,6 +103,11 @@ function moveInTime(animation, round, change) {
     });
 }
 
+// The search symbol in the header opens the search box, ready to type in.
+document.getElementById("search-panel")?.addEventListener("shown.bs.collapse", function () {
+    this.querySelector("input").focus();
+});
+
 // Sections below the screen fade in when the visitor scrolls to them.
 if (!wantsLessMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(function (entries) {
