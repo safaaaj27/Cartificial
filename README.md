@@ -107,6 +107,7 @@ The tests use a separate database and delete it afterwards. They do not touch th
 
 ## Documents
 
+- `docs/PROJECT_MAP.md`: every file, where it is and what it is
 - `docs/DEMO_SCRIPT.md`: the demo, step by step
 - `docs/DEFENSE_NOTES.md`: how the code works, with questions and answers
 - `docs/AUDIT.md`: every requirement and how it was checked
