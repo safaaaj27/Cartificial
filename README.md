@@ -105,14 +105,6 @@ The tests use a separate database and delete it afterwards. They do not touch th
 - **The address is already in use:** the website is already running in another terminal.
 - **The browser says "Not secure":** run `dotnet dev-certs https --trust`, then quit the browser and open it again.
 
-## Documents
-
-- `docs/PROJECT_MAP.md`: every file, where it is and what it is
-- `docs/DEMO_SCRIPT.md`: the demo, step by step
-- `docs/DEFENSE_NOTES.md`: how the code works, with questions and answers
-- `docs/AUDIT.md`: every requirement and how it was checked
-- `docs/IMAGE_CREDITS.md`: where the photos come from
-
 ## Demo accounts
 
 Log in at https://localhost:7240/Account/Login. The admin area is at https://localhost:7240/Admin. Emails: `admin@cartificial.example` (Administrator) and `noa.levi@example.com`, `daniel.cohen@example.com`, `maya.haddad@example.com`, `omar.khalil@example.com` (Customers).
